@@ -5,7 +5,7 @@ import { llmApi } from '@/api/llm'
 import type { LLMBackend, ConfigSchema } from '@/api/llm'
 import type { ModelInfo } from '@/components/form/types'
 
-// 导入组件
+// ИмпортКомпонент
 import LLMAdapterList from '@/components/llm/LLMAdapterList.vue'
 import LLMAdapterConfig from '@/components/llm/LLMAdapterConfig.vue'
 import LLMEmptyState from '@/components/llm/LLMEmptyState.vue'
@@ -22,7 +22,7 @@ const adapterTypes = ref<string[]>([])
 const configSchema = ref<ConfigSchema | null>(null)
 const loading = ref(false)
 
-// 模型编辑相关
+// МодельРедактироватьсвязанный с 
 const showModelModal = ref(false)
 const modelEditMode = ref<'add' | 'edit'>('add')
 const modelEditIndex = ref(-1)
@@ -32,22 +32,22 @@ const currentModel = ref<ModelInfo>({
   ability: 0
 })
 
-// 根据模型类型定义不同的能力选项
+// 根据Тип модели定义不同 能力Опция
 const modelAbilities: Record<string, { label: string; value: number }[]> = {
   llm: [
-    { label: '聊天对话', value: (1 << 1) + (1 << 2) + (1 << 3) },
-    { label: '图像输入', value: 1 << 4 },
-    { label: '图像输出', value: 1 << 5 },
-    { label: '音频输入', value: 1 << 6 },
-    { label: '音频输出', value: 1 << 7 },
-    { label: '函数调用', value: 1 << 8 }
+    { label: '聊д对话', value: (1 << 1) + (1 << 2) + (1 << 3) },
+    { label: '图像Вход', value: 1 << 4 },
+    { label: '图像Выход', value: 1 << 5 },
+    { label: '音频Вход', value: 1 << 6 },
+    { label: '音频Выход', value: 1 << 7 },
+    { label: 'функция调用', value: 1 << 8 }
   ],
   embedding: [
     { label: '文本嵌入', value: 1 << 1 },
     { label: '图像嵌入', value: 1 << 2 },
     { label: '音频嵌入', value: 1 << 3 },
     { label: '视频嵌入', value: 1 << 4 },
-    { label: '批量调用', value: 1 << 5 }
+    { label: 'Массово调用', value: 1 << 5 }
   ],
   image_generation: [
     { label: '文生图', value: 1 << 1 },
@@ -57,21 +57,21 @@ const modelAbilities: Record<string, { label: string; value: number }[]> = {
     { label: '图像放大', value: 1 << 5 }
   ],
   audio: [
-    { label: '音频输入', value: 1 << 6 },
-    { label: '音频输出', value: 1 << 7 }
+    { label: '音频Вход', value: 1 << 6 },
+    { label: '音频Выход', value: 1 << 7 }
   ]
 }
 
-// 当前选中的适配器实例
+// Текущий选... АдаптерЭкземпляр
 const currentAdapter = ref<LLMBackend | null>(null)
 
-// 保存原始适配器名称
+// Сохранить原始АдаптерНазвание
 const originalAdapterName = ref('')
 
-// 删除确认模态框
+// УдалитьПодтвердитьОкно
 const showDeleteConfirmModal = ref(false)
 
-// 获取适配器类型和实例
+// ЗагрузкаТип адаптераиЭкземпляр
 const fetchAdapters = async () => {
   try {
     const typesResponse = await llmApi.getAdapterTypes()
@@ -82,11 +82,11 @@ const fetchAdapters = async () => {
       ? adaptersResponse
       : adaptersResponse.data.backends
   } catch (error: any) {
-    $message.error(`加载适配器失败: ${error.message || error}`)
+    $message.error(`ЗагрузкаАдаптерОшибка: ${error.message || error}`)
   }
 }
 
-// 获取适配器配置模式
+// ЗагрузкаАдаптерНастроитьРежим
 const fetchAdapterConfigSchema = async (adapterType: string, overrideConfig: boolean = false) => {
   try {
     loading.value = true
@@ -96,14 +96,14 @@ const fetchAdapterConfigSchema = async (adapterType: string, overrideConfig: boo
     }
     configSchema.value = configSchemaData
   } catch (error: any) {
-    $message.error(`获取适配器配置模式失败: ${error.message || error}`)
+    $message.error(`ЗагрузкаАдаптерНастроитьРежимОшибка: ${error.message || error}`)
     configSchema.value = null
   } finally {
     loading.value = false
   }
 }
 
-// 处理适配器选择
+// ОбработкаАдаптерВыбрать
 const handleAdapterSelect = async (adapter: LLMBackend) => {
   selectedAdapter.value = adapter.name
   currentAdapter.value = {
@@ -117,7 +117,7 @@ const handleAdapterSelect = async (adapter: LLMBackend) => {
   originalAdapterName.value = adapter.name
 }
 
-// 创建新配置
+// Создать新Настроить
 const handleCreateAdapter = async (adapter: string | null = null) => {
   currentAdapter.value = {
     name: '',
@@ -126,7 +126,7 @@ const handleCreateAdapter = async (adapter: string | null = null) => {
     enable: true,
     models: []
   }
-  // 创建新配置时，清空原始名称
+  // Создать新Настроить时，清空原始Название
   originalAdapterName.value = ''
 }
 
@@ -135,45 +135,45 @@ const isCreating = computed(() => {
   return !existingAdapter
 })
 
-// 保存配置
+// СохранитьНастроить
 const handleSave = async () => {
   try {
     if (!currentAdapter.value?.name || !currentAdapter.value?.adapter) {
-      throw new Error('请输入完整的配置信息')
+      throw new Error('Введите 完整 НастроитьИнформация')
     }
 
     if (isCreating.value) {
       await llmApi.createBackend(currentAdapter.value)
-      $message.success('创建成功')
+      $message.success('СоздатьУспешно')
     } else {
       await llmApi.updateBackend(originalAdapterName.value, currentAdapter.value)
-      $message.success('保存成功')
+      $message.success('Сохранено')
     }
     await fetchAdapters()
-    // 更新原始名称为新名称
+    // Обновить原始Название为新Название
     originalAdapterName.value = currentAdapter.value.name
     return true
   } catch (error: any) {
-    $message.error(`保存失败: ${error.message || '未知错误'}`)
+    $message.error(`Не удалось сохранить: ${error.message || 'Неизвестная ошибка'}`)
     return false
   }
 }
 
-// 切换启用状态
+// ПереключитьВключитьСтатус
 const toggleEnable = async () => {
   try {
     if (!currentAdapter.value) {
-      throw new Error('当前配置为空')
+      throw new Error('ТекущийНастроитьпусто')
     }
     currentAdapter.value.enable = !currentAdapter.value.enable
     await handleSave()
   } catch (error: any) {
-    currentAdapter.value!!.enable = !currentAdapter.value!!.enable // 恢复状态
+    currentAdapter.value!!.enable = !currentAdapter.value!!.enable // 恢复Статус
     throw error
   }
 }
 
-// 自动检测模型
+// 自动检测Модель
 const handleAutoDetectModels = async () => {
   showConfirmModal.value = true
 }
@@ -184,10 +184,10 @@ const confirmAutoDetect = async () => {
     if (await handleSave()) {
       currentAdapter.value!!.models = (await llmApi.getBackendModels(currentAdapter.value!!.name))
         .models as ModelInfo[]
-      await handleSave() // 保存检测到的Список моделей
+      await handleSave() // Сохранить检测到 Список моделей
     }
   } catch (error: any) {
-    $message.error(`自动检测模型失败: ${error.message || error}`)
+    $message.error(`自动检测МодельОшибка: ${error.message || error}`)
   } finally {
     autoDetectLoading.value = false
     showConfirmModal.value = false
@@ -198,7 +198,7 @@ const cancelAutoDetect = () => {
   showConfirmModal.value = false
 }
 
-// 处理Добавить модель
+// ОбработкаДобавить модель
 const handleAddModel = () => {
   modelEditMode.value = 'add'
   modelEditIndex.value = -1
@@ -210,7 +210,7 @@ const handleAddModel = () => {
   showModelModal.value = true
 }
 
-// 处理编辑模型
+// ОбработкаРедактироватьМодель
 const handleEditModel = (index: number, model: ModelInfo) => {
   modelEditMode.value = 'edit'
   modelEditIndex.value = index
@@ -218,12 +218,12 @@ const handleEditModel = (index: number, model: ModelInfo) => {
   showModelModal.value = true
 }
 
-// 处理关闭模型模态框
+// ОбработкаЗакрытьМодельОкно
 const handleModelModalCancel = () => {
   showModelModal.value = false
 }
 
-// 保存模型
+// СохранитьМодель
 const saveModel = (model: ModelInfo) => {
   if (!currentAdapter.value?.models) {
     currentAdapter.value!!.models = []
@@ -236,10 +236,10 @@ const saveModel = (model: ModelInfo) => {
   }
 
   showModelModal.value = false
-  $message.success(`${modelEditMode.value === 'add' ? '添加' : '编辑'}模型成功`)
+  $message.success(`${modelEditMode.value === 'add' ? 'Добавить' : 'Редактировать'}МодельУспешно`)
 }
 
-// 删除配置
+// УдалитьНастроить
 const handleDelete = () => {
   showDeleteConfirmModal.value = true
 }
@@ -247,13 +247,13 @@ const handleDelete = () => {
 const confirmDelete = async () => {
   try {
     if (!currentAdapter.value?.name) {
-      throw new Error('当前配置为空')
+      throw new Error('ТекущийНастроитьпусто')
     }
     await llmApi.deleteBackend(currentAdapter.value.name)
-    $message.success('删除成功')
+    $message.success('УдалитьУспешно')
     currentAdapter.value = null
   } catch (error: any) {
-    $message.error(`删除失败: ${error.message || '未知错误'}`)
+    $message.error(`УдалитьОшибка: ${error.message || 'Неизвестная ошибка'}`)
   } finally {
     await fetchAdapters()
     showDeleteConfirmModal.value = false
@@ -264,7 +264,7 @@ const cancelDelete = () => {
   showDeleteConfirmModal.value = false
 }
 
-// 监听适配器类型变化
+// Слушать Тип адаптераизменение
 watch(
   () => currentAdapter.value?.adapter,
   async (newAdapter) => {
@@ -288,7 +288,7 @@ watch(
   { deep: true }
 )
 
-// 初始化加载
+// Инициализация
 onMounted(() => {
   fetchAdapters()
 })
@@ -296,7 +296,7 @@ onMounted(() => {
 
 <template>
   <div class="llm-container">
-    <!-- 适配器列表 -->
+    <!-- АдаптерСписок -->
     <LLMAdapterList
       :adapters="adapters"
       :selectedAdapter="selectedAdapter"
@@ -304,7 +304,7 @@ onMounted(() => {
       @create="handleCreateAdapter"
     />
 
-    <!-- 主内容区域 -->
+    <!-- Основная область -->
     <template v-if="currentAdapter">
       <LLMAdapterConfig
         :adapter="currentAdapter"
@@ -326,12 +326,12 @@ onMounted(() => {
     </template>
   </div>
 
-  <!-- 自动检测确认模态框 -->
+  <!-- 自动检测ПодтвердитьОкно -->
   <n-modal v-model:show="showConfirmModal" class="custom-modal">
     <n-card style="width: 400px" :bordered="false" size="huge" role="dialog" aria-modal="true">
       <LLMConfirmContent
-        title="确认"
-        content="自动检测前会自动保存当前配置，请确保 API 信息正确填写，然后点击继续。"
+        title="Подтвердить"
+        content="自动检测前会自动СохранитьТекущийНастроить，请确保 API Информация正确填写，然后点击继续。"
         confirmText="继续"
         :loading="autoDetectLoading"
         @confirm="confirmAutoDetect"
@@ -340,13 +340,13 @@ onMounted(() => {
     </n-card>
   </n-modal>
 
-  <!-- 删除配置确认模态框 -->
+  <!-- УдалитьНастроитьПодтвердитьОкно -->
   <n-modal v-model:show="showDeleteConfirmModal" class="custom-modal">
     <n-card style="width: 400px" :bordered="false" size="huge" role="dialog" aria-modal="true">
       <LLMConfirmContent
-        title="确认删除"
-        content="确定要删除此配置吗？删除后将无法恢复。"
-        confirmText="删除"
+        title="ПодтвердитьУдалить"
+        content="Подтвердить要Удалить此Настроить?？Удалить后无法恢复。"
+        confirmText="Удалить"
         confirmType="error"
         @confirm="confirmDelete"
         @cancel="cancelDelete"
@@ -354,10 +354,10 @@ onMounted(() => {
     </n-card>
   </n-modal>
 
-  <!-- 添加/编辑模型模态框 -->
+  <!-- Добавить/РедактироватьМодельОкно -->
   <n-modal v-model:show="showModelModal" preset="card" style="width: 800px" class="custom-modal">
     <template #header>
-      {{ modelEditMode === 'add' ? 'Добавить модель' : '编辑模型' }}
+      {{ modelEditMode === 'add' ? 'Добавить модель' : 'РедактироватьМодель' }}
     </template>
     <LLMModelForm
       :modelInfo="currentModel"
@@ -384,7 +384,7 @@ onMounted(() => {
   box-shadow: var(--box-shadow);
 }
 
-/* 响应式调整 */
+/* Ответкоррекция */
 @media (max-width: 768px) {
   .llm-container {
     grid-template-columns: 1fr;

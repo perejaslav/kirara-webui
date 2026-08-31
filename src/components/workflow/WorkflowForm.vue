@@ -7,14 +7,14 @@
     label-width="80"
     require-mark-placement="right-hanging"
   >
-    <NFormItem label="工作流ID" path="workflowId">
-      <NInput v-model:value="form.workflowId" placeholder="请输入工作流ID，格式为 group:workflow" />
+    <NFormItem label="ID воркфлоу" path="workflowId">
+      <NInput v-model:value="form.workflowId" placeholder="Введите ID воркфлоу, формат group:workflow" />
     </NFormItem>
-    <NFormItem label="名称" path="name">
-      <NInput v-model:value="form.name" placeholder="请输入工作流名称" />
+    <NFormItem label="Название" path="name">
+      <NInput v-model:value="form.name" placeholder="Введите ВоркфлоуНазвание" />
     </NFormItem>
-    <NFormItem label="描述" path="description">
-      <NInput v-model:value="form.description" type="textarea" placeholder="请输入工作流描述" />
+    <NFormItem label="Описание" path="description">
+      <NInput v-model:value="form.description" type="textarea" placeholder="Введите ВоркфлоуОписание" />
     </NFormItem>
   </NForm>
 </template>
@@ -49,23 +49,23 @@ const form = ref<WorkflowFormData>({
 const rules = {
   workflowId: {
     required: true,
-    message: '请输入工作流ID',
+    message: 'Введите ID воркфлоу',
     trigger: 'blur',
     validator: (rule: any, value: string) => {
       if (!value) return false
       const parts = value.split(':')
       if (parts.length !== 2) {
-        throw new Error('工作流ID格式必须为 group:workflow')
+        throw new Error('ID воркфлоуформатобязательно 为 group:workflow')
       }
       if (!parts[0] || !parts[1]) {
-        throw new Error('group 和 workflow 都不能为空')
+        throw new Error('group и workflow 都не может быть пустым')
       }
       return true
     }
   },
   name: {
     required: true,
-    message: '请输入工作流名称',
+    message: 'Введите ВоркфлоуНазвание',
     trigger: 'blur'
   }
 }

@@ -20,7 +20,7 @@ import getTextMateServiceOverride from '@codingame/monaco-vscode-textmate-servic
 import getConfigurationServiceOverride from '@codingame/monaco-vscode-configuration-service-override'
 import type { MonacoLanguageClient } from 'monaco-languageclient'
 
-// 定义组件属性
+// 定义Компонентсвойство
 const props = defineProps({
   modelValue: {
     type: String,
@@ -44,7 +44,7 @@ const props = defineProps({
   }
 })
 
-// 定义事件
+// 定义Событие
 const emit = defineEmits(['update:modelValue', 'editorDidMount', 'change'])
 let ws: WebSocket | null = null
 let editor: monaco.editor.IStandaloneCodeEditor | null = null
@@ -63,7 +63,7 @@ const workerLoaders: Partial<Record<string, WorkerLoader>> = {
     )
 }
 
-// 设置 Monaco 环境
+// Настройка Monaco 环境
 window.MonacoEnvironment = {
   getWorker: function (_moduleId, label) {
     const workerFactory = workerLoaders[label]
@@ -76,10 +76,10 @@ window.MonacoEnvironment = {
 
 const editorContainer = ref<HTMLElement | null>(null)
 
-// 获取编辑器实例的方法
+// ЗагрузкаРедактировать器Экземпляр Метод
 const getEditor = () => editor
 onMounted(async () => {
-  // 确保只初始化一次
+  // 确保只Инициализация一раз
   try {
     await initialize({
       container: editorContainer.value,
@@ -93,9 +93,9 @@ onMounted(async () => {
     console.error(error)
   }
 
-  // 创建编辑器实例
+  // СоздатьРедактировать器Экземпляр
   if (editorContainer.value) {
-    // 合并默认选项和用户提供的选项
+    // 合并По умолчаниюОпцияиПользователь提供 Опция
     const editorOptions = {
       value: props.modelValue,
       language: props.language,
@@ -106,23 +106,23 @@ onMounted(async () => {
     console.log(editorOptions)
     editor = monaco.editor.create(editorContainer.value, editorOptions)
 
-    // 监听内容变化事件
+    // Слушать СодержимоеизменениеСобытие
     editor.onDidChangeModelContent(() => {
       const newValue = editor?.getValue() || ''
       emit('update:modelValue', newValue)
       emit('change', newValue)
     })
 
-    // 启动 WebSocket LSP 客户端
+    // Запустить WebSocket LSP Клиент
     ws = http.ws(props.lspEndpoint)
     lspClient = await initWebSocketAndStartClient(ws)
     monaco.editor.setTheme(props.theme)
-    // 通知编辑器已挂载
+    // УведомлениеРедактировать器Уже 挂载
     emit('editorDidMount', { editor, monaco, lspClient })
   }
 })
 
-// 监听属性变化
+// Слушать свойствоизменение
 watch(
   () => props.modelValue,
   (newValue) => {
@@ -155,7 +155,7 @@ watch(
 )
 
 onBeforeUnmount(() => {
-  // 清理编辑器实例
+  // 清理Редактировать器Экземпляр
   if (editor) {
     editor.dispose()
     editor = null
@@ -166,7 +166,7 @@ onBeforeUnmount(() => {
   }
 })
 
-// 暴露方法给父组件
+// 暴露Метод给父Компонент
 defineExpose({
   getEditor
 })

@@ -78,8 +78,8 @@ watch(
           formValue.value.code = node.data.config.code
         } else {
           formValue.value.code = `
-# 在这里编写代码
-# 程序将以 execute(...) 函数作为入口
+# в 这里编写Код
+# 程序以 execute(...) функция作为入口
 from typing import Dict, Any
 
 def execute(${
@@ -87,14 +87,14 @@ def execute(${
               ?.map((input: { name: string; type: string }) => `${input.name}: ${input.type}`)
               .join(', ') || ''
           }) -> Dict[str, Any]:
-    # ... 处理数据 ...
-    # 设置输出
+    # ... ОбработкаДанные ...
+    # НастройкаВыход
     result = {
         ${
           props.selectedNode?.data.outputs
             ?.map(
               (output: { name: string; type: string }) =>
-                `"${output.name}": None # 请修改为实际结果`
+                `"${output.name}": None # 请Изменить为实际结果`
             )
             .join(',\n        ') || ''
         }
@@ -322,19 +322,19 @@ const updateLspMandatoryFunction = () => {
     formValue.value.code = currentCode.replace(executeRegex, newSignature)
   } else if (!currentCode.includes('def execute')) {
     formValue.value.code = `
-# 在这里编写代码
-# 程序将以 execute(...) 函数作为入口
+# в 这里编写Код
+# 程序以 execute(...) функция作为入口
 from typing import Dict, Any
 
 ${newSignature}
-    # ... 处理数据 ...
-    # 设置输出
+    # ... ОбработкаДанные ...
+    # НастройкаВыход
     result = {
         ${
           props.selectedNode?.data.outputs
             ?.map(
               (output: { name: string; type: string }) =>
-                `"${output.name}": None # 请修改为实际结果`
+                `"${output.name}": None # 请Изменить为实际结果`
             )
             .join(',\n        ') || ''
         }
@@ -390,10 +390,10 @@ const getTypeOptions = () => {
   const typeOptions: { label: string; value: string }[] = []
   const predefinedTypes = [
     { label: '字符串(str)', value: 'str' },
-    { label: '整数(int)', value: 'int' },
-    { label: '浮点数(float)', value: 'float' },
+    { label: '整число(int)', value: 'int' },
+    { label: '浮点число(float)', value: 'float' },
     { label: '布尔值(bool)', value: 'bool' },
-    { label: '任意类型(Any)', value: 'Any' }
+    { label: '任意Тип(Any)', value: 'Any' }
   ]
   predefinedTypes.forEach((type) => typeOptions.push(type))
 
@@ -409,7 +409,7 @@ const getTypeOptions = () => {
 
 <template>
   <NCard
-    title="节点配置"
+    title="УзелНастроить"
     size="small"
     class="node-config-panel"
     :bordered="false"
@@ -420,7 +420,7 @@ const getTypeOptions = () => {
         <NIcon size="18" class="header-icon">
           <SettingsOutline />
         </NIcon>
-        <span class="header-title">节点配置</span>
+        <span class="header-title">УзелНастроить</span>
       </div>
     </template>
 
@@ -437,7 +437,7 @@ const getTypeOptions = () => {
     </template>
     <NScrollbar style="height: 100%">
       <div v-if="selectedNode" class="config-content">
-        <!-- 基本信息 -->
+        <!-- Основная информация -->
         <div class="node-description">
           <NText class="node-description-value">{{
             selectedNode.data.blockType.description
@@ -445,14 +445,14 @@ const getTypeOptions = () => {
         </div>
 
         <div class="node-id-section">
-          <div class="node-id-label">节点 ID:</div>
+          <div class="node-id-label">Узел ID:</div>
           <NText code class="node-id-value">{{ formValue.id }}</NText>
         </div>
 
         <NCollapse arrow-placement="right" :default-expanded-names="[1, 2, 4]">
-          <!-- 输入连接折叠面板 -->
-          <NCollapseItem title="输入连接" name="1">
-            <!-- 统一的输入端口列表 -->
+          <!-- ВходПодключить折叠面板 -->
+          <NCollapseItem title="ВходПодключить" name="1">
+            <!-- 统一 ВходПортСписок -->
             <div v-if="selectedNode">
               <div
                 v-for="input in selectedNode.type === 'code'
@@ -468,9 +468,9 @@ const getTypeOptions = () => {
                   }}</span>
                   <span class="connection-type-badge">{{ input.type }}</span>
                   <span v-if="input.required" class="required-badge">必需</span>
-                  <span v-else class="optional-badge">可选</span>
+                  <span v-else class="optional-badge">необязательно</span>
 
-                  <!-- 代码节点显示删除按钮 -->
+                  <!-- КодУзелПоказатьУдалить按钮 -->
                   <NButton
                     v-if="isCodeNode"
                     quaternary
@@ -526,7 +526,7 @@ const getTypeOptions = () => {
                   <NIcon class="empty-icon" size="16">
                     <RemoveOutline />
                   </NIcon>
-                  <span>未连接</span>
+                  <span>Не подключено</span>
                 </div>
               </div>
               <div class="port-management">
@@ -542,22 +542,22 @@ const getTypeOptions = () => {
                         <AddOutline />
                       </NIcon>
                     </template>
-                    {{ '添加输入' }}
+                    {{ 'ДобавитьВход' }}
                   </NButton>
                 </div>
 
-                <!-- 内联输入端口添加表单 -->
+                <!-- 内联ВходПортДобавитьФорма -->
                 <div v-if="isCodeNode && inputEditMode" class="inline-form">
                   <div class="inline-form-row">
                     <NInput
                       v-model:value="newInputData.name"
-                      placeholder="输入参数名（英文）"
+                      placeholder="ВходПараметр名（英文）"
                       size="small"
                       class="inline-form-input"
                     />
                     <NInput
                       v-model:value="newInputData.label"
-                      placeholder="显示名称（可选）"
+                      placeholder="ПоказатьНазвание（необязательно）"
                       size="small"
                       class="inline-form-input"
                     />
@@ -582,10 +582,10 @@ const getTypeOptions = () => {
                       :disabled="!newInputData.name"
                       class="inline-form-button"
                     >
-                      添加
+                      Добавить
                     </NButton>
                     <NButton size="small" @click="inputEditMode = false" class="inline-form-button">
-                      取消
+                      Отмена
                     </NButton>
                   </NSpace>
                 </div>
@@ -596,7 +596,7 @@ const getTypeOptions = () => {
                   (!selectedNode.data.blockType.inputs ||
                     selectedNode.data.blockType.inputs.length === 0)
                 "
-                description="无输入端口"
+                description="无ВходПорт"
                 class="empty-ports"
               >
                 <template #icon>
@@ -608,8 +608,8 @@ const getTypeOptions = () => {
             </div>
           </NCollapseItem>
 
-          <!-- 输出连接折叠面板 -->
-          <NCollapseItem title="输出连接" name="2">
+          <!-- ВыходПодключить折叠面板 -->
+          <NCollapseItem title="ВыходПодключить" name="2">
             <div v-if="selectedNode">
               <div
                 v-for="output in selectedNode.type === 'code'
@@ -625,7 +625,7 @@ const getTypeOptions = () => {
                   }}</span>
                   <span class="connection-type-badge">{{ output.type }}</span>
 
-                  <!-- 代码节点显示删除按钮 -->
+                  <!-- КодУзелПоказатьУдалить按钮 -->
                   <NButton
                     v-if="isCodeNode"
                     quaternary
@@ -681,7 +681,7 @@ const getTypeOptions = () => {
                   <NIcon class="empty-icon" size="16">
                     <RemoveOutline />
                   </NIcon>
-                  <span>未连接</span>
+                  <span>Не подключено</span>
                 </div>
               </div>
 
@@ -698,22 +698,22 @@ const getTypeOptions = () => {
                         <AddOutline />
                       </NIcon>
                     </template>
-                    {{ '添加输出' }}
+                    {{ 'ДобавитьВыход' }}
                   </NButton>
                 </div>
 
-                <!-- 内联输出端口添加表单 -->
+                <!-- 内联ВыходПортДобавитьФорма -->
                 <div v-if="isCodeNode && outputEditMode" class="inline-form">
                   <div class="inline-form-row">
                     <NInput
                       v-model:value="newOutputData.name"
-                      placeholder="输出参数名（英文）"
+                      placeholder="ВыходПараметр名（英文）"
                       size="small"
                       class="inline-form-input"
                     />
                     <NInput
                       v-model:value="newOutputData.label"
-                      placeholder="显示名称（可选）"
+                      placeholder="ПоказатьНазвание（необязательно）"
                       size="small"
                       class="inline-form-input"
                     />
@@ -734,14 +734,14 @@ const getTypeOptions = () => {
                       :disabled="!newOutputData.name"
                       class="inline-form-button"
                     >
-                      添加
+                      Добавить
                     </NButton>
                     <NButton
                       size="small"
                       @click="outputEditMode = false"
                       class="inline-form-button"
                     >
-                      取消
+                      Отмена
                     </NButton>
                   </NSpace>
                 </div>
@@ -753,7 +753,7 @@ const getTypeOptions = () => {
                   (!selectedNode.data.blockType.outputs ||
                     selectedNode.data.blockType.outputs.length === 0)
                 "
-                description="无输出端口"
+                description="无ВыходПорт"
                 class="empty-ports"
               >
                 <template #icon>
@@ -765,14 +765,14 @@ const getTypeOptions = () => {
             </div>
           </NCollapseItem>
 
-          <!-- 普通节点的参数配置 -->
+          <!-- 普通Узел ПараметрНастроить -->
           <NCollapseItem
             v-if="
               selectedNode?.data?.blockType?.configs &&
               selectedNode.data.blockType.configs.length > 0 &&
               !isCodeNode
             "
-            title="参数配置"
+            title="ПараметрНастроить"
             name="3"
           >
             <div
@@ -785,38 +785,38 @@ const getTypeOptions = () => {
                 {{ config.description }}
               </div>
 
-              <!-- 字符串类型配置 -->
+              <!-- 字符串ТипНастроить -->
               <NInput
                 v-if="config.type === 'str' && !config.has_options"
                 v-model:value="formValue[config.name]"
-                :placeholder="`请输入${config.label || config.name}`"
+                :placeholder="`Введите ${config.label || config.name}`"
                 type="textarea"
                 class="custom-input"
                 @update:value="applyNodeConfig"
               />
 
-              <!-- 单选类型配置 -->
+              <!-- 单选ТипНастроить -->
               <NSelect
                 v-else-if="config.has_options && !isListType(config.type)"
                 v-model:value="formValue[config.name]"
                 :options="getSelectOptions(config)"
-                :placeholder="`请选择${config.label || config.name}`"
+                :placeholder="`Выберите ${config.label || config.name}`"
                 class="custom-select"
                 @update:value="applyNodeConfig"
               />
 
-              <!-- 多选类型配置 List[actual_type]-->
+              <!-- 多选ТипНастроить List[actual_type]-->
               <NSelect
                 v-else-if="config.has_options && isListType(config.type)"
                 v-model:value="formValue[config.name]"
                 :options="getSelectOptions(config)"
-                :placeholder="`请选择${config.label || config.name}`"
+                :placeholder="`Выберите ${config.label || config.name}`"
                 multiple
                 class="custom-select"
                 @update:value="applyNodeConfig"
               />
 
-              <!-- 布尔类型配置 -->
+              <!-- 布尔ТипНастроить -->
               <NSwitch
                 v-else-if="config.type === 'bool'"
                 v-model:value="formValue[config.name]"
@@ -824,20 +824,20 @@ const getTypeOptions = () => {
                 @update:value="applyNodeConfig"
               />
 
-              <!-- 数字类型配置 -->
+              <!-- число字ТипНастроить -->
               <NInputNumber
                 v-else-if="config.type === 'int' || config.type === 'float'"
                 v-model:value="formValue[config.name]"
                 :precision="config.type === 'float' ? 2 : 0"
-                :placeholder="`请输入${config.label || config.name}`"
+                :placeholder="`Введите ${config.label || config.name}`"
                 class="custom-input-number"
                 @update:value="applyNodeConfig"
               />
             </div>
           </NCollapseItem>
 
-          <!-- 正常模式下的代码编辑器 -->
-          <NCollapseItem v-if="isCodeNode && !isEditorFullscreen" title="代码编辑器" name="4">
+          <!-- НормаРежим下 КодРедактировать器 -->
+          <NCollapseItem v-if="isCodeNode && !isEditorFullscreen" title="КодРедактировать器" name="4">
             <div class="code-editor-section">
               <div class="code-editor-container">
                 <div class="code-editor-header">
@@ -852,7 +852,7 @@ const getTypeOptions = () => {
                           <ExpandOutline />
                         </NIcon>
                       </template>
-                      全屏编辑
+                      全屏Редактировать
                     </NButton>
                   </NSpace>
                 </div>
@@ -872,7 +872,7 @@ const getTypeOptions = () => {
               </div>
             </div>
           </NCollapseItem>
-          <!-- 全屏编辑器模式 -->
+          <!-- 全屏Редактировать器Режим -->
           <Teleport to="body" v-if="isEditorFullscreen">
             <div class="fullscreen-editor-container">
               <div class="fullscreen-editor-header">
@@ -880,7 +880,7 @@ const getTypeOptions = () => {
                   <NIcon size="18">
                     <CodeOutline />
                   </NIcon>
-                  <span>代码编辑器</span>
+                  <span>КодРедактировать器</span>
                 </div>
                 <NSpace>
                   <NButton
@@ -917,7 +917,7 @@ const getTypeOptions = () => {
         </NCollapse>
       </div>
 
-      <NEmpty v-else description="请选择一个节点进行配置" class="empty-config">
+      <NEmpty v-else description="Выберите один Узел进строкаНастроить" class="empty-config">
         <template #icon>
           <NIcon size="48" class="empty-icon">
             <svg
@@ -1237,7 +1237,7 @@ const getTypeOptions = () => {
   border-radius: 6px;
 }
 
-/* 添加内联表单相关样式 */
+/* Добавить内联Формасвязанный с 样式 */
 .port-management {
   display: flex;
   justify-content: center;

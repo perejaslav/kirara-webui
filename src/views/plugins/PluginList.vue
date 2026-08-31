@@ -36,7 +36,7 @@ const {
 const createColumns = (): DataTableColumns<PluginInfo> => {
   return [
     {
-      title: '名称',
+      title: 'Название',
       key: 'name',
       render(row) {
         return h('div', {}, [
@@ -46,11 +46,11 @@ const createColumns = (): DataTableColumns<PluginInfo> => {
       }
     },
     {
-      title: '描述',
+      title: 'Описание',
       key: 'description'
     },
     {
-      title: '版本',
+      title: 'Версия',
       key: 'version'
     },
     {
@@ -58,7 +58,7 @@ const createColumns = (): DataTableColumns<PluginInfo> => {
       key: 'author'
     },
     {
-      title: '类型',
+      title: 'Тип',
       key: 'is_internal',
       render(row) {
         return h(
@@ -66,12 +66,12 @@ const createColumns = (): DataTableColumns<PluginInfo> => {
           {
             type: row.is_internal ? 'info' : 'success'
           },
-          { default: () => (row.is_internal ? '内部插件' : '第三方插件') }
+          { default: () => (row.is_internal ? 'ВнутреннийПлагины' : '第三方Плагины') }
         )
       }
     },
     {
-      title: '状态',
+      title: 'Статус',
       key: 'is_enabled',
       render(row) {
         return h(NSwitch, {
@@ -82,7 +82,7 @@ const createColumns = (): DataTableColumns<PluginInfo> => {
       }
     },
     {
-      title: '操作',
+      title: 'Действие',
       key: 'actions',
       render(row) {
         return h(
@@ -97,7 +97,7 @@ const createColumns = (): DataTableColumns<PluginInfo> => {
                   disabled: row.is_internal,
                   onClick: () => updatePlugin(row)
                 },
-                { default: () => '更新' }
+                { default: () => 'Обновить' }
               ),
               h(
                 NButton,
@@ -107,7 +107,7 @@ const createColumns = (): DataTableColumns<PluginInfo> => {
                   disabled: row.is_internal,
                   onClick: () => uninstallPlugin(row)
                 },
-                { default: () => '卸载' }
+                { default: () => 'Удалить' }
               )
             ]
           }
@@ -125,7 +125,7 @@ onMounted(() => {
 <template>
   <div class="plugin-list">
     <n-space vertical :size="16">
-      <n-card title="已安装插件">
+      <n-card title="УстановленныеПлагины">
         <template #header-extra>
           <NButton type="primary" @click="showInstallModal = true" class="create-button">
             <template #icon>
@@ -133,7 +133,7 @@ onMounted(() => {
                 <AddOutline />
               </NIcon>
             </template>
-            安装插件
+            УстановитьПлагины
           </NButton>
         </template>
         <n-spin :show="loading">
@@ -142,24 +142,24 @@ onMounted(() => {
       </n-card>
     </n-space>
 
-    <!-- 安装插件表单 -->
+    <!-- УстановитьПлагиныФорма -->
     <n-modal v-model:show="showInstallModal">
-      <n-card style="width: 400px" title="安装插件">
+      <n-card style="width: 400px" title="УстановитьПлагины">
         <n-form :model="installForm" label-placement="left" label-width="100">
           <n-form-item label="Pypi 包名" path="package_name">
             <n-input
               v-model:value="installForm.package_name"
-              placeholder="请输入插件的 Pypi 包名"
+              placeholder="Введите Плагины  Pypi 包名"
             />
           </n-form-item>
-          <n-form-item label="版本" path="version">
-            <n-input v-model:value="installForm.version" placeholder="请输入版本号（可选）" />
+          <n-form-item label="Версия" path="version">
+            <n-input v-model:value="installForm.version" placeholder="Введите Версия号（необязательно）" />
           </n-form-item>
         </n-form>
         <template #footer>
           <n-space justify="end">
-            <n-button @click="showInstallModal = false">取消</n-button>
-            <n-button type="primary" :loading="loading" @click="installPlugin">确定</n-button>
+            <n-button @click="showInstallModal = false">Отмена</n-button>
+            <n-button type="primary" :loading="loading" @click="installPlugin">Подтвердить</n-button>
           </n-space>
         </template>
       </n-card>

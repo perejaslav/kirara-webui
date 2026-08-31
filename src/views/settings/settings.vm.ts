@@ -38,7 +38,7 @@ export function useSettingsViewModel() {
   const message = useMessage()
   const dialog = useDialog()
 
-  // 预设的镜像源选项
+  // 预设 镜像ИсточникОпция
   const pypiRegistryOptions: SelectOption[] = [
     { label: 'PyPI 官方', value: 'https://pypi.org/simple' },
     { label: '阿里云镜像', value: 'https://mirrors.aliyun.com/pypi/simple' },
@@ -50,7 +50,7 @@ export function useSettingsViewModel() {
     { label: '淘宝镜像', value: 'https://registry.npmmirror.com' }
   ]
 
-  // 处理错误信息
+  // ОбработкаОшибкаИнформация
   const handleError = (error: any, defaultMessage: string) => {
     console.error(defaultMessage + ':', error)
     if (error.response?.data?.message) {
@@ -62,20 +62,20 @@ export function useSettingsViewModel() {
     }
   }
 
-  // 获取系统配置
+  // ЗагрузкаСистемаНастроить
   const fetchConfig = async () => {
     loading.value = true
     try {
       const response = await http.get<SystemConfig>('/system/config')
       config.value = response
     } catch (error: any) {
-      handleError(error, '获取系统配置失败')
+      handleError(error, 'ЗагрузкаСистемаНастроитьОшибка')
     } finally {
       loading.value = false
     }
   }
 
-  // 保存Web配置
+  // СохранитьWebНастроить
   const saveWebConfig = async () => {
     loading.value = true
     try {
@@ -85,45 +85,45 @@ export function useSettingsViewModel() {
       )
       if (response.restart_required) {
         dialog.warning({
-          title: '需要重启',
-          content: '修改Web配置需要重启服务才能生效，是否继续？',
-          positiveText: '确定',
-          negativeText: '取消',
+          title: 'нужно Перезапуск',
+          content: 'ИзменитьWebНастроитьнужно ПерезапускСервис才能生效，ДаНет继续？',
+          positiveText: 'Подтвердить',
+          negativeText: 'Отмена',
           onPositiveClick: async () => {
-            message.success('保存配置成功')
-            // 调用重启接口
+            message.success('СохранитьНастроитьУспешно')
+            // 调用ПерезапускИнтерфейс
             await http.post('/system/restart')
           }
         })
       }
     } catch (error: any) {
-      handleError(error, '保存Web配置失败')
+      handleError(error, 'СохранитьWebНастроитьОшибка')
     } finally {
       loading.value = false
     }
   }
 
-  // 保存插件配置
+  // СохранитьПлагиныНастроить
   const savePluginsConfig = async () => {
     loading.value = true
     try {
       await http.post('/system/config/plugins', config.value.plugins)
-      message.success('保存插件配置成功')
+      message.success('СохранитьПлагиныНастроитьУспешно')
     } catch (error: any) {
-      handleError(error, '保存插件配置失败')
+      handleError(error, 'СохранитьПлагиныНастроитьОшибка')
     } finally {
       loading.value = false
     }
   }
 
-  // 保存更新源配置
+  // СохранитьОбновитьИсточникНастроить
   const saveUpdateConfig = async () => {
     loading.value = true
     try {
       await http.post('/system/config/update', config.value.update)
-      message.success('保存更新源配置成功')
+      message.success('СохранитьОбновитьИсточникНастроитьУспешно')
     } catch (error: any) {
-      handleError(error, '保存更新源配置失败')
+      handleError(error, 'СохранитьОбновитьИсточникНастроитьОшибка')
     } finally {
       loading.value = false
     }

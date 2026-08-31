@@ -1,19 +1,19 @@
 <template>
   <div class="media-list-container">
-    <n-card title="媒体管理" class="main-card">
+    <n-card title="Медиа" class="main-card">
       <template #header-extra>
         <n-space>
           <n-button @click="openConfigModal" class="action-button">
             <div class="i-carbon-settings mr-1"></div>
-            配置
+            Настроить
           </n-button>
           <n-button @click="cleanupUnreferenced" class="action-button">
             <div class="i-carbon-document-blank mr-1"></div>
-            清理无用资源
+            Очистить неиспользуемые файлы
           </n-button>
           <n-button @click="selectAll" class="action-button">
             <div class="i-carbon-select-all mr-1"></div>
-            全选本页
+            Выбрать всё на странице
           </n-button>
           <n-button
             type="error"
@@ -22,19 +22,19 @@
             class="action-button"
           >
             <div class="i-carbon-trash-can mr-1"></div>
-            批量删除
+            МассовоУдалить
           </n-button>
         </n-space>
       </template>
 
       <n-space vertical size="large">
-        <p class="description">在这里可以查看所有收到和发送的媒体文件，并进行管理。</p>
+        <p class="description">в 这里可以Просмотр所有收到и发送 媒体Файл，并进строкаУправление。</p>
 
-        <!-- 新增：系统信息展示 -->
-        <n-card title="系统概览" class="system-info-card" v-if="!systemInfoLoading && systemInfo">
+        <!-- Добавить：СистемаИнформация展示 -->
+        <n-card title="Система概览" class="system-info-card" v-if="!systemInfoLoading && systemInfo">
           <n-grid :cols="5" :x-gap="16" :y-gap="16">
             <n-grid-item>
-              <n-statistic label="媒体总数" :value="systemInfo.total_media_count">
+              <n-statistic label="媒体Всего" :value="systemInfo.total_media_count">
                 <template #prefix>
                   <div class="i-carbon-data-view-alt mr-1"></div>
                 </template>
@@ -48,7 +48,7 @@
               </n-statistic>
             </n-grid-item>
             <n-grid-item>
-              <n-statistic label="磁盘已用" :value="formatFileSize(systemInfo.disk_used)">
+              <n-statistic label="磁盘Уже 用" :value="formatFileSize(systemInfo.disk_used)">
                 <template #prefix>
                   <div class="i-carbon-chart-bar mr-1"></div>
                 </template>
@@ -56,7 +56,7 @@
               </n-statistic>
             </n-grid-item>
             <n-grid-item>
-              <n-statistic label="自动清理未引用">
+              <n-statistic label="自动清理Не Ссылка">
                 <template #prefix>
                   <div class="i-carbon-clean mr-1"></div>
                 </template>
@@ -64,20 +64,20 @@
                   :type="systemInfo.auto_remove_unreferenced ? 'success' : 'warning'"
                   size="small"
                 >
-                  {{ systemInfo.auto_remove_unreferenced ? '已启用' : '已禁用' }}
+                  {{ systemInfo.auto_remove_unreferenced ? 'Уже Включить' : 'Уже Отключить' }}
                 </n-tag>
-                <template #suffix> ({{ systemInfo.cleanup_duration }} 天) </template>
+                <template #suffix> ({{ systemInfo.cleanup_duration }} д) </template>
               </n-statistic>
             </n-grid-item>
             <n-grid-item>
-              <n-statistic label="上次清理时间">
+              <n-statistic label="Последняя очистка">
                 <template #prefix>
                   <div class="i-carbon-time mr-1"></div>
                 </template>
                 {{
                   systemInfo.last_cleanup_time && systemInfo.last_cleanup_time > 0
                     ? formatDateTime(systemInfo.last_cleanup_time)
-                    : '从未执行'
+                    : 'из Не Выполнить'
                 }}
               </n-statistic>
             </n-grid-item>
@@ -85,13 +85,13 @@
         </n-card>
         <n-spin v-if="systemInfoLoading" size="small" class="system-info-loading" />
 
-        <!-- 搜索条件 -->
-        <n-card title="搜索条件" class="search-card">
+        <!-- Поискшт.件 -->
+        <n-card title="Поискшт.件" class="search-card">
           <n-grid :cols="4" :x-gap="16">
             <n-grid-item>
               <n-input
                 v-model:value="searchParams.query"
-                placeholder="搜索关键词"
+                placeholder="ПоискКлючевое слово"
                 clearable
                 class="search-input"
               >
@@ -103,7 +103,7 @@
             <n-grid-item>
               <n-select
                 v-model:value="searchParams.content_type"
-                placeholder="媒体类型"
+                placeholder="媒体Тип"
                 :options="contentTypeOptions"
                 clearable
                 class="search-select"
@@ -123,18 +123,18 @@
               <n-space justify="end">
                 <n-button @click="resetSearch" class="reset-button">
                   <div class="i-carbon-reset mr-1"></div>
-                  重置
+                  Сбросить
                 </n-button>
                 <n-button type="primary" @click="handleSearch" class="search-button">
                   <div class="i-carbon-search mr-1"></div>
-                  搜索
+                  Поиск
                 </n-button>
               </n-space>
             </n-grid-item>
           </n-grid>
         </n-card>
 
-        <!-- 媒体列表 -->
+        <!-- 媒体Список -->
         <div class="media-grid" v-if="!loading">
           <n-grid :cols="5" :x-gap="16" :y-gap="16">
             <n-grid-item v-for="(item, index) in mediaList" :key="item.id">
@@ -202,7 +202,7 @@
 
         <n-empty
           v-if="!loading && mediaList.length === 0"
-          description="暂无媒体文件"
+          description="Нет 媒体Файл"
           class="empty-state"
         >
           <template #icon>
@@ -212,7 +212,7 @@
 
         <n-spin v-if="loading" size="large" class="loading-spinner" />
 
-        <!-- 分页 -->
+        <!-- Пагинация -->
         <n-pagination
           v-if="!loading && mediaList.length > 0"
           v-model:page="searchParams.page"
@@ -227,13 +227,13 @@
       </n-space>
     </n-card>
 
-    <!-- 预览对话框 -->
+    <!-- ПредпросмотрДиалог -->
     <n-modal
       v-model:show="showPreviewModal"
       preset="card"
       class="preview-modal"
       :style="{ width: '900px' }"
-      title="媒体预览"
+      title="媒体Предпросмотр"
       :mask-closable="false"
       :show-footer="false"
     >
@@ -259,43 +259,43 @@
                 controls
                 class="preview-audio"
               ></audio>
-              <n-card v-else title="无法预览" size="small" class="preview-fallback">
+              <n-card v-else title="无法Предпросмотр" size="small" class="preview-fallback">
                 <div class="i-carbon-document-unknown text-6xl mb-4"></div>
                 <n-button @click="downloadMedia(previewItem)" class="download-button">
                   <div class="i-carbon-download mr-1"></div>
-                  下载文件
+                  СкачатьФайл
                 </n-button>
               </n-card>
             </div>
           </n-grid-item>
           <n-grid-item>
             <div class="media-preview-metadata">
-              <n-descriptions title="文件信息" :column="1" class="preview-info">
-                <n-descriptions-item label="文件名">
+              <n-descriptions title="ФайлИнформация" :column="1" class="preview-info">
+                <n-descriptions-item label="Файл名">
                   <div class="flex items-center">
                     <div class="i-carbon-document mr-2"></div>
                     {{ previewItem.metadata.filename }}
                   </div>
                 </n-descriptions-item>
-                <n-descriptions-item label="大小">
+                <n-descriptions-item label="Размер">
                   <div class="flex items-center">
                     <div class="i-carbon-document-size mr-2"></div>
                     {{ formatFileSize(previewItem.metadata.size) }}
                   </div>
                 </n-descriptions-item>
-                <n-descriptions-item label="类型">
+                <n-descriptions-item label="Тип">
                   <div class="flex items-center">
                     <div class="i-carbon-image-service mr-2"></div>
                     {{ previewItem.metadata.content_type }}
                   </div>
                 </n-descriptions-item>
-                <n-descriptions-item label="上传时间">
+                <n-descriptions-item label="Время загрузки">
                   <div class="flex items-center">
                     <div class="i-carbon-time mr-2"></div>
                     {{ formatDateTime(previewItem.metadata.upload_time) }}
                   </div>
                 </n-descriptions-item>
-                <n-descriptions-item label="来源" v-if="previewItem.metadata.source">
+                <n-descriptions-item label="来Источник" v-if="previewItem.metadata.source">
                   <div class="flex items-center">
                     <div class="i-carbon-information-source mr-2"></div>
                     {{ previewItem.metadata.source }}
@@ -306,7 +306,7 @@
               <div class="preview-actions">
                 <n-button @click="downloadMedia(previewItem)" class="preview-action-button">
                   <div class="i-carbon-download mr-1"></div>
-                  下载
+                  Скачать
                 </n-button>
                 <n-button
                   type="error"
@@ -314,19 +314,19 @@
                   class="preview-action-button"
                 >
                   <div class="i-carbon-trash-can mr-1"></div>
-                  删除
+                  Удалить
                 </n-button>
                 <n-button @click="showPreviewModal = false" class="preview-action-button">
                   <div class="i-carbon-close mr-1"></div>
-                  关闭
+                  Закрыть
                 </n-button>
               </div>
             </div>
           </n-grid-item>
         </n-grid>
 
-        <!-- 引用列表表格 -->
-        <n-divider>引用列表</n-divider>
+        <!-- СсылкаСписок表格 -->
+        <n-divider>СсылкаСписок</n-divider>
         <div class="references-table-container">
           <n-data-table
             :columns="referenceColumns"
@@ -341,28 +341,28 @@
       </div>
     </n-modal>
 
-    <!-- 新增：配置对话框 -->
+    <!-- Добавить：НастроитьДиалог -->
     <n-modal
       v-model:show="showConfigModal"
       preset="card"
-      title="媒体配置"
+      title="媒体Настроить"
       :style="{ width: '500px' }"
       :mask-closable="false"
     >
       <n-space vertical>
-        <n-form-item label="自动清理未引用资源">
+        <n-form-item label="自动清理Не СсылкаРесурс">
           <n-switch v-model:value="configAutoRemoveUnreferenced" />
         </n-form-item>
-        <n-form-item label="未引用资源保留天数" v-if="configAutoRemoveUnreferenced">
-          <n-input-number v-model:value="configCleanupDuration" :min="1" placeholder="输入天数">
-            <template #suffix>天</template>
+        <n-form-item label="Не СсылкаРесурс保留дчисло" v-if="configAutoRemoveUnreferenced">
+          <n-input-number v-model:value="configCleanupDuration" :min="1" placeholder="Входдчисло">
+            <template #suffix>д</template>
           </n-input-number>
         </n-form-item>
       </n-space>
       <template #footer>
         <n-space justify="end">
-          <n-button @click="showConfigModal = false">取消</n-button>
-          <n-button type="primary" @click="saveConfig">保存</n-button>
+          <n-button @click="showConfigModal = false">Отмена</n-button>
+          <n-button type="primary" @click="saveConfig">Сохранить</n-button>
         </n-space>
       </template>
     </n-modal>
@@ -402,9 +402,9 @@ import { ImageOutline } from '@vicons/ionicons5'
 import { useMediaViewModel } from './media.vm'
 import type { ReferenceRow } from './media.vm'
 
-// 使用MVVM模式的视图模型
+// ИспользованиеMVVMРежим 视图Модель
 const {
-  // 状态
+  // Статус
   mediaList,
   loading,
   total,
@@ -420,7 +420,7 @@ const {
   configCleanupDuration,
   configAutoRemoveUnreferenced,
 
-  // 方法
+  // Метод
   fetchMediaList,
   handleSearch,
   resetSearch,
@@ -438,23 +438,23 @@ const {
   saveConfig,
   openConfigModal,
 
-  // 引用相关
+  // Ссылкасвязанный с 
   viewReference,
   deleteReference,
 
-  // 工具函数
+  // Инструментфункция
   formatFileSize,
   formatDate,
   formatDateTime
 } = useMediaViewModel()
 
-// 初始化时加载媒体列表和系统信息
+// Инициализация时Загрузка списка медиаиСистемаИнформация
 onMounted(() => {
   fetchMediaList()
   fetchSystemInfo()
 })
 
-// 分页处理函数
+// ПагинацияОбработкафункция
 const handlePageChange = (page: number) => {
   searchParams.page = page
   fetchMediaList()
@@ -462,11 +462,11 @@ const handlePageChange = (page: number) => {
 
 const handlePageSizeChange = (pageSize: number) => {
   searchParams.page_size = pageSize
-  searchParams.page = 1 // 切换页面大小时，重置为第一页
+  searchParams.page = 1 // Переключитьстраница面大ч，Сбросить为第一страница
   fetchMediaList()
 }
 
-// 获取媒体类型标签
+// Загрузка媒体ТипВкладка
 const getMediaTypeLabel = (contentType: string) => {
   if (contentType.startsWith('image/')) {
     return '图片'
@@ -475,11 +475,11 @@ const getMediaTypeLabel = (contentType: string) => {
   } else if (contentType.startsWith('audio/')) {
     return '音频'
   } else {
-    return '文件'
+    return 'Файл'
   }
 }
 
-// 引用表格列定义
+// Ссылка表格столбец定义
 const referenceColumns = [
   {
     title: '#',
@@ -488,19 +488,19 @@ const referenceColumns = [
     render: (_: ReferenceRow, index: number) => index + 1
   },
   {
-    title: '引用模块',
+    title: 'СсылкаМодуль',
     key: 'module',
     width: 150
   },
   {
-    title: '引用 key',
+    title: 'Ссылка key',
     key: 'key',
     ellipsis: {
       tooltip: true
     }
   },
   {
-    title: '操作',
+    title: 'Действие',
     key: 'actions',
     width: 150,
     render: (row: ReferenceRow) => {
@@ -520,7 +520,7 @@ const referenceColumns = [
                 }
               },
               {
-                default: () => [h('div', { class: 'i-carbon-view mr-1' }), '查看']
+                default: () => [h('div', { class: 'i-carbon-view mr-1' }), 'Просмотр']
               }
             ),
             h(
@@ -535,7 +535,7 @@ const referenceColumns = [
                 }
               },
               {
-                default: () => [h('div', { class: 'i-carbon-trash-can mr-1' }), '删除']
+                default: () => [h('div', { class: 'i-carbon-trash-can mr-1' }), 'Удалить']
               }
             )
           ]
@@ -545,7 +545,7 @@ const referenceColumns = [
   }
 ]
 
-// 处理引用数据
+// ОбработкаСсылкаДанные
 const referenceData = computed(() => {
   if (!previewItem.value || !previewItem.value.metadata.references) {
     return []
@@ -564,12 +564,12 @@ const referenceData = computed(() => {
   })
 })
 
-// 检查媒体项是否有引用
+// 检查媒体пунктДаНет有Ссылка
 const hasReferences = (item: any) => {
   return item.metadata.references && item.metadata.references.length > 0
 }
 
-// 获取媒体项的引用数量
+// Загрузка媒体пункт СсылкаКоличество
 const getReferencesCount = (item: any) => {
   return item.metadata.references ? item.metadata.references.length : 0
 }
@@ -816,7 +816,7 @@ const getReferencesCount = (item: any) => {
   font-weight: 600;
 }
 
-/* 响应式调整 */
+/* Ответкоррекция */
 @media (max-width: 1200px) {
   .system-info-card .n-grid {
     grid-template-columns: repeat(3, 1fr) !important;
@@ -870,7 +870,7 @@ const getReferencesCount = (item: any) => {
   }
 }
 
-/* 引用表格样式 */
+/* Ссылка表格样式 */
 .references-table-container {
   margin-top: 16px;
 }
@@ -903,12 +903,12 @@ const getReferencesCount = (item: any) => {
   justify-content: center;
 }
 
-/* 预览模态框样式调整 */
+/* ПредпросмотрОкно样коррекция */
 .preview-modal {
   max-width: 90vw;
 }
 
-/* 新增：系统信息卡片样式 */
+/* Добавить：СистемаИнформацияКарточка样式 */
 .system-info-card {
   border-radius: 16px;
   background-color: var(--bg-color);
@@ -921,7 +921,7 @@ const getReferencesCount = (item: any) => {
   padding: 1rem;
 }
 
-/* 调整统计项图标大小和对齐 */
+/* 调整Статистикапункт图标Размери对齐 */
 .n-statistic .n-statistic__prefix .i-carbon-data-view-alt,
 .n-statistic .n-statistic__prefix .i-carbon-document-size,
 .n-statistic .n-statistic__prefix .i-carbon-chart-bar,
@@ -930,7 +930,7 @@ const getReferencesCount = (item: any) => {
   vertical-align: -0.2em;
 }
 
-/* 配置模态框样式 */
+/* НастроитьОкно样式 */
 .n-form-item {
   margin-bottom: 1rem;
 }

@@ -22,7 +22,7 @@ export function usePluginViewModel() {
   const rules: FormRules = {
     market_base_url: {
       required: true,
-      message: '请输入插件市场地址',
+      message: 'Введите ПлагиныАдрес маркета',
       trigger: 'blur'
     }
   }
@@ -36,7 +36,7 @@ export function usePluginViewModel() {
       if (error.response?.data?.message) {
         message.error(error.response.data.message)
       } else {
-        message.error('获取配置失败')
+        message.error('ЗагрузкаНастроитьОшибка')
       }
     } finally {
       loading.value = false
@@ -47,12 +47,12 @@ export function usePluginViewModel() {
     loading.value = true
     try {
       await http.post('/system/config/plugins', formData.value)
-      message.success('保存配置成功')
+      message.success('СохранитьНастроитьУспешно')
     } catch (error: any) {
       if (error.response?.data?.message) {
         message.error(error.response.data.message)
       } else {
-        message.error('保存配置失败')
+        message.error('СохранитьНастроитьОшибка')
       }
     } finally {
       loading.value = false

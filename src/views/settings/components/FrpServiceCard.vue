@@ -57,31 +57,31 @@ const saveConfig = () => {
       if (!errors) {
         handleSubmit()
       } else {
-        console.error('表单验证失败', errors)
+        console.error('ФормаПроверкаОшибка', errors)
       }
     })
     .catch((error) => {
-      console.error('表单验证失败', error)
+      console.error('ФормаПроверкаОшибка', error)
     })
 }
 </script>
 
 <template>
-  <n-card title="FRP 内网穿透" class="settings-card">
+  <n-card title="FRP-туннель" class="settings-card">
     <div style="margin-bottom: 16px">
       <n-text>
         FRP
-        是一个可用于内网穿透的高性能的反向代理应用，可以帮助您将本地服务暴露到公网，方便远程访问和管理，或者接收
-        IM 平台的 Webhook。
+        Высокопроизводительный обратный прокси для проброса локального сервиса в интернет
+        и приёма webhook от мессенджеров.
         <a href="https://gofrp.org/zh-cn/docs/setup/" target="_blank"
-          >查看 FRP 官方文档了解如何搭建服务端。</a
+          >См. официальную документацию FRP по настройке сервера.。</a
         >
       </n-text>
     </div>
 
     <n-spin :show="loading && !isDownloading">
       <div v-if="!isInstalled" class="frp-not-installed">
-        <n-alert type="warning" title="FRP 客户端未安装">
+        <n-alert type="warning" title="FRP КлиентНе Установить">
           <template #icon>
             <n-icon>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -93,7 +93,7 @@ const saveConfig = () => {
             </n-icon>
           </template>
           <div>
-            <p>您需要先下载 FRP 客户端才能使用内网穿透功能。</p>
+            <p>您нужно 先Скачать FRP Клиент才能Использование内网穿透功能。</p>
             <n-button
               type="primary"
               :loading="downloading && !isDownloading"
@@ -101,7 +101,7 @@ const saveConfig = () => {
               @click="downloadFrpc"
               style="margin-top: 8px"
             >
-              {{ isDownloading ? '下载中...' : '下载 FRP 客户端' }}
+              {{ isDownloading ? 'Скачать...' : 'Скачать FRP Клиент' }}
             </n-button>
 
             <div
@@ -111,7 +111,7 @@ const saveConfig = () => {
               <n-alert
                 v-if="hasDownloadError"
                 type="error"
-                title="下载失败"
+                title="Ошибка загрузки"
                 style="margin-bottom: 16px"
               >
                 {{ downloadErrorMessage }}
@@ -132,10 +132,10 @@ const saveConfig = () => {
                 <n-text depth="3">
                   {{
                     hasDownloadError
-                      ? '下载失败'
+                      ? 'Ошибка загрузки'
                       : downloadStatus === 'completed'
-                      ? '下载完成'
-                      : `正在下载 FRP 客户端 (${downloadProgress.toFixed(1)}%)`
+                      ? 'Скачать完成'
+                      : `正в Скачать FRP Клиент (${downloadProgress.toFixed(1)}%)`
                   }}
                 </n-text>
 
@@ -151,13 +151,13 @@ const saveConfig = () => {
       <div v-else>
         <div class="frp-status">
           <n-space align="center">
-            <n-text>状态:</n-text>
+            <n-text>Статус:</n-text>
             <n-tag :type="isRunning ? 'success' : 'error'">
-              {{ isRunning ? '运行中' : '已停止' }}
+              {{ isRunning ? '运строка...' : 'Уже Остановить' }}
             </n-tag>
-            <n-text v-if="version">版本: {{ version }}</n-text>
+            <n-text v-if="version">Версия: {{ version }}</n-text>
             <template v-if="isRunning && status?.remote_url">
-              <n-text>远程地址:</n-text>
+              <n-text>远程Адрес:</n-text>
               <n-tag type="info">
                 <a :href="status?.remote_url" target="_blank">{{ status?.remote_url }}</a>
               </n-tag>
@@ -165,7 +165,7 @@ const saveConfig = () => {
           </n-space>
         </div>
 
-        <n-alert v-if="hasError" type="error" title="错误信息" style="margin: 16px 0">
+        <n-alert v-if="hasError" type="error" title="ОшибкаИнформация" style="margin: 16px 0">
           {{ status?.error_message }}
         </n-alert>
 
@@ -179,53 +179,53 @@ const saveConfig = () => {
           label-width="120"
           require-mark-placement="right-hanging"
         >
-          <n-form-item label="启用服务" path="enable">
+          <n-form-item label="ВключитьСервис" path="enable">
             <n-switch v-model:value="formData.enable" />
             <template #feedback>
-              <n-text depth="3">启用后，系统将在启动时自动启动 FRP 服务</n-text>
+              <n-text depth="3">Включить后，Системав Запустить时自动Запустить FRP Сервис</n-text>
             </template>
           </n-form-item>
 
-          <n-form-item label="服务器地址" path="server_addr">
-            <n-input v-model:value="formData.server_addr" placeholder="请输入 FRP 服务器地址" />
+          <n-form-item label="СерверАдрес" path="server_addr">
+            <n-input v-model:value="formData.server_addr" placeholder="Введите  FRP СерверАдрес" />
             <template #feedback>
-              <n-text depth="3">FRP 服务器的 IP 地址或域名</n-text>
+              <n-text depth="3">FRP Сервер  IP Адресили域名</n-text>
             </template>
           </n-form-item>
 
-          <n-form-item label="服务器端口" path="server_port">
+          <n-form-item label="СерверПорт" path="server_port">
             <n-input-number
               v-model:value="formData.server_port"
-              placeholder="请输入 FRP 服务器端口"
+              placeholder="Введите  FRP СерверПорт"
             />
             <template #feedback>
-              <n-text depth="3">FRP 服务器的端口号，默认为 7000</n-text>
+              <n-text depth="3">FRP Сервер Порт，По умолчанию为 7000</n-text>
             </template>
           </n-form-item>
 
-          <n-form-item label="连接令牌" path="token">
+          <n-form-item label="Подключить令牌" path="token">
             <n-input
               v-model:value="formData.token"
-              placeholder="请输入连接令牌"
+              placeholder="Введите Подключить令牌"
               type="password"
               show-password-on="click"
             />
             <template #feedback>
-              <n-text depth="3">FRP 服务器的连接令牌，如果服务器未设置则留空</n-text>
+              <n-text depth="3">FRP Сервер Подключить令牌，если Серверне заданы 则留空</n-text>
             </template>
           </n-form-item>
 
-          <n-form-item label="远程端口" path="remote_port">
-            <n-input-number v-model:value="formData.remote_port" placeholder="请输入远程端口" />
+          <n-form-item label="远程Порт" path="remote_port">
+            <n-input-number v-model:value="formData.remote_port" placeholder="Введите 远程Порт" />
             <template #feedback>
-              <n-text depth="3">映射到公网的端口号，设置为 0 表示由服务器随机分配</n-text>
+              <n-text depth="3">映射到公网 Порт，Настройка为 0 表示由Сервер随机分配</n-text>
             </template>
           </n-form-item>
         </n-form>
 
         <div style="margin-top: 24px">
           <n-space justify="end">
-            <n-button type="primary" :loading="loading" @click="saveConfig"> 保存配置 </n-button>
+            <n-button type="primary" :loading="loading" @click="saveConfig"> СохранитьНастроить </n-button>
           </n-space>
         </div>
       </div>

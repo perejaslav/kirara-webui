@@ -23,7 +23,7 @@ interface AdapterBase {
   name: string
   adapter: string
   config: Record<string, any>
-  [key: string]: any // 允许添加额外的字段
+  [key: string]: any // 允许Добавить额外 字段
 }
 
 interface Props {
@@ -56,13 +56,13 @@ const defaultFormModel = props.modelValue
 
 const formRules = ref<any>({
   name: [
-    { required: true, message: '请输入适配器名称', trigger: 'blur' },
+    { required: true, message: 'Введите АдаптерНазвание', trigger: 'blur' },
     {
       validator: (rule: any, value: any) => {
         if (
           adapters.value.some((adapter) => adapter.name === value && modalType.value === 'create')
         ) {
-          return Promise.reject(new Error('适配器名称已存在'))
+          return Promise.reject(new Error('АдаптерНазваниеУже есть  '))
         } else {
           return Promise.resolve()
         }
@@ -70,13 +70,13 @@ const formRules = ref<any>({
       trigger: 'blur'
     }
   ],
-  adapter: [{ required: true, message: '请选择适配器类型', trigger: 'change' }]
+  adapter: [{ required: true, message: 'Выберите Тип адаптера', trigger: 'change' }]
 })
 
 const emit = defineEmits(['update:modelValue'])
 const formModel = ref<AdapterBase>({ ...props.modelValue })
 
-// 监听 props.modelValue 的变化
+// Отслеживание изменения props.modelValue
 watch(
   () => props.modelValue,
   (newValue) => {
@@ -88,20 +88,20 @@ watch(
   { deep: true }
 )
 
-// 重置表单
+// СброситьФорма
 const resetForm = () => {
   formModel.value = { ...defaultFormModel }
   emit('update:modelValue', formModel.value)
 }
 
-// 修改添加适配器的点击处理
+// ИзменитьДобавитьАдаптер 点击Обработка
 const handleAddClick = () => {
   modalType.value = 'create'
   resetForm()
   showModal.value = true
 }
 
-// 修改编辑适配器的处理
+// ИзменитьРедактироватьАдаптер Обработка
 const handleEdit = (row: any) => {
   modalType.value = 'edit'
   formModel.value = {
@@ -113,43 +113,43 @@ const handleEdit = (row: any) => {
   showModal.value = true
 }
 
-// 获取适配器类型
+// ЗагрузкаТип адаптера
 const fetchAdapterTypes = async () => {
   try {
     const { types } = await props.api.getAdapterTypes()
     adapterTypes.value = types
   } catch (error) {
-    $message.error('获取适配器类型失败: ' + error)
-    console.error('获取适配器类型失败:', error)
+    $message.error('ЗагрузкаТип адаптераОшибка: ' + error)
+    console.error('ЗагрузкаТип адаптераОшибка:', error)
   }
 }
 
-// 获取所有适配器
+// Загрузка所有Адаптер
 const fetchAdapters = async () => {
   try {
     const response = await props.api.getAdapters()
     adapters.value = response.adapters || response.data?.backends || []
   } catch (error) {
-    $message.error('获取适配器列表失败: ' + error)
-    console.error('获取适配器列表失败:', error)
+    $message.error('ЗагрузкаАдаптерСписокОшибка: ' + error)
+    console.error('ЗагрузкаАдаптерСписокОшибка:', error)
   }
 }
 
-// 获取适配器配置模式
+// ЗагрузкаАдаптерНастроитьРежим
 const fetchAdapterConfigSchema = async (adapterType: string) => {
   try {
     loading.value = true
     const { configSchema: configSchemaData } = await props.api.getAdapterConfigSchema(adapterType)
     configSchema.value = configSchemaData
   } catch (error) {
-    $message.error('获取适配器配置模式失败: ' + error)
-    console.error('获取适配器配置模式失败:', error)
+    $message.error('ЗагрузкаАдаптерНастроитьРежимОшибка: ' + error)
+    console.error('ЗагрузкаАдаптерНастроитьРежимОшибка:', error)
   } finally {
     loading.value = false
   }
 }
 
-// 监听适配器类型变化
+// Слушать Тип адаптераизменение
 watch(
   () => formModel.value.adapter,
   async (newAdapter) => {
@@ -180,7 +180,7 @@ watch(
   { deep: true }
 )
 
-// 监听模态框显示状态
+// Слушать ОкноПоказатьСтатус
 watch(showModal, async (show) => {
   if (show) {
     if (formModel.value.adapter) {
@@ -191,7 +191,7 @@ watch(showModal, async (show) => {
   }
 })
 
-// 创建或更新适配器
+// СоздатьилиОбновитьАдаптер
 const handleSubmit = async () => {
   await handleSubmitActual()
   showModal.value = false
@@ -201,7 +201,7 @@ const handleSubmitActual = async () => {
   try {
     const errors = await formRef.value?.validate()
     if (errors?.warnings?.length) {
-      $message.error('表单填写有误，请修正。')
+      $message.error('Форма填写有误，请修正。')
       return
     }
 
@@ -217,13 +217,13 @@ const handleSubmitActual = async () => {
       } else {
         await props.api.updateAdapter(submitData.name, submitData)
       }
-      $message.success('保存适配器成功')
+      $message.success('СохранитьАдаптерУспешно')
       await fetchAdapters()
     } catch (error) {
-      $message.error('保存适配器失败: ' + error)
+      $message.error('СохранитьАдаптерОшибка: ' + error)
     }
   } catch (error) {
-    $message.error('保存适配器失败: ' + error)
+    $message.error('СохранитьАдаптерОшибка: ' + error)
   } finally {
     processing.value = false
   }
@@ -233,32 +233,32 @@ defineExpose({
   handleSubmitActual
 })
 
-// 删除适配器
+// УдалитьАдаптер
 const handleDelete = async (adapter: any) => {
-  if (confirm(`确定要删除适配器 ${adapter.name} 吗？`)) {
+  if (confirm(`Подтвердить要УдалитьАдаптер ${adapter.name} ?？`)) {
     try {
       processing.value = true
       await props.api.deleteAdapter(adapter.name)
       await fetchAdapters()
-      $message.success('删除适配器成功')
+      $message.success('УдалитьАдаптерУспешно')
     } catch (error) {
-      $message.error('删除适配器失败: ' + error)
+      $message.error('УдалитьАдаптерОшибка: ' + error)
     } finally {
       processing.value = false
     }
   }
 }
 
-// 切换适配器状态
+// ПереключитьАдаптерСтатус
 const handleToggleAdapter = async (adapter: any) => {
   if (props.api.toggleAdapter) {
     try {
       processing.value = true
       await props.api.toggleAdapter(adapter.name, !adapter.is_running)
       await fetchAdapters()
-      $message.success('切换适配器状态成功')
+      $message.success('ПереключитьАдаптерСтатусУспешно')
     } catch (error) {
-      $message.error('切换适配器状态失败: ' + error)
+      $message.error('ПереключитьАдаптерСтатусОшибка: ' + error)
     } finally {
       processing.value = false
     }
@@ -268,18 +268,18 @@ const handleToggleAdapter = async (adapter: any) => {
 const createColumns = (): DataTableColumns<any> => {
   const columns: DataTableColumns<any> = [
     {
-      title: '名称',
+      title: 'Название',
       key: 'name'
     },
     {
-      title: '适配器',
+      title: 'Адаптер',
       key: 'adapter'
     }
   ]
 
   if (props.api.toggleAdapter) {
     columns.push({
-      title: '状态',
+      title: 'Статус',
       key: 'is_running',
       render(row) {
         return h(NSwitch, {
@@ -291,7 +291,7 @@ const createColumns = (): DataTableColumns<any> => {
   }
 
   columns.push({
-    title: '操作',
+    title: 'Действие',
     key: 'actions',
     render(row) {
       return h(
@@ -305,7 +305,7 @@ const createColumns = (): DataTableColumns<any> => {
                 size: 'small',
                 onClick: () => handleEdit(row)
               },
-              { default: () => '编辑' }
+              { default: () => 'Редактировать' }
             ),
             h(
               NButton,
@@ -314,7 +314,7 @@ const createColumns = (): DataTableColumns<any> => {
                 type: 'error',
                 onClick: () => handleDelete(row)
               },
-              { default: () => '删除' }
+              { default: () => 'Удалить' }
             )
           ]
         }
@@ -341,7 +341,7 @@ onMounted(() => {
               <template #icon>
                 <NIcon><AddOutline /></NIcon>
               </template>
-              添加适配器
+              ДобавитьАдаптер
             </NButton>
           </template>
           <slot name="desc"></slot>
@@ -350,11 +350,11 @@ onMounted(() => {
       </n-spin>
     </n-space>
 
-    <!-- 创建/编辑适配器表单 -->
+    <!-- Создать/РедактироватьАдаптерФорма -->
     <n-modal v-model:show="showModal">
       <n-card
         style="width: 900px"
-        :title="modalType === 'create' ? '添加适配器' : '编辑适配器'"
+        :title="modalType === 'create' ? 'ДобавитьАдаптер' : 'РедактироватьАдаптер'"
         :bordered="false"
         size="huge"
         role="dialog"
@@ -369,7 +369,7 @@ onMounted(() => {
               label-width="100"
               :rules="formRules"
             >
-              <n-form-item label="适配器" path="adapter">
+              <n-form-item label="Адаптер" path="adapter">
                 <n-tooltip>
                   <template #trigger>
                     <n-select
@@ -378,15 +378,15 @@ onMounted(() => {
                     />
                   </template>
                   <div>
-                    如果没有找到合适的适配器，可以去
-                    <router-link to="/plugins/market">插件市场</router-link> 逛逛。
+                    если Нет 找到合适 Адаптер，可以去
+                    <router-link to="/plugins/market">Маркет плагинов</router-link> 逛逛。
                   </div>
                 </n-tooltip>
               </n-form-item>
-              <n-form-item label="名称" path="name">
+              <n-form-item label="Название" path="name">
                 <n-input
                   v-model:value="formModel.name"
-                  placeholder="适配器名称用来区分不同的适配器"
+                  placeholder="АдаптерНазвание用来区分不同 Адаптер"
                 />
               </n-form-item>
             </n-form>
@@ -404,8 +404,8 @@ onMounted(() => {
         </div>
         <template #footer>
           <n-space justify="end">
-            <n-button @click="showModal = false">取消</n-button>
-            <n-button type="primary" @click="handleSubmit">确定</n-button>
+            <n-button @click="showModal = false">Отмена</n-button>
+            <n-button type="primary" @click="handleSubmit">Подтвердить</n-button>
           </n-space>
         </template>
       </n-card>

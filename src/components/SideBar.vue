@@ -24,9 +24,9 @@
           <!-- <li :class="{'sidebar-nav-sub-item': true, 'sidebar-nav-sub-item-active': selectAccountIndex == childIndex && selectAccountModelName == type}" v-for="(account, childIndex) in accountList[type]"
                                 @click="onAccountSelect(type, childIndex)" :key="childIndex">
                                 <div>
-                                    <p class="account-remark">账号 {{ childIndex + 1 }}</p>
-                                    <p class="account-status" style="color: mediumseagreen" v-if="account.ok">可用</p>
-                                    <p class="account-status" style="color:brown" v-else>不可用</p>
+                                    <p class="account-remark">Аккаунт {{ childIndex + 1 }}</p>
+                                    <p class="account-status" style="color: mediumseagreen" v-if="account.ok">Доступен</p>
+                                    <p class="account-status" style="color:brown" v-else>Недоступен</p>
                                 </div>
                             </li> -->
         </ul>

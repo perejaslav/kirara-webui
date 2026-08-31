@@ -7,7 +7,7 @@ import { version } from '@/utils/version'
 const appStore = useAppStore()
 const { checkUpdate } = useUpdateViewModel()
 
-// 从环境变量获取版本号
+// из Переменные окруженияЗагрузкаВерсия号
 const webUIVersion = import.meta.env.VITE_APP_VERSION || 'unknown'
 
 const handleCheckUpdate = () => {
@@ -16,34 +16,34 @@ const handleCheckUpdate = () => {
 </script>
 
 <template>
-  <n-card title="版本信息" :bordered="false" class="version-card">
+  <n-card title="Версия" :bordered="false" class="version-card">
     <n-space vertical>
       <div class="version-row">
-        <span class="version-label">WebUI 版本：</span>
+        <span class="version-label">Версия WebUI:</span>
         <n-text>{{ webUIVersion }}</n-text>
         <n-text
           v-if="appStore.updateInfo?.webui_update_available"
           type="success"
           style="margin-left: 8px"
         >
-          (有更新: {{ appStore.updateInfo?.latest_webui_version }})
+          (Есть обновление: {{ appStore.updateInfo?.latest_webui_version }})
         </n-text>
       </div>
 
       <div class="version-row">
-        <span class="version-label">后端版本：</span>
+        <span class="version-label">Версия бэкенда：</span>
         <n-text>{{ appStore.systemStatus.version }}</n-text>
         <n-text
           v-if="appStore.updateInfo?.backend_update_available"
           type="success"
           style="margin-left: 8px"
         >
-          (有更新: {{ appStore.updateInfo?.latest_backend_version }})
+          (Есть обновление: {{ appStore.updateInfo?.latest_backend_version }})
         </n-text>
       </div>
 
       <div style="text-align: right; margin-top: 12px">
-        <n-button type="primary" size="small" @click="handleCheckUpdate"> 检查更新 </n-button>
+        <n-button type="primary" size="small" @click="handleCheckUpdate"> Проверить обновления </n-button>
       </div>
     </n-space>
   </n-card>

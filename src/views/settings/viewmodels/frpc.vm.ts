@@ -44,7 +44,7 @@ export function useFrpcViewModel() {
   const rules: FormRules = {
     server_addr: {
       required: true,
-      message: '请输入服务器地址',
+      message: 'Введите СерверАдрес',
       trigger: ['input', 'blur']
     },
     server_port: [
@@ -58,7 +58,7 @@ export function useFrpcViewModel() {
       {
         validator: (rule: FormItemRule, value: number) => {
           return (
-            (value >= 0 && value < 65536) || new Error('端口号必须在0-65535之间，0表示随机分配')
+            (value >= 0 && value < 65536) || new Error('Портобязательно в 0-65535между，0表示随机分配')
           )
         }
       }
@@ -75,7 +75,7 @@ export function useFrpcViewModel() {
       if (error.response?.data?.message) {
         message.error(error.response.data.message)
       } else {
-        message.error('获取FRP状态失败')
+        message.error('ЗагрузкаFRPСтатусОшибка')
       }
     } finally {
       loading.value = false
@@ -87,12 +87,12 @@ export function useFrpcViewModel() {
     try {
       const response = await http.post<FrpcStatus>('/frpc/config', formData.value)
       status.value = response
-      message.success('配置已保存')
+      message.success('НастроитьУже Сохранить')
     } catch (error: any) {
       if (error.response?.data?.message) {
         message.error(error.response.data.message)
       } else {
-        message.error('保存配置失败')
+        message.error('СохранитьНастроитьОшибка')
       }
     } finally {
       loading.value = false
@@ -104,12 +104,12 @@ export function useFrpcViewModel() {
     try {
       const response = await http.post<FrpcStatus>('/frpc/start')
       status.value = response
-      message.success('FRP服务已启动')
+      message.success('FRPСервисУже Запустить')
     } catch (error: any) {
       if (error.response?.data?.message) {
         message.error(error.response.data.message)
       } else {
-        message.error('启动FRP服务失败')
+        message.error('ЗапуститьFRPСервисОшибка')
       }
     } finally {
       loading.value = false
@@ -121,12 +121,12 @@ export function useFrpcViewModel() {
     try {
       const response = await http.post<FrpcStatus>('/frpc/stop')
       status.value = response
-      message.success('FRP服务已停止')
+      message.success('FRPСервисУже Остановить')
     } catch (error: any) {
       if (error.response?.data?.message) {
         message.error(error.response.data.message)
       } else {
-        message.error('停止FRP服务失败')
+        message.error('ОстановитьFRPСервисОшибка')
       }
     } finally {
       loading.value = false
@@ -134,27 +134,27 @@ export function useFrpcViewModel() {
   }
 
   const downloadFrpc = async () => {
-    // 如果已经在下载中，不重复下载
+    // если Уже 经в Скачать...，不重复Скачать
     if (downloading.value) return
 
-    // 重置下载状态
+    // СброситьСкачатьСтатус
     downloading.value = true
     downloadStatus.value = 'downloading'
     downloadProgress.value = 0
     downloadErrorMessage.value = ''
 
-    // 关闭之前的连接
+    // ЗакрытьДо Подключить
     if (eventSource) {
       eventSource.close()
       eventSource = null
     }
 
     try {
-      // 获取当前协议和主机
+      // ЗагрузкаТекущий协议и主机
       const host = window.location.host
       const baseUrl = `${window.location.protocol}//${host}/backend-api/api`
 
-      // 使用fetch替代EventSource实现SSE
+      // Использованиеfetch替代EventSource实现SSE
       const response = await http.fetch(`/frpc/download`, {
         credentials: 'include',
         headers: {
@@ -163,16 +163,16 @@ export function useFrpcViewModel() {
       })
 
       if (!response.ok) {
-        throw new Error(`HTTP错误: ${response.status}`)
+        throw new Error(`HTTPОшибка: ${response.status}`)
       }
 
-      // 获取响应的reader
+      // ЗагрузкаОтвет reader
       const reader = response.body?.getReader()
       if (!reader) {
-        throw new Error('无法获取响应流')
+        throw new Error('无法ЗагрузкаОтвет流')
       }
 
-      // 用于解析SSE消息的函数
+      // 用于解析SSEСообщение функция
       const processSSE = async () => {
         let buffer = ''
 
@@ -181,21 +181,21 @@ export function useFrpcViewModel() {
             const { done, value } = await reader.read()
 
             if (done) {
-              console.log('SSE流已关闭')
+              console.log('SSE流Уже Закрыть')
               break
             }
 
-            // 将Uint8Array转换为字符串并添加到缓冲区
+            // Uint8Array转换为字符串并Добавить到缓冲区
             buffer += new TextDecoder().decode(value)
 
-            // 处理缓冲区中的所有完整消息
+            // Обработка缓冲区... 所有完整Сообщение
             const lines = buffer.split('\n\n')
-            buffer = lines.pop() || '' // 保留最后一个不完整的消息
+            buffer = lines.pop() || '' // 保留最后один 不完整 Сообщение
 
             for (const line of lines) {
               if (line.trim() === '') continue
 
-              // 提取data字段
+              // Извлечениеdata字段
               const dataMatch = line.match(/^data: (.+)$/m)
               if (dataMatch && dataMatch[1]) {
                 try {
@@ -207,47 +207,47 @@ export function useFrpcViewModel() {
                     downloadErrorMessage.value = data.error_message
                   }
 
-                  // 如果下载完成或出错，关闭连接
+                  // если Скачать完成или出错，ЗакрытьПодключить
                   if (data.status === 'completed') {
-                    message.success('FRP 客户端下载成功')
-                    fetchStatus() // 刷新状态
-                    downloading.value = false // 更新下载状态
+                    message.success('FRP КлиентСкачатьУспешно')
+                    fetchStatus() // ОбновитьСтатус
+                    downloading.value = false // ОбновитьСкачатьСтатус
                     reader.cancel()
                     break
                   } else if (data.status === 'error') {
-                    message.error(data.error_message || '下载 FRP 客户端失败')
+                    message.error(data.error_message || 'Скачать FRP КлиентОшибка')
                     downloading.value = false
                     reader.cancel()
                     break
                   }
                 } catch (error) {
-                  console.error('解析 SSE 消息失败', error)
+                  console.error('解析 SSE СообщениеОшибка', error)
                 }
               }
             }
           }
         } catch (error) {
-          console.error('处理SSE流时出错', error)
+          console.error('ОбработкаSSE流时出错', error)
           downloadStatus.value = 'error'
-          downloadErrorMessage.value = '处理下载进度数据失败'
-          message.error('处理下载进度数据失败')
+          downloadErrorMessage.value = 'ОбработкаСкачать进度ДанныеОшибка'
+          message.error('ОбработкаСкачать进度ДанныеОшибка')
           downloading.value = false
         }
       }
 
-      // 开始处理SSE流
+      // НачалоОбработкаSSE流
       processSSE()
     } catch (error: any) {
       downloadStatus.value = 'error'
-      downloadErrorMessage.value = error.message || '下载 FRP 客户端失败'
-      message.error(error.message || '下载 FRP 客户端失败')
+      downloadErrorMessage.value = error.message || 'Скачать FRP КлиентОшибка'
+      message.error(error.message || 'Скачать FRP КлиентОшибка')
       downloading.value = false
     }
   }
 
-  // 组件卸载时不再需要关闭EventSource
+  // КомпонентУдалить时不再нужно ЗакрытьEventSource
   onUnmounted(() => {
-    // 如果有活跃的下载，可以在这里取消
+    // если 有活跃 Скачать，可以в 这里Отмена
     if (downloading.value) {
       downloading.value = false
     }

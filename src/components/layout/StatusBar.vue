@@ -8,10 +8,10 @@ import { http } from '@/utils/http'
 import type { SystemStatus } from '@/stores/app'
 const updateCheckerRef = ref<InstanceType<typeof UpdateChecker> | null>(null)
 const appStore = useAppStore()
-// 连接状态
+// ПодключитьСтатус
 const connecting = ref(false)
 
-// 从环境变量获取版本号
+// из Переменные окруженияЗагрузкаВерсия号
 const webUIVersion = import.meta.env.VITE_APP_VERSION || 'unknown'
 
 const fetchStatus = () => {
@@ -42,7 +42,7 @@ const fetchStatus = () => {
       })
     })
     .catch((error) => {
-      console.error('获取系统状态失败:', error)
+      console.error('ЗагрузкаСистемаСтатусОшибка:', error)
       connecting.value = false
       appStore.updateSystemStatus({
         status: 'error',
@@ -62,7 +62,7 @@ const fetchStatus = () => {
       })
     })
 }
-// 模拟状态更新
+// 模拟СтатусОбновить
 let timer: number
 
 onMounted(() => {
@@ -93,10 +93,10 @@ onUnmounted(() => {
 
 <template>
   <div class="status-bar-content">
-    <!-- 更新检查组件 -->
+    <!-- Компонент проверки обновлений -->
     <update-checker ref="updateCheckerRef" />
 
-    <!-- 桌面版布局 -->
+    <!-- Десктопная разметка -->
     <n-space align="center" :size="20" class="desktop-view">
       <n-space align="center" :size="4">
         <n-badge
@@ -106,23 +106,23 @@ onUnmounted(() => {
           "
         />
         <n-text>
-          系统状态:
-          <span v-if="connecting">连接中...</span>
+          СистемаСтатус:
+          <span v-if="connecting">Подключить...</span>
           <span v-else>
-            {{ appStore.systemStatus.status === 'normal' ? '正常' : '异常' }}
+            {{ appStore.systemStatus.status === 'normal' ? 'Норма' : 'Сбой' }}
           </span>
         </n-text>
       </n-space>
 
       <n-space align="center" :size="4">
         <n-badge dot :type="appStore.systemStatus.apiConnected ? 'success' : 'error'" />
-        <n-text>API: {{ appStore.systemStatus.apiConnected ? '已连接' : '未连接' }}</n-text>
+        <n-text>API: {{ appStore.systemStatus.apiConnected ? 'Подключено' : 'Не подключено' }}</n-text>
       </n-space>
 
       <n-space align="center">
-        <n-text> WebUI 版本: {{ webUIVersion }} </n-text>
+        <n-text> WebUI Версия: {{ webUIVersion }} </n-text>
         <n-text v-if="appStore.systemStatus.status === 'normal'">
-          后端版本: {{ appStore.systemStatus.version }}
+          Версия бэкенда: {{ appStore.systemStatus.version }}
         </n-text>
         <n-text
           @click="updateCheckerRef!!.showUpdateModal = true"
@@ -134,29 +134,29 @@ onUnmounted(() => {
           class="version-text"
           style="margin-left: 4px"
         >
-          有更新
+          Есть обновление
         </n-text>
       </n-space>
 
       <n-space v-if="appStore.systemStatus.status === 'normal'">
-        <n-text>内存使用: {{ appStore.systemStatus.memoryUsage.used.toFixed(2) }} MB</n-text>
+        <n-text>Память: {{ appStore.systemStatus.memoryUsage.used.toFixed(2) }} MB</n-text>
         <n-text>CPU: {{ appStore.systemStatus.cpuUsage }}%</n-text>
         <n-text>IM: {{ appStore.systemStatus.activeAdapters }}</n-text>
         <n-text>LLM: {{ appStore.systemStatus.activeBackends }}</n-text>
-        <n-text>插件: {{ appStore.systemStatus.loadedPlugins }}</n-text>
-        <n-text>工作流: {{ appStore.systemStatus.workflowCount }}</n-text>
+        <n-text>Плагины: {{ appStore.systemStatus.loadedPlugins }}</n-text>
+        <n-text>Воркфлоу: {{ appStore.systemStatus.workflowCount }}</n-text>
       </n-space>
     </n-space>
 
-    <!-- 移动版布局 - 只显示关键信息 -->
+    <!-- Мобильная разметка — только ключевое -->
     <div class="mobile-view">
       <n-space align="center" :size="8">
         <n-space align="center" :size="4">
           <n-badge dot :type="appStore.systemStatus.apiConnected ? 'success' : 'error'" />
-          <n-text>API: {{ appStore.systemStatus.apiConnected ? '已连接' : '未连接' }}</n-text>
+          <n-text>API: {{ appStore.systemStatus.apiConnected ? 'Подключено' : 'Не подключено' }}</n-text>
         </n-space>
         <n-space align="center">
-          <n-text> 版本: {{ webUIVersion }} </n-text>
+          <n-text> Версия: {{ webUIVersion }} </n-text>
           <n-text
             @click="updateCheckerRef!!.showUpdateModal = true"
             v-if="
@@ -167,7 +167,7 @@ onUnmounted(() => {
             class="version-text"
             style="margin-left: 4px"
           >
-            有更新
+            Есть обновление
           </n-text>
         </n-space>
       </n-space>
@@ -201,12 +201,12 @@ onUnmounted(() => {
   }
 }
 
-/* 响应式布局样式 */
+/* Ответ式布局样式 */
 .mobile-view {
   display: none;
 }
 
-/* 在小屏幕设备上显示移动版布局，隐藏桌面版布局 */
+/* в 小屏幕设备上Показать移动版布局，СкрытьДесктопная разметка */
 @media (max-width: 768px) {
   .desktop-view {
     display: none !important;

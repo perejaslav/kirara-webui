@@ -6,12 +6,12 @@
           <n-icon size="28" class="title-icon">
             <IconMCP />
           </n-icon>
-          <span>MCP 服务器管理</span>
+          <span>MCP-серверы</span>
         </div>
-        <div class="mcp-description">管理和配置你的 MCP (Model Context Protocol) 服务器</div>
+        <div class="mcp-description">Управляйте MCP-серверами (Model Context Protocol)</div>
       </div>
 
-      <!-- 统计卡片 -->
+      <!-- СтатистикаКарточка -->
       <div class="stats-section">
         <n-grid :cols="15" :x-gap="16" responsive="screen">
           <n-grid-item span="5 s:15 m:1">
@@ -22,7 +22,7 @@
                 </div>
                 <div class="stat-content">
                   <div class="stat-value">{{ formattedStatistics?.[0]?.value || 0 }}</div>
-                  <div class="stat-label">总服务器</div>
+                  <div class="stat-label">Всего Сервер</div>
                 </div>
               </div>
             </n-card>
@@ -35,7 +35,7 @@
                 </div>
                 <div class="stat-content">
                   <div class="stat-value success">{{ formattedStatistics?.[3]?.value || 0 }}</div>
-                  <div class="stat-label">已连接</div>
+                  <div class="stat-label">Подключено</div>
                 </div>
               </div>
             </n-card>
@@ -48,7 +48,7 @@
                 </div>
                 <div class="stat-content">
                   <div class="stat-value info">{{ formattedStatistics?.[6]?.value || 0 }}</div>
-                  <div class="stat-label">工具数</div>
+                  <div class="stat-label">Инструментчисло</div>
                 </div>
               </div>
             </n-card>
@@ -56,27 +56,27 @@
         </n-grid>
       </div>
 
-      <!-- 工具栏和过滤器 -->
+      <!-- Панель инструментов и фильтры -->
       <div class="mcp-toolbar">
         <n-space>
           <n-button type="primary" @click="openCreateModal" class="action-button">
             <template #icon>
               <n-icon><add-outline /></n-icon>
             </template>
-            添加服务器
+            ДобавитьСервер
           </n-button>
           <n-button @click="refreshData" class="action-button" :loading="isLoading">
             <template #icon>
               <n-icon><refresh-outline /></n-icon>
             </template>
-            刷新
+            Обновить
           </n-button>
         </n-space>
 
         <div class="filter-section">
           <n-input
             v-model:value="filterParams.query"
-            placeholder="搜索服务器名称或命令"
+            placeholder="ПоискСерверНазваниеилиКоманда"
             clearable
             class="search-input"
             @keydown.enter="applyFilter"
@@ -87,14 +87,14 @@
           </n-input>
           <n-select
             v-model:value="filterParams.connectionType"
-            placeholder="连接类型"
+            placeholder="Тип подключения"
             clearable
             :options="filterOptions.connectionType"
             class="filter-select"
           />
           <n-select
             v-model:value="filterParams.status"
-            placeholder="状态"
+            placeholder="Статус"
             clearable
             :options="filterOptions.status"
             class="filter-select"
@@ -103,28 +103,28 @@
             <template #icon>
               <n-icon><close-outline /></n-icon>
             </template>
-            重置
+            Сбросить
           </n-button>
           <n-button type="primary" @click="applyFilter" class="filter-button">
             <template #icon>
               <n-icon><search-outline /></n-icon>
             </template>
-            搜索
+            Поиск
           </n-button>
         </div>
       </div>
 
-      <!-- 服务器卡片列表 -->
-      <n-card title="服务器列表" class="server-list-card" :bordered="false">
+      <!-- СерверКарточкаСписок -->
+      <n-card title="СерверСписок" class="server-list-card" :bordered="false">
         <template #header-extra>
-          <n-text>总计: {{ totalServers }} 个服务器</n-text>
+          <n-text>Итого: {{ totalServers }} 个Сервер</n-text>
         </template>
 
         <n-spin :show="isLoading">
           <div v-if="servers.length === 0" class="empty-state">
-            <n-empty description="暂无服务器">
+            <n-empty description="Нет Сервер">
               <template #extra>
-                <n-button type="primary" @click="openCreateModal"> 添加第一个服务器 </n-button>
+                <n-button type="primary" @click="openCreateModal"> Добавить第один Сервер </n-button>
               </template>
             </n-empty>
           </div>
@@ -172,7 +172,7 @@
                         </template>
                       </n-button>
                     </template>
-                    查看详情
+                    ПросмотрПодробнее
                   </n-tooltip>
                   <n-tooltip trigger="hover">
                     <template #trigger>
@@ -188,7 +188,7 @@
                         </template>
                       </n-button>
                     </template>
-                    编辑
+                    Редактировать
                   </n-tooltip>
                   <n-tooltip trigger="hover">
                     <template #trigger>
@@ -218,7 +218,7 @@
                         </template>
                       </n-button>
                     </template>
-                    {{ server.connection_state === 'connected' ? '断开' : '连接' }}
+                    {{ server.connection_state === 'connected' ? 'Отключить' : 'Подключить' }}
                   </n-tooltip>
                   <n-popconfirm @positive-click="deleteServer(server.id)">
                     <template #trigger>
@@ -228,7 +228,7 @@
                         </template>
                       </n-button>
                     </template>
-                    确定要删除这个MCP服务器吗？
+                    Подтвердить要Удалить这个MCPСервер?？
                   </n-popconfirm>
                 </div>
               </div>
@@ -238,7 +238,7 @@
                   <div class="server-info-item">
                     <div class="info-label">
                       <n-icon size="14"><cube-outline /></n-icon>
-                      连接类型:
+                      Тип подключения:
                     </div>
                     <div class="info-value">
                       <n-tag
@@ -252,7 +252,7 @@
                   <div class="server-info-item">
                     <div class="info-label">
                       <n-icon size="14"><code-outline /></n-icon>
-                      命令:
+                      Команда:
                     </div>
                     <div class="info-value">
                       <code class="command-code">{{ server.command || '' }} {{ server.args }}</code>
@@ -266,7 +266,7 @@
                   <div class="server-info-item" v-if="server.description">
                     <div class="info-label">
                       <n-icon size="14"><information-circle-outline /></n-icon>
-                      描述:
+                      Описание:
                     </div>
                     <div class="info-value">{{ server.description }}</div>
                   </div>
@@ -289,7 +289,7 @@
             </n-card>
           </div>
 
-          <!-- 分页 -->
+          <!-- Пагинация -->
           <n-pagination
             v-if="totalPages > 1"
             class="pagination"
@@ -305,10 +305,10 @@
       </n-card>
     </n-card>
 
-    <!-- 添加/编辑服务器模态框 -->
+    <!-- Добавить/РедактироватьСерверОкно -->
     <n-modal
       v-model:show="showServerModal"
-      :title="modalMode === 'create' ? '添加新服务器' : '编辑服务器'"
+      :title="modalMode === 'create' ? 'Добавить新Сервер' : 'РедактироватьСервер'"
       preset="card"
       :style="{ width: '600px' }"
       class="server-modal"
@@ -320,7 +320,7 @@
         :show-icon="true"
         style="margin-bottom: 16px"
       >
-        无法编辑已连接的 MCP 服务器，请先断开连接
+        无法РедактироватьПодключено  MCP Сервер，请先ОтключитьПодключить
       </n-alert>
 
       <n-form
@@ -330,18 +330,18 @@
         label-width="120px"
         require-mark-placement="right-hanging"
       >
-        <n-form-item label="服务器ID" path="id" required>
+        <n-form-item label="ID сервера" path="id" required>
           <n-input
             v-model:value="formModel.id"
-            placeholder="例如：api-mcp, local-server"
+            placeholder="например, ：api-mcp, local-server"
             :disabled="modalMode === 'edit'"
           />
           <template #feedback>
-            <n-text depth="3">服务器唯一标识符，创建后不可修改</n-text>
+            <n-text depth="3">Сервер唯一标识符，Создать后不可Изменить</n-text>
           </template>
         </n-form-item>
 
-        <n-form-item label="连接类型" path="connection_type" required>
+        <n-form-item label="Тип подключения" path="connection_type" required>
           <div class="connection-type-buttons">
             <n-button
               :type="formModel.connection_type === 'stdio' ? 'primary' : 'default'"
@@ -368,31 +368,31 @@
           </div>
         </n-form-item>
 
-        <!-- stdio 连接类型表单项 -->
+        <!-- stdio Тип подключенияФормапункт -->
         <template v-if="formModel.connection_type === 'stdio'">
-          <n-form-item label="命令" path="command" required>
+          <n-form-item label="Команда" path="command" required>
             <n-input
               v-model:value="formModel.command"
-              placeholder="例如：python, node"
+              placeholder="например, ：python, node"
               :disabled="modalMode === 'edit' && isServerRunning"
             />
             <template #feedback>
-              <n-text depth="3">要执行的命令，如 python 或 node</n-text>
+              <n-text depth="3">要Выполнить Команда，如 python или node</n-text>
             </template>
           </n-form-item>
 
-          <n-form-item label="参数" path="args" required>
+          <n-form-item label="Параметр" path="args" required>
             <n-input
               v-model:value="formModel.args"
-              placeholder="例如：path/to/script.py"
+              placeholder="например, ：path/to/script.py"
               :disabled="modalMode === 'edit' && isServerRunning"
             />
             <template #feedback>
-              <n-text depth="3">命令的参数，如脚本路径 path/to/script.py</n-text>
+              <n-text depth="3">Команда Параметр，如脚本路径 path/to/script.py</n-text>
             </template>
           </n-form-item>
 
-          <n-form-item label="环境变量" path="env">
+          <n-form-item label="Переменные окружения" path="env">
             <n-dynamic-input
               v-model:value="formModel.env"
               preset="pair"
@@ -401,21 +401,21 @@
               :disabled="modalMode === 'edit' && isServerRunning"
             />
             <template #feedback>
-              <n-text depth="3">命令执行时的环境变量</n-text>
+              <n-text depth="3">КомандаВыполнить时 Переменные окружения</n-text>
             </template>
           </n-form-item>
         </template>
 
-        <!-- sse 连接类型表单项 -->
+        <!-- sse Тип подключенияФормапункт -->
         <template v-else>
           <n-form-item label="URL" path="url" required>
             <n-input
               v-model:value="formModel.url"
-              placeholder="例如：http://localhost:8000/sse"
+              placeholder="например, ：http://localhost:8000/sse"
               :disabled="modalMode === 'edit' && isServerRunning"
             />
             <template #feedback>
-              <n-text depth="3">SSE 服务器的 URL 地址</n-text>
+              <n-text depth="3">SSE Сервер  URL Адрес</n-text>
             </template>
           </n-form-item>
 
@@ -428,16 +428,16 @@
               :disabled="modalMode === 'edit' && isServerRunning"
             />
             <template #feedback>
-              <n-text depth="3">请求头信息</n-text>
+              <n-text depth="3">Запрос头Информация</n-text>
             </template>
           </n-form-item>
         </template>
 
-        <n-form-item label="描述" path="description">
+        <n-form-item label="Описание" path="description">
           <n-input
             v-model:value="formModel.description"
             type="textarea"
-            placeholder="服务器的描述信息"
+            placeholder="Сервер ОписаниеИнформация"
             :disabled="modalMode === 'edit' && isServerRunning"
           />
         </n-form-item>
@@ -445,13 +445,13 @@
 
       <template #footer>
         <n-space justify="end">
-          <n-button @click="showServerModal = false">取消</n-button>
+          <n-button @click="showServerModal = false">Отмена</n-button>
           <n-button
             type="primary"
             :loading="isLoading"
             @click="saveServer"
             :disabled="modalMode === 'edit' && isServerRunning"
-            >保存</n-button
+            >Сохранить</n-button
           >
         </n-space>
       </template>
@@ -550,7 +550,7 @@ const {
 const message = useMessage()
 const router = useRouter()
 
-// 判断服务器是否正在运行
+// 判断СерверДаНет正в 运строка
 const isServerRunning = computed(() => {
   if (modalMode.value === 'edit' && formModel.value.id) {
     const server = servers.value.find((s) => s.id === formModel.value.id)
@@ -559,36 +559,36 @@ const isServerRunning = computed(() => {
   return false
 })
 
-// 包装保存服务器方法，添加错误处理
+// 包装СохранитьСерверМетод，ДобавитьОшибкаОбработка
 const saveServer = async () => {
   try {
     await originalSaveServer()
   } catch (error: any) {
-    // 显示后台返回的错误信息
+    // Показать后台返回 ОшибкаИнформация
     if (error.response?.data?.message) {
       message.error(error.response.data.message)
     } else {
-      message.error('保存服务器失败：' + (error.message || '未知错误'))
+      message.error('СохранитьСерверОшибка: ' + (error.message || 'Неизвестная ошибка'))
     }
   }
 }
 
-// 复制命令到剪贴板
+// КопироватьКоманда到剪贴板
 const copyCommand = (server: MCPServer) => {
   const command = `${server.command || ''} ${server.args}`
   navigator.clipboard.writeText(command)
-  message.success('命令已复制到剪贴板')
+  message.success('КомандаУже Копировать到剪贴板')
 }
 
-// 复制URL到剪贴板
+// КопироватьURL到剪贴板
 const copyUrl = (server: MCPServer) => {
   if (server.url) {
     navigator.clipboard.writeText(server.url)
-    message.success('URL已复制到剪贴板')
+    message.success('URLУже Копировать到剪贴板')
   }
 }
 
-// 查看服务器详情
+// ПросмотрСерверПодробнее
 const viewServerDetail = (serverId: string) => {
   router.push({
     name: 'mcp-detail',
@@ -596,19 +596,19 @@ const viewServerDetail = (serverId: string) => {
   })
 }
 
-// 格式化连接状态
+// ФорматированиеПодключитьСтатус
 const formatConnectionState = (state: string) => {
   const stateMap: Record<string, string> = {
-    connected: '已连接',
-    connecting: '连接中',
-    disconnected: '已断开',
-    disconnecting: '断开中',
-    error: '错误'
+    connected: 'Подключено',
+    connecting: 'Подключить...',
+    disconnected: 'Уже Отключить',
+    disconnecting: 'Отключить...',
+    error: 'Ошибка'
   }
   return stateMap[state] || state
 }
 
-// 获取状态对应的类型
+// ЗагрузкаСтатус对应 Тип
 const getStateType = (state: string) => {
   const typeMap: Record<string, string> = {
     connected: 'success',
@@ -620,7 +620,7 @@ const getStateType = (state: string) => {
   return typeMap[state] || 'default'
 }
 
-// 获取状态对应的颜色
+// ЗагрузкаСтатус对应 Цвет
 const getStateColor = (state: string) => {
   const colorMap: Record<string, string> = {
     connected: '#18a058',
@@ -632,7 +632,7 @@ const getStateColor = (state: string) => {
   return colorMap[state] || '#d03050'
 }
 
-// 页面加载时初始化
+// страница面Загрузка时Инициализация
 onMounted(() => {
   initialize()
 })

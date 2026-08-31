@@ -39,7 +39,7 @@ interface SkipVersions {
 }
 
 export const useAppStore = defineStore('app', () => {
-  // 状态
+  // Статус
   const siderCollapsed = ref(localStorage.getItem('siderCollapsed') === 'true' || false)
   const secondarySiderCollapsed = ref(
     localStorage.getItem('secondarySiderCollapsed') === 'true' || false
@@ -77,7 +77,7 @@ export const useAppStore = defineStore('app', () => {
 
   const showDrawer = ref(false)
 
-  // 计算属性
+  // Вычисляемые свойства
   const isSystemHealthy = computed(() => {
     return systemStatus.value.status === 'normal' && systemStatus.value.apiConnected
   })
@@ -106,7 +106,7 @@ export const useAppStore = defineStore('app', () => {
   }
 
   const setUpdateInfo = (info: UpdateInfo) => {
-    // 如果版本已被跳过，不显示更新
+    // если ВерсияУже 被跳过，不ПоказатьОбновить
     if (
       skipVersions.value.backend === info.latest_backend_version ||
       skipVersions.value.webui === info.latest_webui_version
@@ -114,10 +114,10 @@ export const useAppStore = defineStore('app', () => {
       return false
     }
 
-    // 如果在提醒冷却时间内，不显示更新
+    // если в 提醒冷却Время内，不ПоказатьОбновить
     const now = Date.now()
     if (now - lastRemindTime.value < 24 * 60 * 60 * 1000) {
-      // 24小时
+      // 24ч
       return false
     }
 
@@ -146,14 +146,14 @@ export const useAppStore = defineStore('app', () => {
   }
 
   return {
-    // 状态
+    // Статус
     siderCollapsed,
     secondarySiderCollapsed,
     currentModule,
     currentSubModule,
     systemStatus,
     updateInfo,
-    // 计算属性
+    // Вычисляемые свойства
     isSystemHealthy,
     showDrawer,
     // 动作

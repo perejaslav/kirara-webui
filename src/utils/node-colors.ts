@@ -70,7 +70,7 @@ const distinctColors = [
 ]
 
 const generateColor = (type: string) => {
-  // 根据类型字符串计算哈希值，并用哈希值从颜色表中选择一个颜色
+  // 根据Тип字符串计算哈希值，并用哈希值из Цвет表...Выбратьодин Цвет
   let hash = 0
   for (let i = 0; i < type.length; i++) {
     hash = type.charCodeAt(i) + ((hash << 5) - hash)

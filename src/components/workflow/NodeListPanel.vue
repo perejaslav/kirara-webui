@@ -24,15 +24,15 @@ const props = defineProps<{
 
 const { addNodes, getNodes, project } = useVueFlow()
 
-// 搜索功能
+// Поиск功能
 const searchQuery = ref('')
 const isSearching = computed(() => searchQuery.value.trim().length > 0)
 
-// 按类别分组的区块类型
+// 按类别Группа 区块Тип
 const groupedBlockTypes = computed(() => {
   const groups: Record<string, BlockType[]> = {}
 
-  // 过滤搜索结果
+  // 过滤Поиск结果
   const filteredTypes = props.blockTypes.filter((blockType) => {
     if (!isSearching.value) return true
 
@@ -44,9 +44,9 @@ const groupedBlockTypes = computed(() => {
     )
   })
 
-  // 按 groupId 分组
+  // 按 groupId Группа
   filteredTypes.forEach((blockType) => {
-    // 从 type_name 中提取 groupId (通常是第一部分)
+    // из  type_name ...Извлечение groupId (通常Да第一Часть)
     const groupId = blockType.type_name.split(':')[0] || '其他'
     if (!groups[groupId]) {
       groups[groupId] = []
@@ -57,11 +57,11 @@ const groupedBlockTypes = computed(() => {
   return groups
 })
 
-// 获取分组的排序
+// ЗагрузкаГруппа Сортировка
 const sortedGroupKeys = computed(() => {
   const keys = Object.keys(groupedBlockTypes.value)
 
-  // 自定义排序逻辑
+  // 自定义Сортировка逻辑
   const groupOrder = ['internal', 'system', 'mcp', 'game']
 
   return keys.sort((a, b) => {
@@ -75,19 +75,19 @@ const sortedGroupKeys = computed(() => {
   })
 })
 
-// 获取分组的显示名称
+// ЗагрузкаГруппа ПоказатьНазвание
 const getGroupDisplayName = (groupId: string) => {
   const groupNameMap: Record<string, string> = {
-    internal: '内部组件',
-    system: '系统组件',
-    mcp: 'MCP组件',
-    game: '娱乐组件'
+    internal: 'ВнутреннийКомпонент',
+    system: 'СистемаКомпонент',
+    mcp: 'MCPКомпонент',
+    game: '娱乐Компонент'
   }
 
   return groupNameMap[groupId] || groupId
 }
 
-// 拖拽开始处理
+// 拖拽НачалоОбработка
 const onDragStart = (event: DragEvent, blockType: BlockType) => {
   if (event.dataTransfer) {
     event.dataTransfer.setData('application/vueflow', JSON.stringify(blockType))
@@ -95,7 +95,7 @@ const onDragStart = (event: DragEvent, blockType: BlockType) => {
   }
 }
 
-// 处理拖放到画布上
+// Обработка拖放到画布上
 const onDrop = (event: DragEvent) => {
   if (!event.dataTransfer) return
 
@@ -105,10 +105,10 @@ const onDrop = (event: DragEvent) => {
   try {
     const blockType = JSON.parse(data) as BlockType
 
-    // 获取画布上的位置
+    // Загрузка позиции на холсте 位置
     const { x, y } = project({ x: event.clientX, y: event.clientY })
 
-    // 生成唯一ID
+    // Генерация уникального ID
     const existingNodes = getNodes.value
     const baseName = blockType.type_name.split(':').pop() || 'node'
     let newId = baseName
@@ -119,7 +119,7 @@ const onDrop = (event: DragEvent) => {
       counter++
     }
 
-    // 创建新节点
+    // Создание нового узла
     const newNode = {
       id: newId,
       type: 'custom',
@@ -135,25 +135,25 @@ const onDrop = (event: DragEvent) => {
 
     addNodes([newNode])
   } catch (error) {
-    console.error('添加节点失败:', error)
+    console.error('ДобавитьУзелОшибка:', error)
   }
 }
 
-// 根据类型获取颜色样式
+// 根据ТипЗагрузкаЦвет样式
 const getBlockTypeColor = (blockType: BlockType) => {
-  // 如果有输出，使用第一个输出的类型颜色
+  // если 有Выход，Использование第один Выход ТипЦвет
   if (blockType.outputs && blockType.outputs.length > 0) {
     return getTypeColor(blockType.outputs[0].type).color_on
   }
-  // 如果有输入，使用第一个输入的类型颜色
+  // если 有Вход，Использование第один Вход ТипЦвет
   if (blockType.inputs && blockType.inputs.length > 0) {
     return getTypeColor(blockType.inputs[0].type).color_on
   }
-  // 默认颜色
+  // По умолчаниюЦвет
   return '#909399'
 }
 
-// 获取节点短ID
+// ЗагрузкаУзел短ID
 const getShortId = (typeName: string) => {
   const parts = typeName.split(':')
   return parts[parts.length - 1] || typeName
@@ -166,11 +166,11 @@ const getShortId = (typeName: string) => {
       <NIcon size="18" class="header-icon">
         <AppsOutline />
       </NIcon>
-      <span class="header-title">节点列表</span>
+      <span class="header-title">УзелСписок</span>
     </div>
 
     <div class="search-container">
-      <NInput v-model:value="searchQuery" placeholder="搜索节点..." clearable class="search-input">
+      <NInput v-model:value="searchQuery" placeholder="ПоискУзел..." clearable class="search-input">
         <template #prefix>
           <NIcon>
             <SearchOutline />
@@ -181,7 +181,7 @@ const getShortId = (typeName: string) => {
 
     <NScrollbar>
       <div v-if="Object.keys(groupedBlockTypes).length === 0" class="empty-state">
-        <NEmpty description="没有找到匹配的节点" />
+        <NEmpty description="Нет 找到Совпадение Узел" />
       </div>
 
       <NCollapse
@@ -251,7 +251,7 @@ const getShortId = (typeName: string) => {
           <path d="M8 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"></path>
         </svg>
       </NIcon>
-      <span>拖拽节点到画布中</span>
+      <span>拖拽Узел到画布...</span>
     </div>
   </div>
 </template>
@@ -320,7 +320,7 @@ const getShortId = (typeName: string) => {
   cursor: grabbing;
 }
 
-/* 自定义节点样式 - 参考 CustomNode.vue */
+/* 自定义Узел样式 - 参考 CustomNode.vue */
 .custom-node {
   background: linear-gradient(to bottom, #f8f9fa, #ffffff);
   border-radius: 6px;

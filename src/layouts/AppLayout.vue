@@ -1,7 +1,7 @@
 <template>
-  <!-- 桌面端布局 -->
+  <!-- Десктопная разметка -->
   <n-layout has-sider position="absolute" v-if="!isMobile">
-    <!-- 左侧主导航栏 -->
+    <!-- Левая навигация -->
     <n-layout-sider
       bordered
       collapse-mode="width"
@@ -21,7 +21,7 @@
       </div>
       <main-sidebar />
     </n-layout-sider>
-    <!-- 二级菜单栏 -->
+    <!-- Вторичное меню -->
     <n-layout-sider
       bordered
       :width="240"
@@ -33,21 +33,21 @@
       <secondary-sidebar @hasContent="handleHasSecondarySiderContentUpdate" />
     </n-layout-sider>
 
-    <!-- 主内容区域 -->
+    <!-- Основная область -->
     <n-layout>
       <n-layout-content class="main-content bg" :native-scrollbar="false">
         <router-view />
       </n-layout-content>
     </n-layout>
-    <!-- 底部状态栏 -->
+    <!-- Нижний статус-бар -->
     <n-layout-footer bordered position="absolute" class="status-bar">
       <status-bar />
     </n-layout-footer>
   </n-layout>
 
-  <!-- 移动端布局 -->
+  <!-- Мобильная разметка -->
   <n-layout position="absolute" v-else>
-    <!-- 顶部导航栏 -->
+    <!-- Верхняя навигация -->
     <n-layout-header bordered class="mobile-header">
       <div class="mobile-header-content">
         <div class="mobile-logo">Kirara AI</div>
@@ -59,17 +59,17 @@
       </div>
     </n-layout-header>
 
-    <!-- 主内容区域 -->
+    <!-- Основная область -->
     <n-layout-content class="mobile-content bg" :native-scrollbar="false">
       <router-view />
     </n-layout-content>
 
-    <!-- 底部状态栏 -->
+    <!-- Нижний статус-бар -->
     <n-layout-footer bordered position="absolute" class="status-bar">
       <status-bar />
     </n-layout-footer>
 
-    <!-- 抽屉菜单 -->
+    <!-- 抽屉Меню -->
     <n-drawer v-model:show="appStore.showDrawer" :width="240" placement="left">
       <n-drawer-content>
         <main-sidebar />
@@ -106,7 +106,7 @@ const appStore = useAppStore()
 const hasSecondarySiderContent = ref(true)
 const windowWidth = ref(window.innerWidth)
 
-// 监听窗口大小变化
+// Слушать 窗口Размеризменение
 const handleResize = () => {
   windowWidth.value = window.innerWidth
 }
@@ -119,9 +119,9 @@ onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
 })
 
-// 判断是否为移动设备
+// 判断ДаНет为移动设备
 const isMobile = computed(() => {
-  return windowWidth.value < 768 // 可根据需要调整断点
+  return windowWidth.value < 768 // 可根据нужно 调整断点
 })
 
 const handleHasSecondarySiderContentUpdate = (hasContent: boolean) => {
@@ -144,7 +144,7 @@ const handleHasSecondarySiderContentUpdate = (hasContent: boolean) => {
 }
 
 .main-content {
-  height: calc(100vh - 28px); /* 减去状态栏高度 */
+  height: calc(100vh - 28px); /* 减去Статус栏Высота */
   background-color: var(--bg-color);
   overflow-y: auto;
 }
@@ -200,7 +200,7 @@ const handleHasSecondarySiderContentUpdate = (hasContent: boolean) => {
 }
 
 .mobile-content {
-  height: calc(100vh - 56px - 28px); /* 减去顶部导航栏和状态栏高度 */
+  height: calc(100vh - 56px - 28px); /* 减去Верхняя навигацияиСтатус栏Высота */
   background-color: var(--bg-color);
   overflow-y: auto;
 }

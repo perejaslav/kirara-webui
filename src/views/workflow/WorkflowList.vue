@@ -71,7 +71,7 @@ const columns: DataTableColumns<Workflow> = [
     }
   },
   {
-    title: '名称',
+    title: 'Название',
     key: 'name',
     width: 200,
     render(row) {
@@ -82,14 +82,14 @@ const columns: DataTableColumns<Workflow> = [
     }
   },
   {
-    title: '描述',
+    title: 'Описание',
     key: 'description',
     ellipsis: {
       tooltip: true
     }
   },
   {
-    title: '区块数量',
+    title: 'Блоков',
     key: 'block_count',
     width: 100,
     render(row) {
@@ -107,7 +107,7 @@ const columns: DataTableColumns<Workflow> = [
     }
   },
   {
-    title: '操作',
+    title: 'Действие',
     key: 'actions',
     width: 220,
     render(row) {
@@ -124,7 +124,7 @@ const columns: DataTableColumns<Workflow> = [
             },
             {
               icon: () => h(NIcon, null, { default: () => h(CreateOutline) }),
-              default: () => '编辑'
+              default: () => 'Редактировать'
             }
           ),
           h(
@@ -137,7 +137,7 @@ const columns: DataTableColumns<Workflow> = [
             },
             {
               icon: () => h(NIcon, null, { default: () => h(CopyOutline) }),
-              default: () => '复制'
+              default: () => 'Копировать'
             }
           ),
           h(
@@ -158,10 +158,10 @@ const columns: DataTableColumns<Workflow> = [
                   },
                   {
                     icon: () => h(NIcon, null, { default: () => h(TrashOutline) }),
-                    default: () => '删除'
+                    default: () => 'Удалить'
                   }
                 ),
-              default: () => '确认删除该工作流？'
+              default: () => 'ПодтвердитьУдалить该Воркфлоу？'
             }
           )
         ]
@@ -176,19 +176,19 @@ const fetchWorkflows = async () => {
     const { workflows: data } = await listWorkflows()
     workflows.value = data
   } catch (error) {
-    message.error('获取工作流列表失败')
+    message.error('ЗагрузкаСписок воркфлоуОшибка')
   } finally {
     loading.value = false
   }
 }
 
 const handleCreate = () => {
-  // 打开新页面
+  // 打开新страница面
   window.open('/workflow/editor', '_blank')
 }
 
 const handleEdit = (row: Workflow) => {
-  // 打开新页面
+  // 打开新страница面
   window.open(`/workflow/editor/${row.group_id}:${row.workflow_id}`, '_blank')
 }
 
@@ -197,10 +197,10 @@ const handleDelete = async (row: Workflow) => {
   deleting.value = id
   try {
     await deleteWorkflow(row.group_id, row.workflow_id)
-    message.success('删除成功')
+    message.success('УдалитьУспешно')
     await fetchWorkflows()
   } catch (error) {
-    message.error('删除失败')
+    message.error('УдалитьОшибка')
   } finally {
     deleting.value = ''
   }
@@ -222,13 +222,13 @@ const confirmCopy = async () => {
 
   copyLoading.value = true
   try {
-    // 1. 获取原工作流详情
+    // 1. Загрузка原ВоркфлоуПодробнее
     const { workflow: originalWorkflow } = await getWorkflow(
       currentWorkflow.value.group_id,
       currentWorkflow.value.workflow_id
     )
 
-    // 2. 创建新工作流
+    // 2. Создать新Воркфлоу
     await createWorkflow(newGroupId, newWorkflowId, {
       group_id: newGroupId,
       workflow_id: newWorkflowId,
@@ -238,11 +238,11 @@ const confirmCopy = async () => {
       wires: originalWorkflow.wires
     })
 
-    message.success('复制成功')
+    message.success('КопироватьУспешно')
     showCopyModal.value = false
     fetchWorkflows()
   } catch (error: any) {
-    message.error(`复制失败: ${error.message || '未知错误'}`)
+    message.error(`КопироватьОшибка: ${error.message || 'Неизвестная ошибка'}`)
   } finally {
     copyLoading.value = false
   }
@@ -268,7 +268,7 @@ onMounted(() => {
 
 <template>
   <div class="workflow-list">
-    <n-card title="工作流管理" class="workflow-card">
+    <n-card title="ВоркфлоуУправление" class="workflow-card">
       <template #header-extra>
         <n-button type="primary" @click="handleCreate" class="create-button">
           <template #icon>
@@ -276,7 +276,7 @@ onMounted(() => {
               <AddOutline />
             </n-icon>
           </template>
-          创建工作流
+          СоздатьВоркфлоу
         </n-button>
       </template>
 
@@ -284,10 +284,10 @@ onMounted(() => {
         <n-skeleton text :repeat="3" />
       </div>
 
-      <n-empty v-else-if="displayWorkflows.length === 0" description="暂无工作流">
+      <n-empty v-else-if="displayWorkflows.length === 0" description="Нет Воркфлоу">
         <template #extra>
           <n-button type="primary" @click="handleCreate" class="create-button">
-            创建工作流
+            СоздатьВоркфлоу
           </n-button>
         </template>
       </n-empty>
@@ -305,22 +305,22 @@ onMounted(() => {
       />
     </n-card>
 
-    <!-- 复制工作流对话框 -->
-    <n-modal v-model:show="showCopyModal" preset="dialog" title="复制工作流">
+    <!-- КопироватьВоркфлоуДиалог -->
+    <n-modal v-model:show="showCopyModal" preset="dialog" title="КопироватьВоркфлоу">
       <WorkflowForm
         ref="copyFormRef"
         :initial-data="{
           workflowId: currentWorkflow
             ? `${currentWorkflow.group_id}:${currentWorkflow.workflow_id}_copy`
             : '',
-          name: currentWorkflow ? `${currentWorkflow.name} (复制)` : '',
+          name: currentWorkflow ? `${currentWorkflow.name} (Копировать)` : '',
           description: currentWorkflow?.description || ''
         }"
       />
 
       <template #action>
-        <n-button @click="cancelCopy">取消</n-button>
-        <n-button type="primary" :loading="copyLoading" @click="confirmCopy"> 确认复制 </n-button>
+        <n-button @click="cancelCopy">Отмена</n-button>
+        <n-button type="primary" :loading="copyLoading" @click="confirmCopy"> ПодтвердитьКопировать </n-button>
       </template>
     </n-modal>
   </div>

@@ -58,18 +58,18 @@ const selectedRuleGroupIndex = ref<number>(-1)
 const selectedRuleIndex = ref<number>(-1)
 const showRuleConfigModal = ref(false)
 
-// 表格列定义
+// 表格столбец定义
 const columns = [
-  { title: '名称', key: 'name' },
-  { title: '描述', key: 'description' },
+  { title: 'Название', key: 'name' },
+  { title: 'Описание', key: 'description' },
   {
-    title: '工作流',
+    title: 'Воркфлоу',
     key: 'workflow_id',
     render: (row: DispatchRule) => {
       const workflow = workflows.value.find(
         (workflow) => `${workflow.group_id}:${workflow.workflow_id}` === row.workflow_id
       )
-      return workflow ? `${workflow.name} (${row.workflow_id})  ` : '未指定'
+      return workflow ? `${workflow.name} (${row.workflow_id})  ` : 'Не 指定'
     }
   },
   {
@@ -87,7 +87,7 @@ const columns = [
               { style: { display: 'flex', alignItems: 'center' } },
               {
                 default: () => [
-                  '优先级',
+                  'Приоритет',
                   h(
                     NIcon,
                     {},
@@ -99,13 +99,13 @@ const columns = [
               }
             ),
           default: () =>
-            '优先级定义了规则判定的顺序，数值越大优先级越高，会优先被判断。建议根据业务需求合理设置优先级。'
+            'Приоритет定义了Правило判定 顺序，число值越大Приоритет越高，会优先被判断。建议根据业务需求合理НастройкаПриоритет。'
         }
       ),
     key: 'priority'
   },
   {
-    title: '状态',
+    title: 'Статус',
     key: 'enabled',
     render: (row: DispatchRule) => {
       return h(NSwitch, {
@@ -118,16 +118,16 @@ const columns = [
               await dispatchApi.disableRule(row.rule_id)
             }
             await loadRules()
-            message.success('操作成功')
+            message.success('ДействиеУспешно')
           } catch (error) {
-            message.error('操作失败')
+            message.error('ДействиеОшибка')
           }
         }
       })
     }
   },
   {
-    title: '操作',
+    title: 'Действие',
     key: 'actions',
     render: (row: DispatchRule) => {
       return h(NSpace, null, {
@@ -138,7 +138,7 @@ const columns = [
               size: 'small',
               onClick: () => editRule(row)
             },
-            { default: () => '编辑' }
+            { default: () => 'Редактировать' }
           ),
           h(
             NButton,
@@ -147,7 +147,7 @@ const columns = [
               type: 'error',
               onClick: () => deleteRule(row.rule_id)
             },
-            { default: () => '删除' }
+            { default: () => 'Удалить' }
           )
         ]
       })
@@ -158,24 +158,24 @@ const columns = [
 const formRef = ref<FormInst | null>(null)
 const validationRules = ref<any>({
   name: [
-    { required: true, message: '请输入规则名称' },
-    { min: 1, max: 100, message: '规则名称长度应在1-100个字符之间' }
+    { required: true, message: 'Введите ПравилоНазвание' },
+    { min: 1, max: 100, message: 'ПравилоНазваниеДлина应в 1-100个字符между' }
   ],
-  workflow_id: [{ required: true, message: '请选择工作流' }],
+  workflow_id: [{ required: true, message: 'Выберите Воркфлоу' }],
   priority: [
-    { required: true, message: '请输入优先级' },
-    { type: 'number', min: 0, max: 100, message: '优先级应在0-100之间' }
+    { required: true, message: 'Введите Приоритет' },
+    { type: 'number', min: 0, max: 100, message: 'Приоритет应в 0-100между' }
   ],
-  enabled: [{ required: true, message: '请选择启用状态' }]
+  enabled: [{ required: true, message: 'Выберите ВключитьСтатус' }]
 })
 
-// 加载规则列表
+// ЗагрузкаПравилоСписок
 const loadRules = async () => {
   try {
     const { rules: ruleList } = await dispatchApi.getRules()
     rules.value = ruleList
   } catch (error) {
-    message.error('加载规则列表失败')
+    message.error('ЗагрузкаПравилоСписокОшибка')
   }
 }
 
@@ -184,31 +184,31 @@ const loadWorkflows = async () => {
     const { workflows: workflowList } = await listWorkflows()
     workflows.value = workflowList
   } catch (error) {
-    message.error('加载工作流列表失败')
+    message.error('ЗагрузкаСписок воркфлоуОшибка')
   }
 }
 
-// 加载规则类型
+// ЗагрузкаТип правила
 const loadRuleTypes = async () => {
   try {
     const { types } = await dispatchApi.getRuleTypes()
     ruleTypes.value = types
   } catch (error) {
-    message.error('加载规则类型失败')
+    message.error('ЗагрузкаТип правилаОшибка')
   }
 }
 
-// 加载规则配置模式
+// ЗагрузкаПравилоНастроитьРежим
 const loadConfigSchema = async (type: string) => {
   try {
     const { configSchema: schema } = await dispatchApi.getRuleConfigSchema(type)
     configSchema.value = schema
   } catch (error) {
-    message.error('加载配置模式失败')
+    message.error('ЗагрузкаНастроитьРежимОшибка')
   }
 }
 
-// 创建规则
+// СоздатьПравило
 const createRule = () => {
   isCreate.value = true
   currentRule.value = {
@@ -229,30 +229,30 @@ const createRule = () => {
   showEditModal.value = true
 }
 
-// 编辑规则
+// РедактироватьПравило
 const editRule = (rule: DispatchRule) => {
   isCreate.value = false
   currentRule.value = { ...rule }
   showEditModal.value = true
 }
 
-// 删除规则
+// УдалитьПравило
 const deleteRule = async (ruleId: string) => {
   try {
     await dispatchApi.deleteRule(ruleId)
     await loadRules()
-    message.success('删除成功')
+    message.success('УдалитьУспешно')
   } catch (error) {
-    message.error('删除失败')
+    message.error('УдалитьОшибка')
   }
 }
 
-// 保存规则
+// СохранитьПравило
 const saveRule = async (isCreate: boolean) => {
   try {
     const errors = await formRef.value?.validate()
     if (errors?.warnings?.length) {
-      message.error('请检查输入内容')
+      message.error('请检查ВходСодержимое')
       return
     }
     if (isCreate) {
@@ -262,13 +262,13 @@ const saveRule = async (isCreate: boolean) => {
     }
     await loadRules()
     showEditModal.value = false
-    message.success('保存成功')
+    message.success('Сохранено')
   } catch (error) {
-    message.error('保存失败:' + (error as Error).message)
+    message.error('Не удалось сохранить:' + (error as Error).message)
   }
 }
 
-// 添加规则组
+// ДобавитьПравило组
 const addRuleGroup = () => {
   if (!currentRule.value.rule_groups) {
     currentRule.value.rule_groups = []
@@ -279,17 +279,17 @@ const addRuleGroup = () => {
   })
 }
 
-// 删除规则组
+// УдалитьПравило组
 const removeRuleGroup = (index: number) => {
   currentRule.value.rule_groups?.splice(index, 1)
 }
 
-// 添加规则
+// ДобавитьПравило
 const addRule = (groupIndex: number) => {
   selectedRuleGroupIndex.value = groupIndex
   selectedRuleIndex.value = currentRule.value.rule_groups[groupIndex].rules.length
 
-  // 创建新规则，但不设置类型
+  // Создать新Правило，但不НастройкаТип
   const newRule: SimpleRule = {
     type: '',
     config: {}
@@ -297,12 +297,12 @@ const addRule = (groupIndex: number) => {
   currentRule.value.rule_groups[groupIndex].rules.push(newRule)
 }
 
-// 删除规则
+// УдалитьПравило
 const removeRule = (groupIndex: number, ruleIndex: number) => {
   currentRule.value.rule_groups[groupIndex].rules.splice(ruleIndex, 1)
 }
 
-// 规则类型选项
+// Тип правилаОпция
 const ruleTypeOptions = computed(() =>
   ruleTypes.value.map((type) => ({
     label: getRuleTypeLabel(type),
@@ -310,34 +310,34 @@ const ruleTypeOptions = computed(() =>
   }))
 )
 
-// 规则类型变化时更新配置表单
+// Тип правилаизменение时ОбновитьНастроитьФорма
 const handleRuleTypeChange = async (type: string, groupIndex: number, ruleIndex: number) => {
-  if (!type) return // 如果用户清空了选择，直接返回
+  if (!type) return // если Пользователь清空了Выбрать，直接返回
 
   selectedRuleType.value = type
   selectedRuleGroupIndex.value = groupIndex
   selectedRuleIndex.value = ruleIndex
 
-  // 更新规则类型
+  // ОбновитьТип правила
   currentRule.value.rule_groups[groupIndex].rules[ruleIndex].type = type
   currentRule.value.rule_groups[groupIndex].rules[ruleIndex].config = {}
 
-  // 加载配置模式并打开配置对话框
+  // ЗагрузкаНастроитьРежим并打开НастроитьДиалог
   await loadConfigSchema(type)
   showRuleConfigModal.value = true
 }
 
-// 确认规则配置
+// ПодтвердитьПравилоНастроить
 const confirmRuleConfig = (config: any) => {
   if (selectedRuleGroupIndex.value === -1 || !currentRule.value.rule_groups) return
 
-  // 更新规则配置
+  // ОбновитьПравилоНастроить
   currentRule.value.rule_groups[selectedRuleGroupIndex.value].rules[
     selectedRuleIndex.value
   ].config = config
 }
 
-// 关闭规则配置对话框
+// ЗакрытьПравилоНастроитьДиалог
 const closeRuleConfigModal = () => {
   showRuleConfigModal.value = false
 }
@@ -350,12 +350,12 @@ onMounted(async () => {
 <template>
   <div class="dispatch-rules">
     <n-space vertical>
-      <n-card title="规则列表" class="dispatch-rules-card">
+      <n-card title="ПравилоСписок" class="dispatch-rules-card">
         <template #header-extra>
-          <n-button type="primary" @click="createRule"> 创建规则 </n-button>
+          <n-button type="primary" @click="createRule"> СоздатьПравило </n-button>
         </template>
         <div class="dispatch-rules-description">
-          触发规则决定了 Kirara AI 何时会执行工作流，更多介绍请阅读<a
+          Правила вызова决定了 Kirara AI 何时会ВыполнитьВоркфлоу，更多介绍请阅读<a
             href="https://kirara-docs.app.lss233.com/guide/configuration/dispatch.html"
             target="_blank"
             >官方文档</a
@@ -363,28 +363,28 @@ onMounted(async () => {
         </div>
         <n-data-table :columns="columns" :data="rules" :bordered="false" :single-line="false" />
       </n-card>
-      <!-- 编辑规则对话框 -->
+      <!-- РедактироватьПравилоДиалог -->
       <n-modal
         v-model:show="showEditModal"
         preset="dialog"
-        :title="isCreate ? '创建规则' : '编辑规则'"
+        :title="isCreate ? 'СоздатьПравило' : 'РедактироватьПравило'"
         style="width: 1200px"
       >
         <div class="rule-edit-container">
-          <!-- 基本信息 -->
+          <!-- Основная информация -->
           <div class="rule-basic-form">
             <n-form label-placement="left" label-width="80" :rules="validationRules" ref="formRef">
-              <n-form-item label="名称" required feedback="用于区分不同的规则，必须保持唯一">
-                <n-input v-model:value="currentRule.name" placeholder="请输入名称" />
+              <n-form-item label="Название" required feedback="用于区分不同 Правило，обязательно 保持唯一">
+                <n-input v-model:value="currentRule.name" placeholder="Введите Название" />
               </n-form-item>
-              <n-form-item label="描述" feedback="用于描述规则的用途，方便你理解">
+              <n-form-item label="Описание" feedback="用于ОписаниеПравило 用途，方便你理解">
                 <n-input
                   v-model:value="currentRule.description"
                   type="textarea"
-                  placeholder="请输入描述"
+                  placeholder="Введите Описание"
                 />
               </n-form-item>
-              <n-form-item label="工作流" required feedback="指定触发规则的工作流">
+              <n-form-item label="Воркфлоу" required feedback="指定Правила вызова Воркфлоу">
                 <n-select
                   v-model:value="currentRule.workflow_id"
                   :options="
@@ -394,23 +394,23 @@ onMounted(async () => {
                       value: `${workflow.group_id}:${workflow.workflow_id}`
                     }))
                   "
-                  placeholder="请选择工作流"
+                  placeholder="Выберите Воркфлоу"
                 />
               </n-form-item>
-              <n-form-item label="优先级" required feedback="数值越大优先级越高，会优先被判断">
+              <n-form-item label="Приоритет" required feedback="число值越大Приоритет越高，会优先被判断">
                 <n-input-number v-model:value="currentRule.priority" :min="0" :max="100" />
               </n-form-item>
-              <n-form-item label="启用状态">
+              <n-form-item label="ВключитьСтатус">
                 <n-switch v-model:value="currentRule.enabled" />
               </n-form-item>
             </n-form>
           </div>
 
-          <!-- 触发条件 -->
+          <!-- 触发шт.件 -->
           <div class="rule-config-form">
             <n-divider vertical />
             <div class="config-form-container">
-              <h3 class="config-title">触发条件</h3>
+              <h3 class="config-title">触发шт.件</h3>
               <n-scrollbar style="max-height: 400px">
                 <div class="rule-groups">
                   <div class="rule-group-header">
@@ -432,7 +432,7 @@ onMounted(async () => {
                               (type) => handleRuleTypeChange(type, groupIndex, ruleIndex)
                             "
                             class="rule-type-select"
-                            placeholder="请选择规则类型"
+                            placeholder="Выберите Тип правила"
                           />
                           <n-button
                             circle
@@ -468,7 +468,7 @@ onMounted(async () => {
                             </template>
                           </n-button>
                         </div>
-                        <span class="operator">或</span>
+                        <span class="operator">или</span>
                       </template>
                       <n-button dashed class="add-rule-btn" @click="addRule(groupIndex)">
                         <template #icon>
@@ -476,7 +476,7 @@ onMounted(async () => {
                             <Add />
                           </n-icon>
                         </template>
-                        添加条件
+                        Добавитьшт.件
                       </n-button>
                     </div>
 
@@ -497,7 +497,7 @@ onMounted(async () => {
                         <Add />
                       </n-icon>
                     </template>
-                    添加条件组
+                    Добавитьшт.件组
                   </n-button>
                 </div>
               </n-scrollbar>
@@ -505,11 +505,11 @@ onMounted(async () => {
           </div>
         </div>
 
-        <!-- 规则配置对话框 -->
+        <!-- ПравилоНастроитьДиалог -->
         <n-modal
           v-model:show="showRuleConfigModal"
           preset="dialog"
-          :title="'配置' + getRuleTypeLabel(selectedRuleType) + '规则'"
+          :title="'Настроить' + getRuleTypeLabel(selectedRuleType) + 'Правило'"
           style="width: 600px"
         >
           <dynamic-config-form
@@ -521,12 +521,12 @@ onMounted(async () => {
             @update:model-value="confirmRuleConfig"
           />
           <template #action>
-            <n-button type="primary" @click="closeRuleConfigModal"> 确定 </n-button>
+            <n-button type="primary" @click="closeRuleConfigModal"> Подтвердить </n-button>
           </template>
         </n-modal>
 
         <template #action>
-          <n-button type="primary" @click="saveRule(isCreate)"> 确定 </n-button>
+          <n-button type="primary" @click="saveRule(isCreate)"> Подтвердить </n-button>
         </template>
       </n-modal>
     </n-space>

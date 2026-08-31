@@ -46,7 +46,7 @@ const adapterRules = {
   name: [
     {
       required: true,
-      message: '请输入配置名称',
+      message: 'Введите НастроитьНазвание',
       trigger: 'blur'
     },
     {
@@ -59,7 +59,7 @@ const adapterRules = {
   ],
   adapter: {
     required: true,
-    message: '请选择接口类型',
+    message: 'Выберите ИнтерфейсТип',
     trigger: 'blur'
   }
 }
@@ -100,16 +100,16 @@ const handleAutoDetectModels = () => {
 <template>
   <div class="content-area bg" v-if="adapter">
     <div class="content-header">
-      <h2>模型管理</h2>
+      <h2>Модели</h2>
       <n-space>
-        <n-button @click="handleDelete" type="error" v-if="!isCreating"> 删除配置 </n-button>
-        <n-button @click="handleSave" type="primary"> 保存配置 </n-button>
+        <n-button @click="handleDelete" type="error" v-if="!isCreating"> УдалитьНастроить </n-button>
+        <n-button @click="handleSave" type="primary"> СохранитьНастроить </n-button>
       </n-space>
     </div>
 
     <n-scrollbar style="height: var(--n-window-height)">
       <div class="content-body">
-        <n-card class="config-section" title="基本信息">
+        <n-card class="config-section" title="Основная информация">
           <n-form
             :model="adapter"
             label-placement="left"
@@ -119,28 +119,28 @@ const handleAutoDetectModels = () => {
             ref="formRef"
           >
             <n-form-item
-              label="配置名称"
+              label="НастроитьНазвание"
               path="name"
-              feedback="用于区分不同的配置，必须保持唯一"
+              feedback="Уникальное имя конфигурации"
               required
             >
-              <n-input v-model:value="adapter.name" placeholder="请输入配置名称" />
+              <n-input v-model:value="adapter.name" placeholder="Введите НастроитьНазвание" />
             </n-form-item>
 
             <n-form-item
-              label="接口类型"
+              label="ИнтерфейсТип"
               path="adapter"
-              feedback="指定模型供应商，使用与模型供应商一致的 API 接口请求模型"
+              feedback="Укажите провайдера — должен совпадать с API"
               required
             >
               <n-select
                 v-model:value="adapter.adapter"
                 :options="adapterTypes.map((type) => ({ label: type, value: type }))"
-                placeholder="请选择接口类型"
+                placeholder="Выберите ИнтерфейсТип"
               />
             </n-form-item>
 
-            <n-form-item label="启用" path="enable">
+            <n-form-item label="Включить" path="enable">
               <n-switch v-model:value="adapter.enable" />
             </n-form-item>
 
@@ -155,7 +155,7 @@ const handleAutoDetectModels = () => {
           </n-form>
         </n-card>
 
-        <n-card class="config-section" title="模型列表">
+        <n-card class="config-section" title="МодельСписок">
           <template #header-extra>
             <n-space>
               <n-tooltip trigger="hover">
@@ -174,17 +174,17 @@ const handleAutoDetectModels = () => {
                   </n-button>
                 </template>
                 <div v-if="!isAutoDetectModelsSupported">
-                  <p>当前 API 不支持自动检测模型列表，请手动添加模型。</p>
+                  <p>Текущий API 不支持自动检测МодельСписок，Вручную ДобавитьМодель。</p>
                 </div>
                 <div v-else>
-                  <p>当前 API 支持自动检测模型列表，请确保 API 信息正确填写，然后点击这里。</p>
+                  <p>Текущий API 支持自动检测МодельСписок，请确保 API Информация正确填写，然后点击这里。</p>
                 </div>
               </n-tooltip>
               <n-button type="primary" @click="handleAddModel" size="small" class="action-button">
                 <template #icon>
                   <n-icon><add-icon /></n-icon>
                 </template>
-                添加模型
+                ДобавитьМодель
               </n-button>
             </n-space>
           </template>

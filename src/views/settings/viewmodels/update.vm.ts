@@ -24,17 +24,17 @@ export function useUpdateViewModel() {
   const rules: FormRules = {
     pypi_registry: {
       required: true,
-      message: '请选择或输入PyPI镜像源',
+      message: 'Выберите илиВходИсточник PyPI',
       trigger: 'blur'
     },
     npm_registry: {
       required: true,
-      message: '请选择或输入NPM镜像源',
+      message: 'Выберите илиВходNPM镜像Источник',
       trigger: 'blur'
     }
   }
 
-  // 预设的镜像源选项
+  // 预设 镜像ИсточникОпция
   const pypiRegistryOptions: SelectOption[] = [
     {
       label: 'PyPI 官方',
@@ -75,7 +75,7 @@ export function useUpdateViewModel() {
       if (error.response?.data?.message) {
         message.error(error.response.data.message)
       } else {
-        message.error('获取配置失败')
+        message.error('ЗагрузкаНастроитьОшибка')
       }
     } finally {
       loading.value = false
@@ -86,12 +86,12 @@ export function useUpdateViewModel() {
     loading.value = true
     try {
       await http.post('/system/config/update', formData.value)
-      message.success('保存配置成功')
+      message.success('СохранитьНастроитьУспешно')
     } catch (error: any) {
       if (error.response?.data?.message) {
         message.error(error.response.data.message)
       } else {
-        message.error('保存配置失败')
+        message.error('СохранитьНастроитьОшибка')
       }
     } finally {
       loading.value = false

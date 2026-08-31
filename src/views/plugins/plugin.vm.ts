@@ -33,7 +33,7 @@ export function usePluginViewModel() {
   })
   const message = useMessage()
 
-  // 处理错误信息
+  // ОбработкаОшибкаИнформация
   const handleError = (error: any, defaultMessage: string) => {
     console.error(defaultMessage + ':', error)
     if (error.response?.data?.message) {
@@ -45,23 +45,23 @@ export function usePluginViewModel() {
     }
   }
 
-  // 获取所有插件
+  // Загрузка所有Плагины
   const fetchPlugins = async () => {
     loading.value = true
     try {
       const { plugins: pluginList } = await http.get<{ plugins: PluginInfo[] }>('/plugin/plugins')
       plugins.value = pluginList
     } catch (error: any) {
-      handleError(error, '获取插件列表失败')
+      handleError(error, 'ЗагрузкаПлагиныСписокОшибка')
     } finally {
       loading.value = false
     }
   }
 
-  // 安装插件
+  // УстановитьПлагины
   const installPlugin = async () => {
     if (!installForm.value.package_name.trim()) {
-      message.warning('请输入插件包名')
+      message.warning('Введите Плагины包名')
       return
     }
 
@@ -70,18 +70,18 @@ export function usePluginViewModel() {
       await http.post('/plugin/plugins', installForm.value)
       showInstallModal.value = false
       await fetchPlugins()
-      message.success('插件安装成功')
+      message.success('ПлагиныУстановитьУспешно')
     } catch (error: any) {
-      handleError(error, '安装插件失败')
+      handleError(error, 'УстановитьПлагиныОшибка')
     } finally {
       loading.value = false
     }
   }
 
-  // 卸载插件
+  // УдалитьПлагины
   const uninstallPlugin = async (plugin: PluginInfo) => {
     if (plugin.is_internal) {
-      message.warning('内部插件不能卸载')
+      message.warning('ВнутреннийПлагиныне может Удалить')
       return
     }
 
@@ -89,18 +89,18 @@ export function usePluginViewModel() {
     try {
       await http.delete(`/plugin/plugins/${plugin.name}`)
       await fetchPlugins()
-      message.success('插件卸载成功')
+      message.success('ПлагиныУдалитьУспешно')
     } catch (error: any) {
-      handleError(error, '卸载插件失败')
+      handleError(error, 'УдалитьПлагиныОшибка')
     } finally {
       loading.value = false
     }
   }
 
-  // 启用/禁用插件
+  // Включить/ОтключитьПлагины
   const togglePluginStatus = async (plugin: PluginInfo) => {
     if (plugin.is_internal) {
-      message.warning('内部插件不能被禁用')
+      message.warning('ВнутреннийПлагиныне может 被Отключить')
       return
     }
 
@@ -109,18 +109,18 @@ export function usePluginViewModel() {
       const action = plugin.is_enabled ? 'disable' : 'enable'
       await http.post(`/plugin/plugins/${plugin.name}/${action}`)
       await fetchPlugins()
-      message.success(`插件${plugin.is_enabled ? '禁用' : '启用'}成功`)
+      message.success(`Плагины${plugin.is_enabled ? 'Отключить' : 'Включить'}Успешно`)
     } catch (error: any) {
-      handleError(error, '切换插件状态失败')
+      handleError(error, 'ПереключитьПлагиныСтатусОшибка')
     } finally {
       loading.value = false
     }
   }
 
-  // 更新插件
+  // ОбновитьПлагины
   const updatePlugin = async (plugin: PluginInfo) => {
     if (plugin.is_internal) {
-      message.warning('内部插件不支持更新')
+      message.warning('ВнутреннийПлагины不支持Обновить')
       return
     }
 
@@ -128,9 +128,9 @@ export function usePluginViewModel() {
     try {
       await http.put(`/plugin/plugins/${plugin.name}`)
       await fetchPlugins()
-      message.success('插件更新成功')
+      message.success('ПлагиныОбновитьУспешно')
     } catch (error: any) {
-      handleError(error, '更新插件失败')
+      handleError(error, 'ОбновитьПлагиныОшибка')
     } finally {
       loading.value = false
     }

@@ -32,7 +32,7 @@ const route = useRoute()
 const router = useRouter()
 const message = useMessage()
 
-// 获取路由参数中的适配器类型
+// Загрузка路由Параметр... Тип адаптера
 const adapterType = computed(() => route.params.adapterType as string)
 const loading = ref(false)
 const processing = ref(false)
@@ -59,27 +59,27 @@ md.renderer.rules.link_open = function (tokens, idx, options, env, self) {
 
 const adapterInfo = ref<IMAdapterInfo | null>(null)
 
-// 获取适配器配置模式
+// ЗагрузкаАдаптерНастроитьРежим
 const fetchAdapterConfigSchema = async () => {
   try {
     loading.value = true
     const { configSchema: schema } = await imApi.getAdapterConfigSchema(adapterType.value)
     configSchema.value = schema
   } catch (error) {
-    message.error('获取适配器配置模式失败: ' + error)
-    console.error('获取适配器配置模式失败:', error)
+    message.error('ЗагрузкаАдаптерНастроитьРежимОшибка: ' + error)
+    console.error('ЗагрузкаАдаптерНастроитьРежимОшибка:', error)
   } finally {
     loading.value = false
   }
 }
 
-// 获取适配器列表
+// ЗагрузкаАдаптерСписок
 const fetchAdapters = async () => {
   try {
     loading.value = true
     const { adapters: adapterList } = await imApi.getAdapters()
-    // 过滤出当前类型的适配器
-    // bot_profile 的查询是异步过程，所以这里先备份当前 adapters 的 bot_profile 历史数据，等 adpters 查询完毕后恢复，最后再刷新真实的 bot_profile
+    // 过滤出ТекущийТип Адаптер
+    // bot_profile  查询Да异步过程，所以这里先备份Текущий adapters   bot_profile 历史Данные，等 adpters 查询完毕后恢复，最后再Обновить真实  bot_profile
     let cachedbot_profileMap = new Map<string, UserProfile | null>()
     if (adapters.value.length > 0) {
       adapters.value.forEach((a) => {
@@ -93,20 +93,20 @@ const fetchAdapters = async () => {
         a.bot_profile = cachedbot_profileMap.get(a.name) || null
       })
     }
-    // 刷新真实 bot_profile
+    // Обновить真实 bot_profile
     adapters.value.forEach(async (adapter) => {
       const { adapter: adapterDetail } = await imApi.getAdapterDetail(adapter.name)
       adapter.bot_profile = adapterDetail.bot_profile
     })
   } catch (error) {
-    message.error('获取适配器列表失败: ' + error)
-    console.error('获取适配器列表失败:', error)
+    message.error('ЗагрузкаАдаптерСписокОшибка: ' + error)
+    console.error('ЗагрузкаАдаптерСписокОшибка:', error)
   } finally {
     loading.value = false
   }
 }
 
-// 添加适配器
+// ДобавитьАдаптер
 const addAdapter = async () => {
   isEdit.value = null
   await fetchAdapterConfigSchema()
@@ -120,13 +120,13 @@ const addAdapter = async () => {
   }
 }
 
-// 编辑适配器
+// РедактироватьАдаптер
 const editAdapter = (adapter: IMAdapter) => {
   isEdit.value = adapter.name
   currentAdapter.value = { ...adapter }
 }
 
-// 保存适配器
+// СохранитьАдаптер
 const saveAdapter = async () => {
   if (!currentAdapter.value) return
 
@@ -136,7 +136,7 @@ const saveAdapter = async () => {
       const errors = await formRef.value?.validate()
       if (errors?.warnings?.length) return
     } catch (error) {
-      message.error('保存适配器失败: 请检查输入内容')
+      message.error('СохранитьАдаптерОшибка: 请检查ВходСодержимое')
       return
     }
 
@@ -147,17 +147,17 @@ const saveAdapter = async () => {
       await imApi.createAdapter(currentAdapter.value)
       isEdit.value = currentAdapter.value.name
     }
-    message.success('保存适配器成功')
+    message.success('СохранитьАдаптерУспешно')
   } catch (error) {
-    message.error('保存适配器失败: ' + error)
-    console.error('保存适配器失败:', error)
+    message.error('СохранитьАдаптерОшибка: ' + error)
+    console.error('СохранитьАдаптерОшибка:', error)
   } finally {
     processing.value = false
     await fetchAdapters()
   }
 }
 
-// 删除适配器
+// УдалитьАдаптер
 const deleteAdapter = async (adapterName: string) => {
   try {
     processing.value = true
@@ -166,25 +166,25 @@ const deleteAdapter = async (adapterName: string) => {
       currentAdapter.value = null
       isEdit.value = null
     }
-    message.success('删除适配器成功')
+    message.success('УдалитьАдаптерУспешно')
   } catch (error) {
-    message.error('删除适配器失败: ' + error)
-    console.error('删除适配器失败:', error)
+    message.error('УдалитьАдаптерОшибка: ' + error)
+    console.error('УдалитьАдаптерОшибка:', error)
   } finally {
     processing.value = false
     await fetchAdapters()
   }
 }
 
-// 返回列表页
+// 返回Списокстраница
 const goBack = () => {
   router.push('/im')
 }
 
-// 表单规则
+// ФормаПравило
 const formRules = {
   name: [
-    { required: true, message: '请输入适配器名称', trigger: 'blur' },
+    { required: true, message: 'Введите АдаптерНазвание', trigger: 'blur' },
     {
       validator: (rule: any, value: string) => {
         if (!currentAdapter.value) return true
@@ -192,7 +192,7 @@ const formRules = {
         const exists = adapters.value.some((a) => a.name === value && a.name !== isEdit.value)
 
         if (exists) {
-          return new Error('适配器名称已存在')
+          return new Error('АдаптерНазваниеУже есть  ')
         }
         return true
       },
@@ -201,7 +201,7 @@ const formRules = {
   ]
 }
 
-// 获取适配器信息
+// ЗагрузкаАдаптерИнформация
 const fetchAdapterInfo = async () => {
   const { adapters } = await imApi.getAdapterTypes()
   if (adapters) {
@@ -254,11 +254,11 @@ defineExpose({
         </n-alert>
 
         <div class="adapter-content">
-          <!-- 左侧配置列表 -->
+          <!-- 左侧НастроитьСписок -->
           <div class="instances-panel">
             <div class="panel-header">
               <n-space justify="space-between" align="center">
-                <h3 class="panel-title">实例列表</h3>
+                <h3 class="panel-title">ЭкземплярСписок</h3>
                 <n-button
                   type="primary"
                   @click="addAdapter"
@@ -271,14 +271,14 @@ defineExpose({
                       <AddOutline />
                     </n-icon>
                   </template>
-                  添加配置
+                  ДобавитьНастроить
                 </n-button>
               </n-space>
             </div>
 
             <div class="instances-list">
               <n-scrollbar style="max-height: 600px">
-                <n-empty v-if="adapters.length === 0" description="暂无配置" class="empty-state" />
+                <n-empty v-if="adapters.length === 0" description="Нет Настроить" class="empty-state" />
                 <n-card
                   v-for="adapter in adapters"
                   :key="adapter.name"
@@ -310,16 +310,16 @@ defineExpose({
                     </template>
                     <template #header-extra>
                       <n-tag v-if="!adapter.enable" type="default" class="status-tag disabled">
-                        未启用
+                        Не Включить
                       </n-tag>
                       <n-tag
                         v-else-if="adapter.is_running"
                         type="success"
                         class="status-tag running"
                       >
-                        运行中
+                        运строка...
                       </n-tag>
-                      <n-tag v-else type="warning" class="status-tag stopped"> 已停止 </n-tag>
+                      <n-tag v-else type="warning" class="status-tag stopped"> Уже Остановить </n-tag>
                     </template>
                     <template #action>
                       <n-space class="action-buttons">
@@ -328,19 +328,19 @@ defineExpose({
                           size="small"
                           class="edit-button"
                         >
-                          编辑
+                          Редактировать
                         </n-button>
 
                         <n-popconfirm
                           @positive-click="deleteAdapter(adapter.name)"
-                          positive-text="确定"
-                          negative-text="取消"
+                          positive-text="Подтвердить"
+                          negative-text="Отмена"
                           class="delete-confirm"
                         >
                           <template #trigger>
-                            <n-button size="small" class="delete-button"> 删除 </n-button>
+                            <n-button size="small" class="delete-button"> Удалить </n-button>
                           </template>
-                          确定要删除配置吗？
+                          Подтвердить要УдалитьНастроить?？
                         </n-popconfirm>
                       </n-space>
                     </template>
@@ -350,11 +350,11 @@ defineExpose({
             </div>
           </div>
 
-          <!-- 右侧配置表单 -->
+          <!-- 右侧НастроитьФорма -->
           <div class="config-panel">
             <div class="panel-header">
               <n-space justify="space-between" align="center">
-                <h3 class="panel-title">配置详情</h3>
+                <h3 class="panel-title">НастроитьПодробнее</h3>
                 <n-button
                   type="primary"
                   size="small"
@@ -368,7 +368,7 @@ defineExpose({
                       <SaveOutline />
                     </n-icon>
                   </template>
-                  保存配置
+                  СохранитьНастроить
                 </n-button>
               </n-space>
             </div>
@@ -382,15 +382,15 @@ defineExpose({
                 :rules="formRules"
                 class="form"
               >
-                <n-form-item label="名称" path="name" class="form-item">
+                <n-form-item label="Название" path="name" class="form-item">
                   <n-input
                     v-if="currentAdapter"
                     v-model:value="currentAdapter!!.name"
-                    placeholder="配置名称"
+                    placeholder="НастроитьНазвание"
                     class="input"
                   />
                   <template #feedback>
-                    <n-text depth="3" class="form-hint">用于区分不同的配置，必须唯一</n-text>
+                    <n-text depth="3" class="form-hint">用于区分不同 Настроить，обязательно 唯一</n-text>
                   </template>
                 </n-form-item>
 
@@ -411,7 +411,7 @@ defineExpose({
             </div>
 
             <div v-else class="empty-config">
-              <n-empty description="请选择或添加一个配置" class="empty-state">
+              <n-empty description="Выберите илиДобавитьодин Настроить" class="empty-state">
                 <template #extra v-if="adapters.length == 0">
                   <n-button type="primary" @click="addAdapter" class="add-button-large">
                     <template #icon>
@@ -419,7 +419,7 @@ defineExpose({
                         <AddOutline />
                       </n-icon>
                     </template>
-                    添加配置
+                    ДобавитьНастроить
                   </n-button>
                 </template>
               </n-empty>
@@ -653,7 +653,7 @@ defineExpose({
   box-shadow: var(--box-shadow-hover);
 }
 
-/* 响应式布局 */
+/* Ответ式布局 */
 @media (max-width: 1200px) {
   .adapter-content {
     gap: 1.5rem;

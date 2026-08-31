@@ -3,7 +3,7 @@ import { useTracingViewModel } from '../tracing.vm'
 import type { TraceBase, TracerDelegate, TraceStatistics } from '../tracing.vm'
 import { NTag, NButton } from 'naive-ui'
 
-// LLM 追踪记录接口
+// LLM Журнал记录Интерфейс
 export interface LLMTrace extends TraceBase {
   model_id: string
   backend_name: string
@@ -13,7 +13,7 @@ export interface LLMTrace extends TraceBase {
   cached_tokens: number | null
 }
 
-// LLM 统计信息接口
+// LLM СтатистикаИнформацияИнтерфейс
 export interface LLMStatistics {
   overview: {
     total_tokens: number
@@ -48,15 +48,15 @@ export interface LLMStatistics {
   }>
 }
 
-// LLM 追踪器委托实现
+// LLM Журнал器委托实现
 class LLMTracerDelegate implements TracerDelegate<LLMTrace, LLMStatistics> {
   private filterOptions = ref({
     modelId: [] as { label: string; value: string }[],
     backendName: [] as { label: string; value: string }[],
     status: [
-      { label: '请求中', value: 'pending' },
-      { label: '成功', value: 'success' },
-      { label: '失败', value: 'failed' }
+      { label: 'Запрос...', value: 'pending' },
+      { label: 'Успешно', value: 'success' },
+      { label: 'Ошибка', value: 'failed' }
     ]
   })
 
@@ -89,37 +89,37 @@ class LLMTracerDelegate implements TracerDelegate<LLMTrace, LLMStatistics> {
         }
       },
       {
-        title: '模型',
+        title: 'Модель',
         key: 'model_id',
         width: 160
       },
       {
-        title: '后端',
+        title: 'Бэкенд',
         key: 'backend_name',
         width: 120
       },
       {
-        title: '请求时间',
+        title: 'ЗапросВремя',
         key: 'request_time',
         width: 180,
         render: (row: LLMTrace) => baseVM.formatDate(row.request_time)
       },
       {
-        title: '状态',
+        title: 'Статус',
         key: 'status',
         width: 100,
         render: (row: LLMTrace) => {
           const statusMap = {
-            pending: { type: 'warning' as const, text: '请求中' },
-            success: { type: 'success' as const, text: '成功' },
-            failed: { type: 'error' as const, text: '失败' }
+            pending: { type: 'warning' as const, text: 'Запрос...' },
+            success: { type: 'success' as const, text: 'Успешно' },
+            failed: { type: 'error' as const, text: 'Ошибка' }
           }
           const status = statusMap[row.status] || statusMap.pending
           return h(NTag, { type: status.type, size: 'small' }, { default: () => status.text })
         }
       },
       {
-        title: '耗时',
+        title: 'Затраты времени',
         key: 'duration',
         width: 100,
         render: (row: LLMTrace) => baseVM.formatDuration(row.duration)
@@ -131,7 +131,7 @@ class LLMTracerDelegate implements TracerDelegate<LLMTrace, LLMStatistics> {
         render: (row: LLMTrace) => baseVM.formatTokens(row.total_tokens)
       },
       {
-        title: '操作',
+        title: 'Действие',
         key: 'actions',
         width: 100,
         render: (row: LLMTrace) => {
@@ -142,7 +142,7 @@ class LLMTracerDelegate implements TracerDelegate<LLMTrace, LLMStatistics> {
               type: 'primary',
               onClick: () => baseVM.viewTraceDetail(row.trace_id)
             },
-            { default: () => '查看详情' }
+            { default: () => 'ПросмотрПодробнее' }
           )
         }
       }
@@ -151,38 +151,38 @@ class LLMTracerDelegate implements TracerDelegate<LLMTrace, LLMStatistics> {
 
   formatStatistics(stats: LLMStatistics) {
     return [
-      { label: '总请求数', value: stats.overview.total_requests },
-      { label: '请求中', value: stats.overview.pending_requests, type: 'warning' },
-      { label: '成功请求', value: stats.overview.success_requests, type: 'success' },
-      { label: '失败请求', value: stats.overview.failed_requests, type: 'error' },
-      { label: '总Token数', value: stats.overview.total_tokens, type: 'info' }
+      { label: 'Всего Запросчисло', value: stats.overview.total_requests },
+      { label: 'Запрос...', value: stats.overview.pending_requests, type: 'warning' },
+      { label: 'УспешноЗапрос', value: stats.overview.success_requests, type: 'success' },
+      { label: 'ОшибкаЗапрос', value: stats.overview.failed_requests, type: 'error' },
+      { label: 'Всего Tokenчисло', value: stats.overview.total_tokens, type: 'info' }
     ]
   }
 
   getDetailFields() {
     return [
-      { label: '模型', key: 'model_id' },
-      { label: '后端', key: 'backend_name' },
-      { label: '提示Token', key: 'prompt_tokens' },
+      { label: 'Модель', key: 'model_id' },
+      { label: 'Бэкенд', key: 'backend_name' },
+      { label: 'ПромптToken', key: 'prompt_tokens' },
       { label: '补全Token', key: 'completion_tokens' },
-      { label: '总Token', key: 'total_tokens' },
+      { label: 'Всего Token', key: 'total_tokens' },
       { label: '缓存Token', key: 'cached_tokens' }
     ]
   }
 }
 
 /**
- * LLM 追踪视图模型
- * 扩展基础追踪视图模型,添加 LLM 特定的功能
+ * LLM Журнал视图Модель
+ * 扩展基础Журнал视图Модель,Добавить LLM 特定 功能
  */
 export function useLLMTracingViewModel() {
   const delegate = new LLMTracerDelegate()
   const baseVM = useTracingViewModel('llm', delegate)
 
-  // 状态选项
+  // СтатусОпция
   const statusOptions = delegate.getFilterOptions().status
 
-  // 表格列定义
+  // 表格столбец定义
   const columns = computed(() => delegate.getTableColumns(baseVM))
 
   return {

@@ -24,7 +24,7 @@ export interface WorkflowEditorIntent {
   reset: () => void
 }
 
-// 定义视图状态（ViewState）
+// 定义视图Статус（ViewState）
 export interface WorkflowEditorViewState {
   blocks: BlockInstance[]
   wires: Wire[]
@@ -39,7 +39,7 @@ export interface WorkflowEditorViewState {
   skipSavingHistory: boolean
 }
 
-// 定义模型（Model）
+// 定义Модель（Model）
 interface HistoryState {
   blocks: BlockInstance[]
   wires: Wire[]
@@ -64,10 +64,10 @@ class WorkflowEditorModel {
     }
   })
 
-  // 新增：是否跳过保存历史记录的标志
+  // Добавить：ДаНет跳过Сохранить历史记录 标志
   private skipSavingHistory = ref(false)
 
-  // 计算属性
+  // Вычисляемые свойства
   private readonly viewState = computed<WorkflowEditorViewState>(() => ({
     blocks: this.state.value.blocks,
     wires: this.state.value.wires,
@@ -82,7 +82,7 @@ class WorkflowEditorModel {
     config: this.state.value.config
   }))
 
-  // 新增：执行操作但不保存历史记录的高阶函数
+  // Добавить：ВыполнитьДействие但不Сохранить历史记录 高阶функция
   performActionWithoutHistory(action: () => void) {
     this.skipSavingHistory.value = true
     try {
@@ -92,7 +92,7 @@ class WorkflowEditorModel {
     }
   }
 
-  // 提取：保存当前状态到 undo 栈
+  // Извлечение：СохранитьТекущийСтатус到 undo 栈
   private pushToUndoStack() {
     const currentState: HistoryState = {
       blocks: [...this.state.value.blocks],
@@ -105,7 +105,7 @@ class WorkflowEditorModel {
     this.state.value.redoStack = []
   }
 
-  // 提取：保存当前状态到 redo 栈
+  // Извлечение：СохранитьТекущийСтатус到 redo 栈
   private pushToRedoStack() {
     const currentState: HistoryState = {
       blocks: [...this.state.value.blocks],
@@ -117,7 +117,7 @@ class WorkflowEditorModel {
     this.state.value.redoStack.push(currentState)
   }
 
-  // 提取：恢复状态
+  // Извлечение：恢复Статус
   private restoreState(state: HistoryState) {
     Object.assign(this.state.value, {
       blocks: state.blocks,
@@ -128,10 +128,10 @@ class WorkflowEditorModel {
     })
   }
 
-  // Intent 处理方法
+  // Intent ОбработкаМетод
   private readonly intent: WorkflowEditorIntent = {
     initialize: (data) => {
-      // 使用 performActionWithoutHistory 包裹
+      // Использование performActionWithoutHistory 包裹
       this.performActionWithoutHistory(() => {
         Object.assign(this.state.value, {
           blocks: data.blocks,
@@ -166,7 +166,7 @@ class WorkflowEditorModel {
     },
 
     saveToHistory: () => {
-      // 只有在 skipSavingHistory 为 false 时才保存历史记录
+      // 只有в  skipSavingHistory 为 false 时才Сохранить历史记录
       if (this.skipSavingHistory.value) return
       this.pushToUndoStack()
     },
@@ -203,5 +203,5 @@ class WorkflowEditorModel {
   }
 }
 
-// 创建单例实例
+// Создать单例Экземпляр
 export const workflowEditorModel = new WorkflowEditorModel()

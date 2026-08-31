@@ -28,7 +28,7 @@ import {
 import VChart from 'vue-echarts'
 import { TrendingUpOutline, TimeOutline, PieChartOutline, ServerOutline } from '@vicons/ionicons5'
 import type { LLMStatistics } from '@/views/tracing/llm/llm-tracing.vm'
-// 注册 ECharts 组件
+// 注册 ECharts Компонент
 use([
   CanvasRenderer,
   LineChart,
@@ -41,7 +41,7 @@ use([
   DataZoomComponent
 ])
 
-// LLM 统计数据
+// LLM СтатистикаДанные
 const llmStats = ref<LLMStatistics>({
   overview: {
     total_tokens: 0,
@@ -56,17 +56,17 @@ const llmStats = ref<LLMStatistics>({
   backends: []
 })
 
-// 获取 LLM 统计数据
+// Загрузка LLM СтатистикаДанные
 const fetchLLMStats = async () => {
   try {
     const data = await http.get<LLMStatistics>('/tracing/llm/statistics')
     llmStats.value = data
   } catch (error) {
-    console.error('获取 LLM 统计数据失败:', error)
+    console.error('Загрузка LLM СтатистикаДанныеОшибка:', error)
   }
 }
 
-// 图表主题色
+// График主题色
 const themeColors = [
   '#3b82f6', // 蓝色
   '#10b981', // 绿色
@@ -78,11 +78,11 @@ const themeColors = [
   '#0ea5e9' // 浅蓝色
 ]
 
-// 更新图表配置
+// ОбновитьГрафикНастроить
 const dailyTokensOption = computed(() => ({
   title: {
-    text: '每日 Token 使用趋势',
-    subtext: '最近30天的 Token 消耗统计',
+    text: 'Каждый 日 Token ИспользованиеТренд',
+    subtext: '最近30д  Token РасходСтатистика',
     left: 'center',
     top: 10,
     textStyle: {
@@ -113,7 +113,7 @@ const dailyTokensOption = computed(() => ({
     data: llmStats.value.daily_stats.map((item: { date: string }) => item.date),
     axisLabel: {
       rotate: 45,
-      formatter: (value: string) => value.slice(5), // 只显示月-日
+      formatter: (value: string) => value.slice(5), // только месяц-день
       color: 'var(--text-color-secondary)'
     }
   },
@@ -146,7 +146,7 @@ const dailyTokensOption = computed(() => ({
   ],
   series: [
     {
-      name: 'Token 使用量',
+      name: 'Token Использование量',
       data: llmStats.value.daily_stats.map((item: { tokens: number }) => item.tokens),
       type: 'line',
       smooth: true,
@@ -179,8 +179,8 @@ const dailyTokensOption = computed(() => ({
 
 const requestStatusOption = computed(() => ({
   title: {
-    text: '请求状态分布',
-    subtext: '各状态请求数量占比',
+    text: 'ЗапросСтатус分布',
+    subtext: '各СтатусЗапросКоличествоДоля',
     left: 'center',
     top: 10,
     textStyle: {
@@ -229,17 +229,17 @@ const requestStatusOption = computed(() => ({
       data: [
         {
           value: llmStats.value.overview.success_requests,
-          name: '成功',
+          name: 'Успешно',
           itemStyle: { color: themeColors[1] }
         },
         {
           value: llmStats.value.overview.failed_requests,
-          name: '失败',
+          name: 'Ошибка',
           itemStyle: { color: themeColors[5] }
         },
         {
           value: llmStats.value.overview.pending_requests,
-          name: '处理中',
+          name: 'В процессе',
           itemStyle: { color: themeColors[4] }
         }
       ]
@@ -249,8 +249,8 @@ const requestStatusOption = computed(() => ({
 
 const modelUsageOption = computed(() => ({
   title: {
-    text: '模型使用分析',
-    subtext: '各模型请求量与平均响应时间',
+    text: 'МодельИспользованиеАналитика',
+    subtext: '各МодельЗапрос量иСреднее время ответа',
     left: 'center',
     top: 10,
     textStyle: {
@@ -269,7 +269,7 @@ const modelUsageOption = computed(() => ({
     }
   },
   legend: {
-    data: ['请求次数', '平均响应时间'],
+    data: ['Запросов', 'Среднее время ответа'],
     bottom: 10
   },
   grid: {
@@ -292,7 +292,7 @@ const modelUsageOption = computed(() => ({
   yAxis: [
     {
       type: 'value',
-      name: '请求次数',
+      name: 'Запросов',
       position: 'left',
       axisLabel: {
         color: 'var(--text-color-secondary)'
@@ -303,7 +303,7 @@ const modelUsageOption = computed(() => ({
     },
     {
       type: 'value',
-      name: '响应时间(ms)',
+      name: 'Время ответа(ms)',
       position: 'right',
       axisLabel: {
         color: 'var(--text-color-secondary)'
@@ -318,7 +318,7 @@ const modelUsageOption = computed(() => ({
   ],
   series: [
     {
-      name: '请求次数',
+      name: 'Запросов',
       type: 'bar',
       data: llmStats.value.models.map((item: { count: number }) => item.count),
       itemStyle: {
@@ -343,7 +343,7 @@ const modelUsageOption = computed(() => ({
       }
     },
     {
-      name: '平均响应时间',
+      name: 'Среднее время ответа',
       type: 'line',
       yAxisIndex: 1,
       data: llmStats.value.models.map((item: { avg_duration: number }) =>
@@ -360,8 +360,8 @@ const modelUsageOption = computed(() => ({
 
 const hourlyRequestsOption = computed(() => ({
   title: {
-    text: '24小时请求趋势',
-    subtext: '最近24小时的请求量与Token消耗',
+    text: '24чЗапросТренд',
+    subtext: '最近24ч Запрос量иTokenРасход',
     left: 'center',
     top: 10,
     textStyle: {
@@ -385,7 +385,7 @@ const hourlyRequestsOption = computed(() => ({
     }
   },
   legend: {
-    data: ['请求次数', 'Token消耗'],
+    data: ['Запросов', 'TokenРасход'],
     bottom: 10
   },
   grid: {
@@ -407,7 +407,7 @@ const hourlyRequestsOption = computed(() => ({
   yAxis: [
     {
       type: 'value',
-      name: '请求次数',
+      name: 'Запросов',
       position: 'left',
       axisLabel: {
         color: 'var(--text-color-secondary)'
@@ -418,7 +418,7 @@ const hourlyRequestsOption = computed(() => ({
     },
     {
       type: 'value',
-      name: 'Token数',
+      name: 'Tokenчисло',
       position: 'right',
       axisLabel: {
         color: 'var(--text-color-secondary)'
@@ -433,7 +433,7 @@ const hourlyRequestsOption = computed(() => ({
   ],
   series: [
     {
-      name: '请求次数',
+      name: 'Запросов',
       type: 'line',
       smooth: true,
       symbolSize: 6,
@@ -462,7 +462,7 @@ const hourlyRequestsOption = computed(() => ({
       }
     },
     {
-      name: 'Token消耗',
+      name: 'TokenРасход',
       type: 'line',
       smooth: true,
       symbolSize: 6,
@@ -494,7 +494,7 @@ const hourlyRequestsOption = computed(() => ({
   ]
 }))
 
-// 格式化持续时间
+// Форматирование持续Время
 const formatDuration = (ms: number): string => {
   if (isNaN(ms)) {
     return '0ms'
@@ -510,18 +510,18 @@ const formatDuration = (ms: number): string => {
   }
 }
 
-// 自动获取数据
+// 自动ЗагрузкаДанные
 onMounted(() => {
   fetchLLMStats()
-  // 每5分钟刷新一次数据
+  // Каждый 5мОбновить一разДанные
   setInterval(fetchLLMStats, 5 * 60 * 1000)
 })
 </script>
 
 <template>
   <n-space vertical :size="12">
-    <!-- 概览统计卡片 -->
-    <n-card title="LLM 使用分析" :bordered="false" class="overview-card">
+    <!-- Карточки обзора -->
+    <n-card title="Аналитика LLM" :bordered="false" class="overview-card">
       <template #header-extra>
         <n-tooltip trigger="hover">
           <template #trigger>
@@ -529,7 +529,7 @@ onMounted(() => {
               <time-outline />
             </n-icon>
           </template>
-          每5分钟刷新一次
+          Каждый 5мОбновить一раз
         </n-tooltip>
       </template>
       <n-grid :cols="24" :x-gap="12" :y-gap="12" responsive="screen" :item-responsive="true">
@@ -541,7 +541,7 @@ onMounted(() => {
               </n-icon>
             </div>
             <div class="statistic-content">
-              <div class="statistic-label">30天请求数</div>
+              <div class="statistic-label">30запросов за 30 дней</div>
               <div class="statistic-value">
                 <n-number-animation
                   :from="0"
@@ -560,7 +560,7 @@ onMounted(() => {
               </n-icon>
             </div>
             <div class="statistic-content">
-              <div class="statistic-label">成功率</div>
+              <div class="statistic-label">Успешность</div>
               <div class="statistic-value">
                 {{
                   llmStats.overview.total_requests
@@ -582,7 +582,7 @@ onMounted(() => {
               </n-icon>
             </div>
             <div class="statistic-content">
-              <div class="statistic-label">Token 消耗</div>
+              <div class="statistic-label">Token Расход</div>
               <div class="statistic-value">
                 <n-number-animation
                   :from="0"
@@ -602,7 +602,7 @@ onMounted(() => {
               </n-icon>
             </div>
             <div class="statistic-content">
-              <div class="statistic-label">平均响应时间</div>
+              <div class="statistic-label">Среднее время ответа</div>
               <div class="statistic-value">
                 {{
                   formatDuration(
@@ -619,7 +619,7 @@ onMounted(() => {
       </n-grid>
     </n-card>
 
-    <!-- 图表区域 -->
+    <!-- График区域 -->
     <n-grid
       cols="1 s:1 m:2 l:2"
       :x-gap="12"
@@ -627,14 +627,14 @@ onMounted(() => {
       responsive="screen"
       :item-responsive="true"
     >
-      <!-- Token 使用趋势 -->
+      <!-- Token ИспользованиеТренд -->
       <n-gi>
         <n-card :bordered="false" class="chart-card">
           <v-chart class="chart" :option="dailyTokensOption" autoresize />
         </n-card>
       </n-gi>
 
-      <!-- 请求状态和模型使用分析 -->
+      <!-- ЗапросСтатусиМодельИспользованиеАналитика -->
       <n-gi>
         <n-card :bordered="false" class="chart-card">
           <v-chart class="chart" :option="requestStatusOption" autoresize />
@@ -646,7 +646,7 @@ onMounted(() => {
         </n-card>
       </n-gi>
 
-      <!-- 24小时趋势 -->
+      <!-- 24чТренд -->
       <n-gi>
         <n-card :bordered="false" class="chart-card">
           <v-chart class="chart" :option="hourlyRequestsOption" autoresize />

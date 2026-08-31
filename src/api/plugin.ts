@@ -48,7 +48,7 @@ export interface PluginInfo {
 
 export const pluginApi = {
   /**
-   * 搜索插件市场
+   * ПоискМаркет плагинов
    */
   searchPlugins(query: string = '', page: number = 1, pageSize: number = 10) {
     const searchParams = new URLSearchParams({
@@ -60,42 +60,42 @@ export const pluginApi = {
   },
 
   /**
-   * 获取插件市场中插件详情
+   * ЗагрузкаМаркет плагинов...ПлагиныПодробнее
    */
   getMarketPluginInfo(pluginName: string) {
     return http.get<MarketPlugin>(`/plugin/v1/info/${pluginName}`)
   },
 
   /**
-   * 获取已安装插件列表
+   * ЗагрузкаУстановленныеПлагиныСписок
    */
   getInstalledPlugins() {
     return http.get<{ plugins: PluginInfo[] }>('/plugin/plugins')
   },
 
   /**
-   * 安装插件
+   * УстановитьПлагины
    */
   installPlugin(packageName: string, version?: string) {
     return http.post<void>('/plugin/plugins', { package_name: packageName, version })
   },
 
   /**
-   * 卸载插件
+   * УдалитьПлагины
    */
   uninstallPlugin(packageName: string) {
     return http.delete<void>(`/plugin/plugins/${packageName}`)
   },
 
   /**
-   * 启用/禁用插件
+   * Включить/ОтключитьПлагины
    */
   togglePlugin(packageName: string, enable: boolean) {
     return http.post<void>(`/plugin/plugins/${packageName}/${enable ? 'enable' : 'disable'}`)
   },
 
   /**
-   * 更新插件
+   * ОбновитьПлагины
    */
   updatePlugin(packageName: string) {
     return http.put<void>(`/plugin/plugins/${packageName}`)

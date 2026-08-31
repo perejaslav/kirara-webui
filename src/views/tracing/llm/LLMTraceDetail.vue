@@ -1,83 +1,83 @@
-<!-- LLM 追踪详情组件 -->
+<!-- LLM ЖурналПодробнееКомпонент -->
 <template>
   <div class="trace-detail">
-    <n-card title="LLM 请求详情" class="detail-card">
-      <!-- 顶部操作栏 -->
+    <n-card title="Детали LLM-запроса" class="detail-card">
+      <!-- Панель действий -->
       <template #header-extra>
         <n-space align="center" :size="12">
           <n-button type="default" @click="goBackToList" class="action-button">
             <template #icon>
               <n-icon><arrow-back-outline /></n-icon>
             </template>
-            返回列表
+            返回Список
           </n-button>
           <n-button type="primary" @click="refreshData" :loading="isLoading" class="action-button">
             <template #icon>
               <n-icon><refresh-outline /></n-icon>
             </template>
-            刷新
+            Обновить
           </n-button>
         </n-space>
       </template>
 
       <n-spin :show="isLoading">
-        <!-- 404状态 -->
+        <!-- 404Статус -->
         <n-result
           v-if="!traceDetail && !isLoading"
           status="404"
-          title="未找到记录"
-          description="请求的记录不存在或已被删除"
+          title="Не 找到记录"
+          description="Запрос 记录不есть  илиУже 被Удалить"
           class="not-found"
         >
         </n-result>
 
         <template v-else>
-          <!-- 基本信息 -->
+          <!-- Основная информация -->
           <div class="section">
-            <n-card title="基本信息" class="info-card">
+            <n-card title="Основная информация" class="info-card">
               <n-descriptions :column="3" bordered>
-                <n-descriptions-item label="追踪ID">
+                <n-descriptions-item label="ЖурналID">
                   <n-text code class="trace-id">{{ traceDetail?.trace_id }}</n-text>
                 </n-descriptions-item>
-                <n-descriptions-item label="请求时间">
+                <n-descriptions-item label="ЗапросВремя">
                   {{ formatDate(traceDetail?.request_time) }}
                 </n-descriptions-item>
-                <n-descriptions-item label="响应时间">
+                <n-descriptions-item label="Время ответа">
                   {{ formatDate(traceDetail?.response_time) }}
                 </n-descriptions-item>
-                <n-descriptions-item label="耗时">
+                <n-descriptions-item label="Затраты времени">
                   {{ formatDuration(traceDetail?.duration) }}
                 </n-descriptions-item>
-                <n-descriptions-item label="状态">
+                <n-descriptions-item label="Статус">
                   <n-tag :type="getStatusType(traceDetail?.status)" size="small" class="status-tag">
                     {{ getStatusText(traceDetail?.status) }}
                   </n-tag>
                 </n-descriptions-item>
-                <n-descriptions-item v-if="traceDetail?.error" label="错误信息">
+                <n-descriptions-item v-if="traceDetail?.error" label="ОшибкаИнформация">
                   <n-text type="error" class="error-text">{{ traceDetail.error }}</n-text>
                 </n-descriptions-item>
               </n-descriptions>
             </n-card>
           </div>
 
-          <!-- LLM信息 -->
+          <!-- LLMИнформация -->
           <div class="section">
-            <n-card title="LLM信息" class="info-card">
+            <n-card title="LLMИнформация" class="info-card">
               <n-descriptions :column="3" bordered>
-                <n-descriptions-item label="模型">
+                <n-descriptions-item label="Модель">
                   <n-tag type="primary" size="small" class="model-tag">
                     {{ (traceDetail as any)?.model_id }}
                   </n-tag>
                 </n-descriptions-item>
-                <n-descriptions-item label="后端">
+                <n-descriptions-item label="Бэкенд">
                   <n-tag type="info" size="small" class="backend-tag">
                     {{ (traceDetail as any)?.backend_name }}
                   </n-tag>
                 </n-descriptions-item>
-                <n-descriptions-item label="总Token">
+                <n-descriptions-item label="Всего Token">
                   {{ formatTokens((traceDetail as any)?.total_tokens) }}
                 </n-descriptions-item>
-                <n-descriptions-item label="提示Token">
+                <n-descriptions-item label="ПромптToken">
                   {{ formatTokens((traceDetail as any)?.prompt_tokens) }}
                 </n-descriptions-item>
                 <n-descriptions-item label="补全Token">
@@ -90,9 +90,9 @@
             </n-card>
           </div>
 
-          <!-- 请求内容 -->
+          <!-- ЗапросСодержимое -->
           <div class="section">
-            <n-card title="请求内容" class="content-card">
+            <n-card title="ЗапросСодержимое" class="content-card">
               <div class="content-actions">
                 <n-space>
                   <n-button
@@ -103,7 +103,7 @@
                     <template #icon>
                       <n-icon><copy-outline /></n-icon>
                     </template>
-                    复制
+                    Копировать
                   </n-button>
                   <n-button size="small" @click="toggleRequestExpand" class="expand-button">
                     <template #icon>
@@ -112,7 +112,7 @@
                         <expand-outline v-else />
                       </n-icon>
                     </template>
-                    {{ isRequestExpanded ? '收起' : '展开' }}
+                    {{ isRequestExpanded ? 'Свернуть' : 'Развернуть' }}
                   </n-button>
                 </n-space>
               </div>
@@ -129,9 +129,9 @@
             </n-card>
           </div>
 
-          <!-- 响应内容 -->
+          <!-- ОтветСодержимое -->
           <div class="section">
-            <n-card title="响应内容" class="content-card">
+            <n-card title="ОтветСодержимое" class="content-card">
               <div class="content-actions">
                 <n-space>
                   <n-button
@@ -142,7 +142,7 @@
                     <template #icon>
                       <n-icon><copy-outline /></n-icon>
                     </template>
-                    复制
+                    Копировать
                   </n-button>
                   <n-button size="small" @click="toggleResponseExpand" class="expand-button">
                     <template #icon>
@@ -151,7 +151,7 @@
                         <expand-outline v-else />
                       </n-icon>
                     </template>
-                    {{ isResponseExpanded ? '收起' : '展开' }}
+                    {{ isResponseExpanded ? 'Свернуть' : 'Развернуть' }}
                   </n-button>
                 </n-space>
               </div>
@@ -213,34 +213,34 @@ const {
   formatTokens
 } = useLLMTracingViewModel()
 
-// 展开/收起状态
+// Развернуть/СвернутьСтатус
 const isRequestExpanded = ref(false)
 const isResponseExpanded = ref(false)
 
-// 切换请求内容展开状态
+// ПереключитьЗапросСодержимоеРазвернутьСтатус
 const toggleRequestExpand = () => {
   isRequestExpanded.value = !isRequestExpanded.value
 }
 
-// 切换响应内容展开状态
+// ПереключитьОтветСодержимоеРазвернутьСтатус
 const toggleResponseExpand = () => {
   isResponseExpanded.value = !isResponseExpanded.value
 }
 
-// 复制到剪贴板
+// Копировать到剪贴板
 const copyToClipboard = (text: string) => {
   navigator.clipboard
     .writeText(text)
     .then(() => {
-      // 可以添加一个成功提示
-      console.log('内容已复制到剪贴板')
+      // 可以Добавитьодин УспешноПромпт
+      console.log('СодержимоеУже Копировать到剪贴板')
     })
     .catch((err) => {
-      console.error('复制失败:', err)
+      console.error('КопироватьОшибка:', err)
     })
 }
 
-// 格式化JSON
+// ФорматированиеJSON
 const formatJSON = (data: any) => {
   try {
     return JSON.stringify(data, null, 2)
@@ -249,7 +249,7 @@ const formatJSON = (data: any) => {
   }
 }
 
-// 获取状态类型
+// ЗагрузкаСтатусТип
 const getStatusType = (status: string | undefined) => {
   const statusMap = {
     pending: 'warning',
@@ -259,17 +259,17 @@ const getStatusType = (status: string | undefined) => {
   return statusMap[status || 'pending'] || 'warning'
 }
 
-// 获取状态文本
+// ЗагрузкаСтатус文本
 const getStatusText = (status: string | undefined) => {
   const statusMap = {
-    pending: '请求中',
-    success: '成功',
-    failed: '失败'
+    pending: 'Запрос...',
+    success: 'Успешно',
+    failed: 'Ошибка'
   }
-  return statusMap[status || 'pending'] || '请求中'
+  return statusMap[status || 'pending'] || 'Запрос...'
 }
 
-// 刷新数据
+// ОбновитьДанные
 const refreshData = async () => {
   await getTraceDetail(traceId)
 }
@@ -285,7 +285,7 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* 继承基础追踪详情的样式 */
+/* 继承基础ЖурналПодробнее 样式 */
 .trace-detail {
   padding: 1.5rem;
   animation: fade-in 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -298,7 +298,7 @@ onUnmounted(() => {
   box-shadow: var(--box-shadow);
 }
 
-/* 操作按钮样式 */
+/* Действие按钮样式 */
 .action-button {
   height: 40px;
   border-radius: 12px;
@@ -313,7 +313,7 @@ onUnmounted(() => {
   box-shadow: var(--box-shadow-hover);
 }
 
-/* 404状态样式 */
+/* 404Статус样式 */
 .not-found {
   padding: 48px;
   background-color: var(--bg-color);
@@ -321,7 +321,7 @@ onUnmounted(() => {
   margin: 24px 0;
 }
 
-/* 内容区域样式 */
+/* Содержимое区域样式 */
 .section {
   margin-bottom: 24px;
   animation: slide-up 0.4s ease;
@@ -340,7 +340,7 @@ onUnmounted(() => {
   box-shadow: var(--box-shadow-hover);
 }
 
-/* 描述列表样式 */
+/* ОписаниеСписок样式 */
 :deep(.n-descriptions) {
   background-color: var(--card-bg-color);
   border-radius: 12px;
@@ -351,7 +351,7 @@ onUnmounted(() => {
   background-color: var(--bg-color);
 }
 
-/* 标签样式 */
+/* Вкладка样式 */
 .trace-id {
   font-family: monospace;
   padding: 4px 8px;
@@ -370,7 +370,7 @@ onUnmounted(() => {
   border-radius: 12px;
 }
 
-/* 代码块容器 */
+/* Код块容器 */
 .code-container {
   position: relative;
   max-height: 300px;
@@ -383,7 +383,7 @@ onUnmounted(() => {
   max-height: 800px;
 }
 
-/* 代码块样式 */
+/* Код块样式 */
 .code-block {
   font-family: 'Fira Code', 'Consolas', monospace;
   font-size: 0.9rem;
@@ -402,12 +402,12 @@ onUnmounted(() => {
   word-break: break-word;
 }
 
-/* 高亮当前行 */
+/* 高亮Текущийстрока */
 :deep(.n-code-current-line) {
   background-color: rgba(255, 255, 255, 0.05);
 }
 
-/* 自定义滚动条 */
+/* 自定义滚动шт. */
 .code-container::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -427,7 +427,7 @@ onUnmounted(() => {
   background: rgba(255, 255, 255, 0.3);
 }
 
-/* 内容操作按钮 */
+/* СодержимоеДействие按钮 */
 .content-actions {
   display: flex;
   justify-content: flex-end;
@@ -446,7 +446,7 @@ onUnmounted(() => {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* 错误文本 */
+/* Ошибка文本 */
 .error-text {
   padding: 4px 8px;
   background-color: rgba(237, 60, 80, 0.1);
@@ -476,7 +476,7 @@ onUnmounted(() => {
   }
 }
 
-/* 响应式调整 */
+/* Ответкоррекция */
 @media (max-width: 768px) {
   .trace-detail {
     padding: 1rem;

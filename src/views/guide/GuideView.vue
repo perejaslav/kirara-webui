@@ -165,7 +165,7 @@ const isAllCompleted = computed(() => {
 const startTime = ref(Date.now() - appStore.systemStatus.uptime * 1000)
 const currentTime = ref(Date.now())
 const parseUptime = computed(() => {
-  // Вычисление текущего времени работы（秒）
+  // Вычисление текущего времени работы（с）
   const uptimeSeconds = Math.floor((currentTime.value - startTime.value) / 1000)
   const days = Math.floor(uptimeSeconds / 86400)
   const hours = Math.floor((uptimeSeconds % 86400) / 3600)
@@ -182,7 +182,7 @@ const parseUptime = computed(() => {
 })
 
 const timer = ref(0)
-// 每秒更新当前时间
+// Каждый сОбновитьТекущийВремя
 onMounted(() => {
   timer.value = setInterval(() => {
     currentTime.value = Date.now()
@@ -193,7 +193,7 @@ onUnmounted(() => {
   clearInterval(timer.value)
 })
 
-// 当系统状态更新时，重新计算启动时间
+// 当СистемаСтатусОбновить时，重新计算ЗапуститьВремя
 watch(
   () => appStore.systemStatus.uptime,
   (newUptime) => {
@@ -205,10 +205,10 @@ watch(
 <template>
   <div class="guide-container">
     <n-space vertical :size="16">
-      <!-- 快速开始引导 -->
+      <!-- Подсказка быстрого старта -->
       <n-card
         v-if="showGuide && !isAllCompleted"
-        title="快速开始"
+        title="Быстрый старт"
         :bordered="false"
         class="guide-card"
       >
@@ -221,7 +221,7 @@ watch(
                 </template>
               </n-button>
             </template>
-            隐藏引导
+            Скрыть引导
           </n-tooltip>
         </template>
         <n-steps :current="currentStep" class="guide-steps">
@@ -256,7 +256,7 @@ watch(
         </n-steps>
       </n-card>
 
-      <!-- 系统状态概览卡片 -->
+      <!-- СистемаСтатус概览Карточка -->
       <n-card :bordered="false" class="status-overview-card">
         <n-grid
           cols="1 s:2 m:4"
@@ -265,7 +265,7 @@ watch(
           responsive="screen"
           :item-responsive="true"
         >
-          <!-- 运行时长 -->
+          <!-- 运строка时长 -->
           <n-gi>
             <div class="status-item">
               <div class="status-icon uptime">
@@ -274,13 +274,13 @@ watch(
                 </n-icon>
               </div>
               <div class="status-info">
-                <div class="status-label">运行时长</div>
+                <div class="status-label">运строка时长</div>
                 <div class="status-value">{{ parseUptime }}</div>
               </div>
             </div>
           </n-gi>
 
-          <!-- 已接入 IM -->
+          <!-- Уже 接入 IM -->
           <n-gi>
             <div class="status-item">
               <div class="status-icon chat">
@@ -289,13 +289,13 @@ watch(
                 </n-icon>
               </div>
               <div class="status-info">
-                <div class="status-label">已接入 IM</div>
+                <div class="status-label">Уже 接入 IM</div>
                 <div class="status-value">{{ appStore.systemStatus.activeAdapters }}</div>
               </div>
             </div>
           </n-gi>
 
-          <!-- 已接入 LLM -->
+          <!-- Уже 接入 LLM -->
           <n-gi>
             <div class="status-item">
               <div class="status-icon brain">
@@ -304,13 +304,13 @@ watch(
                 </n-icon>
               </div>
               <div class="status-info">
-                <div class="status-label">已接入 LLM</div>
+                <div class="status-label">Уже 接入 LLM</div>
                 <div class="status-value">{{ appStore.systemStatus.activeBackends }}</div>
               </div>
             </div>
           </n-gi>
 
-          <!-- 已安装插件 -->
+          <!-- УстановленныеПлагины -->
           <n-gi>
             <div class="status-item">
               <div class="status-icon plugin">
@@ -319,7 +319,7 @@ watch(
                 </n-icon>
               </div>
               <div class="status-info">
-                <div class="status-label">已安装插件</div>
+                <div class="status-label">УстановленныеПлагины</div>
                 <div class="status-value">{{ appStore.systemStatus.loadedPlugins }}</div>
               </div>
             </div>
@@ -327,7 +327,7 @@ watch(
         </n-grid>
       </n-card>
 
-      <!-- 系统负载和系统信息 -->
+      <!-- Система负载иСистемаИнформация -->
       <n-grid
         cols="1 s:1 m:2 l:2"
         :x-gap="16"
@@ -335,16 +335,16 @@ watch(
         responsive="screen"
         :item-responsive="true"
       >
-        <!-- 系统负载卡片 -->
+        <!-- Система负载Карточка -->
         <n-gi>
-          <n-card :bordered="false" class="system-load-card" title="系统负载">
+          <n-card :bordered="false" class="system-load-card" title="Система负载">
             <div class="load-container">
-              <!-- CPU 使用率 -->
+              <!-- CPU Использование率 -->
               <div class="load-item">
                 <div class="load-info">
                   <div class="load-title">
                     <n-icon size="18"><HardwareChipOutline /></n-icon>
-                    <span>CPU 使用率</span>
+                    <span>CPU Использование率</span>
                   </div>
                   <div class="load-value">{{ Math.round(appStore.systemStatus.cpuUsage) }}%</div>
                   <div class="load-progress">
@@ -364,12 +364,12 @@ watch(
 
               <n-divider vertical />
 
-              <!-- 内存使用率 -->
+              <!-- Память率 -->
               <div class="load-item">
                 <div class="load-info">
                   <div class="load-title">
                     <n-icon size="18"><ServerOutline /></n-icon>
-                    <span>内存可用率</span>
+                    <span>内存Доступен率</span>
                   </div>
                   <div class="load-value">
                     {{ Math.round(appStore.systemStatus.memoryUsage.percent * 100) }}%
@@ -391,7 +391,7 @@ watch(
                       Kirara 占用: {{ appStore.systemStatus?.memoryUsage?.used?.toFixed(2) }}MB
                     </div>
                     <div>
-                      系统可用: {{ appStore.systemStatus?.memoryUsage?.free?.toFixed(2) }}MB
+                      СистемаДоступен: {{ appStore.systemStatus?.memoryUsage?.free?.toFixed(2) }}MB
                     </div>
                   </div>
                 </div>
@@ -400,9 +400,9 @@ watch(
           </n-card>
         </n-gi>
 
-        <!-- 系统信息卡片 -->
+        <!-- СистемаИнформацияКарточка -->
         <n-gi>
-          <n-card :bordered="false" class="system-info-card" title="系统信息">
+          <n-card :bordered="false" class="system-info-card" title="СистемаИнформация">
             <n-grid
               cols="1 s:2 m:2 l:2"
               :x-gap="16"
@@ -418,7 +418,7 @@ watch(
               </n-gi>
               <n-gi>
                 <div class="info-item">
-                  <div class="info-label">操作系统</div>
+                  <div class="info-label">ДействиеСистема</div>
                   <div class="info-value">{{ appStore.systemStatus.platform || '-' }}</div>
                 </div>
               </n-gi>
@@ -439,9 +439,9 @@ watch(
         </n-gi>
       </n-grid>
 
-      <!-- LLM 统计 -->
+      <!-- LLM Статистика -->
       <div class="llm-stats-container">
-        <div class="llm-stats-title">LLM 统计</div>
+        <div class="llm-stats-title">LLM Статистика</div>
         <LLMStatistics />
       </div>
     </n-space>
@@ -542,7 +542,7 @@ watch(
   opacity: 0.5;
 }
 
-/* 状态概览卡片样式 */
+/* Статус概览Карточка样式 */
 .status-item {
   display: flex;
   align-items: center;
@@ -625,7 +625,7 @@ watch(
   color: var(--text-color);
 }
 
-/* 系统负载卡片样式 */
+/* Система负载Карточка样式 */
 .load-container {
   display: flex;
   justify-content: space-between;
@@ -673,7 +673,7 @@ watch(
   justify-content: space-between;
 }
 
-/* 系统信息卡片样式 */
+/* СистемаИнформацияКарточка样式 */
 .info-item {
   padding: 16px;
   border-radius: 12px;
@@ -698,7 +698,7 @@ watch(
   word-break: break-word;
 }
 
-/* LLM 统计样式 */
+/* LLM Статистика样式 */
 .llm-stats-title {
   font-size: 1.2rem;
   font-weight: 600;

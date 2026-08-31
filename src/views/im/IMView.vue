@@ -71,7 +71,7 @@ onMounted(() => {
   <div class="im-view">
     <n-card title="Мессенджеры" class="im-card">
       <template #header-extra>
-        <n-button type="primary" @click="fetchAdapterTypes" class="refresh-button"> 刷新 </n-button>
+        <n-button type="primary" @click="fetchAdapterTypes" class="refresh-button"> Обновить </n-button>
       </template>
 
       <div class="im-view-description">
@@ -105,7 +105,7 @@ onMounted(() => {
                     size="small"
                     round
                   >
-                    {{ isAdapterConfigured(type) ? '已配置' : '未配置' }}
+                    {{ isAdapterConfigured(type) ? 'Уже Настроить' : 'Не Настроить' }}
                   </n-tag>
                 </div>
               </template>

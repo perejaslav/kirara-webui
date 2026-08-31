@@ -3,7 +3,7 @@ import { http } from '@/utils/http'
 import { useMessage, useDialog } from 'naive-ui'
 import { useRouter } from 'vue-router'
 
-// MCP服务器接口定义
+// MCPСерверИнтерфейс定义
 export interface MCPServer {
   id: string
   description: string | null
@@ -16,7 +16,7 @@ export interface MCPServer {
   headers: Record<string, string> | null
 }
 
-// MCP服务器统计信息
+// MCPСерверСтатистикаИнформация
 export interface MCPStatistics {
   total_servers: number
   stdio_servers: number
@@ -27,14 +27,14 @@ export interface MCPStatistics {
   total_tools: number
 }
 
-// MCP服务器工具定义
+// MCPСерверИнструмент定义
 export interface MCPTool {
   name: string
   description: string | null
   input_schema: Record<string, any>
 }
 
-// 分页响应接口
+// ПагинацияОтветИнтерфейс
 export interface PagedResponse<T> {
   items: T[]
   total: number
@@ -44,14 +44,14 @@ export interface PagedResponse<T> {
 }
 
 /**
- * MCP服务器视图模型
+ * MCPСервер视图Модель
  */
 export function useMCPViewModel() {
   const router = useRouter()
   const message = useMessage()
   const dialog = useDialog()
 
-  // 状态
+  // Статус
   const servers = ref<MCPServer[]>([])
   const statistics = ref<MCPStatistics | null>(null)
   const currentServer = ref<MCPServer | null>(null)
@@ -62,14 +62,14 @@ export function useMCPViewModel() {
   const pageSize = ref(20)
   const totalPages = ref(1)
 
-  // 过滤和搜索
+  // 过滤иПоиск
   const filterParams = ref({
     connectionType: null as string | null,
     status: null as string | null,
     query: ''
   })
 
-  // 表单
+  // Форма
   const formModel = ref({
     id: '',
     description: '',
@@ -81,39 +81,39 @@ export function useMCPViewModel() {
     headers: [] as { key: string; value: string }[]
   })
 
-  // 模态框状态
+  // ОкноСтатус
   const showServerModal = ref(false)
   const modalMode = ref<'create' | 'edit'>('create')
 
-  // 过滤选项
+  // 过滤Опция
   const filterOptions = computed(() => ({
     connectionType: [
       { label: '标准IO', value: 'stdio' },
       { label: 'SSE', value: 'sse' }
     ],
     status: [
-      { label: '已连接', value: 'connected' },
-      { label: '已断开', value: 'disconnected' },
-      { label: '错误', value: 'error' }
+      { label: 'Подключено', value: 'connected' },
+      { label: 'Уже Отключить', value: 'disconnected' },
+      { label: 'Ошибка', value: 'error' }
     ]
   }))
 
-  // 统计信息格式化
+  // СтатистикаИнформацияФорматирование
   const formattedStatistics = computed(() => {
     if (!statistics.value) return []
 
     return [
-      { label: '总服务器数', value: statistics.value.total_servers },
-      { label: '标准IO服务器', value: statistics.value.stdio_servers },
-      { label: 'SSE服务器', value: statistics.value.sse_servers },
-      { label: '已连接', value: statistics.value.connected_servers, type: 'success' },
-      { label: '已断开', value: statistics.value.disconnected_servers, type: 'warning' },
-      { label: '错误', value: statistics.value.error_servers, type: 'error' },
-      { label: '工具总数', value: statistics.value.total_tools, type: 'info' }
+      { label: 'Всего Серверчисло', value: statistics.value.total_servers },
+      { label: '标准IOСервер', value: statistics.value.stdio_servers },
+      { label: 'SSEСервер', value: statistics.value.sse_servers },
+      { label: 'Подключено', value: statistics.value.connected_servers, type: 'success' },
+      { label: 'Уже Отключить', value: statistics.value.disconnected_servers, type: 'warning' },
+      { label: 'Ошибка', value: statistics.value.error_servers, type: 'error' },
+      { label: 'ИнструментВсего', value: statistics.value.total_tools, type: 'info' }
     ]
   })
 
-  // 获取服务器列表
+  // ЗагрузкаСерверСписок
   const fetchServers = async () => {
     try {
       isLoading.value = true
@@ -130,24 +130,24 @@ export function useMCPViewModel() {
       totalServers.value = response.total
       totalPages.value = response.total_pages
     } catch (error) {
-      message.error('获取MCP服务器列表失败')
-      console.error('获取MCP服务器列表失败:', error)
+      message.error('ЗагрузкаMCPСерверСписокОшибка')
+      console.error('ЗагрузкаMCPСерверСписокОшибка:', error)
     } finally {
       isLoading.value = false
     }
   }
 
-  // 获取统计信息
+  // ЗагрузкаСтатистикаИнформация
   const fetchStatistics = async () => {
     try {
       const response = await http.get<MCPStatistics>('/mcp/statistics')
       statistics.value = response
     } catch (error) {
-      console.error('获取MCP统计信息失败:', error)
+      console.error('ЗагрузкаMCPСтатистикаИнформацияОшибка:', error)
     }
   }
 
-  // 获取服务器详情
+  // ЗагрузкаСерверПодробнее
   const getServerDetail = async (serverId: string) => {
     try {
       isLoading.value = true
@@ -155,15 +155,15 @@ export function useMCPViewModel() {
       currentServer.value = response
       return response
     } catch (error) {
-      message.error('获取MCP服务器详情失败')
-      console.error('获取MCP服务器详情失败:', error)
+      message.error('ЗагрузкаMCPСерверПодробнееОшибка')
+      console.error('ЗагрузкаMCPСерверПодробнееОшибка:', error)
       return null
     } finally {
       isLoading.value = false
     }
   }
 
-  // 获取服务器工具列表
+  // ЗагрузкаСерверИнструментСписок
   const getServerTools = async (serverId: string) => {
     try {
       isLoading.value = true
@@ -171,29 +171,29 @@ export function useMCPViewModel() {
       serverTools.value = response
       return response
     } catch (error) {
-      message.error('获取MCP服务器工具列表失败')
-      console.error('获取MCP服务器工具列表失败:', error)
+      message.error('ЗагрузкаMCPСерверИнструментСписокОшибка')
+      console.error('ЗагрузкаMCPСерверИнструментСписокОшибка:', error)
       return []
     } finally {
       isLoading.value = false
     }
   }
 
-  // 创建服务器
+  // СоздатьСервер
   const createServer = async () => {
     try {
       isLoading.value = true
 
-      // 验证ID是否唯一
+      // ПроверкаIDДаНет唯一
       const checkResponse = await http.get<{ is_available: boolean }>(
         `/mcp/servers/check/${formModel.value.id}`
       )
       if (!checkResponse.is_available) {
-        message.error('服务器ID已存在，请使用唯一的ID')
+        message.error('ID сервераУже есть  ，请Использование唯一 ID')
         return
       }
 
-      // 将环境变量和请求头从数组转换为对象格式
+      // Переменные окруженияиЗапрос头из число组转换为对象формат
       const serverData = {
         ...formModel.value,
         env:
@@ -213,26 +213,26 @@ export function useMCPViewModel() {
       }
 
       await http.post('/mcp/servers', serverData)
-      message.success('MCP服务器创建成功')
+      message.success('MCPСерверСоздатьУспешно')
       showServerModal.value = false
       resetForm()
       fetchServers()
       fetchStatistics()
     } catch (error) {
-      message.error('创建MCP服务器失败')
-      console.error('创建MCP服务器失败:', error)
-      throw error // 重新抛出错误以便上层处理
+      message.error('СоздатьMCPСерверОшибка')
+      console.error('СоздатьMCPСерверОшибка:', error)
+      throw error // 重新抛出Ошибка以便上层Обработка
     } finally {
       isLoading.value = false
     }
   }
 
-  // 更新服务器
+  // ОбновитьСервер
   const updateServer = async () => {
     try {
       isLoading.value = true
 
-      // 将环境变量和请求头从数组转换为对象格式
+      // Переменные окруженияиЗапрос头из число组转换为对象формат
       const serverData = {
         ...formModel.value,
         env:
@@ -252,80 +252,80 @@ export function useMCPViewModel() {
       }
 
       await http.put(`/mcp/servers/${formModel.value.id}`, serverData)
-      message.success('MCP服务器更新成功')
+      message.success('MCPСерверОбновитьУспешно')
       showServerModal.value = false
       resetForm()
       fetchServers()
       fetchStatistics()
     } catch (error) {
-      message.error('更新MCP服务器失败')
-      console.error('更新MCP服务器失败:', error)
-      throw error // 重新抛出错误以便上层处理
+      message.error('ОбновитьMCPСерверОшибка')
+      console.error('ОбновитьMCPСерверОшибка:', error)
+      throw error // 重新抛出Ошибка以便上层Обработка
     } finally {
       isLoading.value = false
     }
   }
 
-  // 删除服务器
+  // УдалитьСервер
   const deleteServer = async (serverId: string) => {
     try {
       isLoading.value = true
       await http.delete(`/mcp/servers/${serverId}`)
-      message.success('MCP服务器删除成功')
+      message.success('MCPСерверУдалитьУспешно')
       fetchServers()
       fetchStatistics()
     } catch (error) {
-      message.error('删除MCP服务器失败')
-      console.error('删除MCP服务器失败:', error)
+      message.error('УдалитьMCPСерверОшибка')
+      console.error('УдалитьMCPСерверОшибка:', error)
     } finally {
       isLoading.value = false
     }
   }
 
-  // 启动服务器改为连接服务器
+  // Запуск сервера改为Подключиться к серверу
   const startServer = async (serverId: string) => {
     try {
       isLoading.value = true
       await http.post(`/mcp/servers/${serverId}/start`)
-      message.success('MCP服务器连接成功')
+      message.success('MCPСервер успешно подключён')
       fetchServers()
       fetchStatistics()
     } catch (error) {
-      message.error('连接MCP服务器失败')
-      console.error('连接MCP服务器失败:', error)
+      message.error('ПодключитьMCPСерверОшибка')
+      console.error('ПодключитьMCPСерверОшибка:', error)
     } finally {
       isLoading.value = false
     }
   }
 
-  // 停止服务器改为断开服务器
+  // Остановка сервера改为ОтключитьСервер
   const stopServer = async (serverId: string) => {
     try {
       isLoading.value = true
       await http.post(`/mcp/servers/${serverId}/stop`)
-      message.success('MCP服务器断开成功')
+      message.success('MCPСерверОтключитьУспешно')
       fetchServers()
       fetchStatistics()
     } catch (error) {
-      message.error('断开MCP服务器失败')
-      console.error('断开MCP服务器失败:', error)
+      message.error('ОтключитьMCPСерверОшибка')
+      console.error('ОтключитьMCPСерверОшибка:', error)
     } finally {
       isLoading.value = false
     }
   }
 
-  // 打开创建模态框
+  // 打开СоздатьОкно
   const openCreateModal = () => {
     modalMode.value = 'create'
     resetForm()
     showServerModal.value = true
   }
 
-  // 打开编辑模态框
+  // Открытие окна редактирования
   const openEditModal = (server: MCPServer) => {
     modalMode.value = 'edit'
 
-    // 将环境变量和请求头从对象转换为数组格式
+    // Переменные окруженияиЗапрос头из 对象转换为число组формат
     const envArray = server.env
       ? Object.entries(server.env).map(([key, value]) => ({ key, value }))
       : []
@@ -347,7 +347,7 @@ export function useMCPViewModel() {
     showServerModal.value = true
   }
 
-  // 保存服务器
+  // СохранитьСервер
   const saveServer = async () => {
     if (modalMode.value === 'create') {
       await createServer()
@@ -356,7 +356,7 @@ export function useMCPViewModel() {
     }
   }
 
-  // 重置表单
+  // СброситьФорма
   const resetForm = () => {
     formModel.value = {
       id: '',
@@ -370,7 +370,7 @@ export function useMCPViewModel() {
     }
   }
 
-  // 过滤器操作
+  // 过滤器Действие
   const resetFilter = () => {
     filterParams.value = {
       connectionType: null,
@@ -386,7 +386,7 @@ export function useMCPViewModel() {
     fetchServers()
   }
 
-  // 分页操作
+  // ПагинацияДействие
   const handlePageChange = (page: number) => {
     currentPage.value = page
     fetchServers()
@@ -398,38 +398,38 @@ export function useMCPViewModel() {
     fetchServers()
   }
 
-  // 刷新数据
+  // ОбновитьДанные
   const refreshData = () => {
     fetchServers()
     fetchStatistics()
   }
 
-  // 初始化
+  // Инициализация
   const initialize = async () => {
     await fetchServers()
     await fetchStatistics()
   }
 
-  // 获取单个服务器的工具列表
+  // Загрузка单个Сервер ИнструментСписок
   const fetchServerTools = async (serverId: string) => {
     try {
       const response = await http.get<MCPTool[]>(`/mcp/servers/${serverId}/tools`)
       return response
     } catch (error) {
-      console.error('获取MCP服务器工具列表失败:', error)
+      console.error('ЗагрузкаMCPСерверИнструментСписокОшибка:', error)
       return []
     }
   }
 
-  // 获取单个服务器的详细信息
+  // Загрузка单个Сервер 详细Информация
   const getServerById = async (serverId: string) => {
     try {
       isLoading.value = true
       const response = await http.get<MCPServer>(`/mcp/servers/${serverId}`)
       return response
     } catch (error) {
-      console.error(`获取MCP服务器 ${serverId} 详情失败:`, error)
-      message.error('获取服务器详情失败')
+      console.error(`ЗагрузкаMCPСервер ${serverId} ПодробнееОшибка:`, error)
+      message.error('ЗагрузкаСерверПодробнееОшибка')
       throw error
     } finally {
       isLoading.value = false
@@ -437,7 +437,7 @@ export function useMCPViewModel() {
   }
 
   return {
-    // 状态
+    // Статус
     servers,
     formattedStatistics,
     currentServer,
@@ -453,7 +453,7 @@ export function useMCPViewModel() {
     showServerModal,
     modalMode,
 
-    // 方法
+    // Метод
     fetchServers,
     fetchStatistics,
     getServerById,

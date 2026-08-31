@@ -12,9 +12,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <n-card title="时区设置" class="settings-card">
+  <n-card title="Часовой пояс" class="settings-card">
     <div style="margin-bottom: 16px">
-      <n-text> 设置系统时区，影响系统中所有时间的显示和记录， Windows 下修改此设置无效。 </n-text>
+      <n-text> Часовой пояс влияет на отображение времени. В Windows изменение не применяется. </n-text>
     </div>
     <n-spin :show="loading">
       <n-form
@@ -24,23 +24,23 @@ onMounted(() => {
         label-width="120"
         require-mark-placement="right-hanging"
       >
-        <n-form-item label="系统时区" path="timezone">
+        <n-form-item label="Часовой пояс" path="timezone">
           <n-select
             v-model:value="formData.timezone"
             :options="timezoneOptions"
-            placeholder="请选择系统时区"
+            placeholder="Выберите Часовой пояс"
             filterable
           />
           <template #feedback>
             <n-text depth="3"
-              >系统时区将影响所有时间的显示和记录，请选择与您所在地区匹配的时区</n-text
+              >Часовой пояс влияет на отображение времени. Выберите свой регион.</n-text
             >
           </template>
         </n-form-item>
       </n-form>
       <div style="margin-top: 24px">
         <n-space justify="end">
-          <n-button type="primary" :loading="loading" @click="handleSubmit"> 保存配置 </n-button>
+          <n-button type="primary" :loading="loading" @click="handleSubmit"> СохранитьНастроить </n-button>
         </n-space>
       </div>
     </n-spin>

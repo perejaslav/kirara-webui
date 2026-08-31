@@ -36,7 +36,7 @@ export interface MediaSearchParams {
   page_size: number
 }
 
-// 引用处理接口
+// Интерфейс обработки ссылок
 export interface ReferenceHandler {
   view: (key: string, module?: string) => void
   delete: (key: string, module?: string) => Promise<boolean>
@@ -47,7 +47,7 @@ export interface ReferenceRow {
   key: string
 }
 
-// 新增：系统信息接口
+// Добавить：Интерфейс системной информации
 export interface SystemInfo {
   cleanup_duration: number
   auto_remove_unreferenced: boolean
@@ -60,17 +60,17 @@ export interface SystemInfo {
 }
 
 export function useMediaViewModel() {
-  // 状态
+  // Статус
   const mediaList = ref<MediaItem[]>([])
   const loading = ref(false)
   const total = ref(0)
   const selectedMediaIds = ref<string[]>([])
 
-  // 预览状态
+  // ПредпросмотрСтатус
   const showPreviewModal = ref(false)
   const previewItem = ref<MediaItem | null>(null)
 
-  // 搜索参数
+  // ПоискПараметр
   const searchParams = reactive<MediaSearchParams>({
     query: '',
     content_type: undefined,
@@ -81,71 +81,71 @@ export function useMediaViewModel() {
     page_size: 20
   })
 
-  // 日期范围
+  // Диапазон дат
   const dateRange = ref<[string, string] | null>(null)
 
   const message = useMessage()
   const dialog = useDialog()
 
-  // 新增：系统信息和配置状态
+  // Добавить：Системная информация и статус настроек
   const systemInfo = ref<SystemInfo | null>(null)
   const systemInfoLoading = ref(false)
   const showConfigModal = ref(false)
-  // 用于模态框编辑，初始值在获取系统信息后设置
+  // 用于Окно редактирования，初始值в Настройка после загрузки системной информации
   const configCleanupDuration = ref<number | null>(null)
   const configAutoRemoveUnreferenced = ref<boolean | null>(null)
 
-  // 引用处理策略
+  // Стратегия обработки ссылок
   const referenceHandlers: Record<string, ReferenceHandler> = {
-    // 默认处理器 - 用于未实现的模块
+    // Обработчик по умолчанию - 用于нереализованный модуль
     default: {
       view: (key: string, module?: string) => {
-        message.info(`查看${module || ''}引用功能暂未实现`)
-        console.log('未实现的引用查看:', module, key)
+        message.info(`Просмотр${module || ''}Ссылка功能Пока не реализовано`)
+        console.log('Не реализовано — просмотр ссылки::', module, key)
       },
       delete: async (key: string, module?: string) => {
-        message.info(`删除${module || ''}引用功能暂未实现`)
-        console.log('未实现的引用删除:', module, key)
+        message.info(`Удалить${module || ''}Ссылка功能Пока не реализовано`)
+        console.log('Не реализовано — удаление ссылки::', module, key)
         return false
       }
     }
   }
 
-  // 查看引用
+  // Просмотр ссылки
   const viewReference = (module: string, key: string) => {
     const handler = referenceHandlers[module] || referenceHandlers.default
     handler.view(key, module)
   }
 
-  // 删除引用
+  // Удалить ссылку
   const deleteReference = async (reference: ReferenceRow) => {
     const { module, key } = reference
 
-    // 使用策略模式处理不同类型的引用
+    // Использование策略РежимОбработка不同Тип Ссылка
     const handler = referenceHandlers[module] || referenceHandlers.default
     const success = await handler.delete(key, module)
 
-    // 如果删除成功，从UI中移除该引用
+    // При успешном удалении — убрать из UI...Удалить该Ссылка
     if (success && previewItem.value && previewItem.value.metadata.references) {
       const index = previewItem.value.metadata.references.indexOf(key)
       if (index !== -1) {
-        // 创建一个新的引用数组（避免直接修改原数组）
+        // Создать новый массив ссылок（не изменяя исходный массив）
         const newReferences = [...previewItem.value.metadata.references]
         newReferences.splice(index, 1)
         previewItem.value.metadata.references = newReferences
-        message.success('引用删除成功')
+        message.success('Ссылка удалена')
       }
     }
   }
 
-  // 注册引用处理器
+  // Регистрация обработчика ссылок
   const registerReferenceHandler = (module: string, handler: ReferenceHandler) => {
     referenceHandlers[module] = handler
   }
 
-  // 错误处理
+  // ОшибкаОбработка
   const handleError = (error: any, defaultMessage: string) => {
-    console.error('媒体管理错误:', error)
+    console.error('МедиаОшибка:', error)
     if (error.response?.data?.error) {
       message.error(error.response.data.error)
     } else if (error.message) {
@@ -155,17 +155,17 @@ export function useMediaViewModel() {
     }
   }
 
-  // 新增：获取系统信息
+  // Добавить：Загрузка системной информации
   const fetchSystemInfo = async () => {
     systemInfoLoading.value = true
     try {
       const response = await http.get<SystemInfo>('/media/system')
       systemInfo.value = response
-      // 初始化配置模态框的值
+      // Инициализация окна настроек
       configCleanupDuration.value = response.cleanup_duration
       configAutoRemoveUnreferenced.value = response.auto_remove_unreferenced
     } catch (error) {
-      handleError(error, '获取系统信息失败')
+      handleError(error, 'Ошибка загрузки системной информации')
       systemInfo.value = null // 出错时清空
     } finally {
       systemInfoLoading.value = false
@@ -174,7 +174,7 @@ export function useMediaViewModel() {
 
   const saveConfig = async () => {
     if (configCleanupDuration.value === null || configAutoRemoveUnreferenced.value === null) {
-      message.error('配置项不能为空')
+      message.error('Поле настройки не может быть пустым')
       return
     }
     try {
@@ -182,24 +182,24 @@ export function useMediaViewModel() {
         cleanup_duration: configCleanupDuration.value,
         auto_remove_unreferenced: configAutoRemoveUnreferenced.value
       })
-      message.success('配置保存成功')
+      message.success('НастроитьСохранено')
       showConfigModal.value = false
-      // 重新获取系统信息以更新显示
+      // Перезагрузка системной информации
       fetchSystemInfo()
     } catch (error) {
-      handleError(error, '保存配置失败')
+      handleError(error, 'СохранитьНастроитьОшибка')
     }
   }
 
-  // 打开配置模态框
+  // Открытие окна настроек
   const openConfigModal = () => {
-    // 确保打开时加载的是最新的配置
+    // Загрузка актуальных настроек при открытии
     if (systemInfo.value) {
       configCleanupDuration.value = systemInfo.value.cleanup_duration
       configAutoRemoveUnreferenced.value = systemInfo.value.auto_remove_unreferenced
       showConfigModal.value = true
     } else {
-      // 如果还没有加载系统信息，先加载
+      // Если системная информация ещё не загружена — загрузить
       fetchSystemInfo().then(() => {
         if (systemInfo.value) {
           showConfigModal.value = true
@@ -208,10 +208,10 @@ export function useMediaViewModel() {
     }
   }
 
-  // 加载媒体列表
+  // Загрузка списка медиа
   const fetchMediaList = async () => {
     try {
-      // 转换日期
+      // Преобразование даты
       if (dateRange.value) {
         searchParams.start_date = dateRange.value[0]
         searchParams.end_date = dateRange.value[1]
@@ -226,18 +226,18 @@ export function useMediaViewModel() {
 
       total.value = response.total
     } catch (error) {
-      handleError(error, '获取媒体列表失败')
+      handleError(error, 'Ошибка загрузки списка медиа')
     } finally {
       loading.value = false
     }
   }
 
-  // 搜索
+  // Поиск
   const handleSearch = () => {
     fetchMediaList()
   }
 
-  // 重置搜索
+  // СброситьПоиск
   const resetSearch = () => {
     searchParams.query = ''
     searchParams.content_type = undefined
@@ -247,7 +247,7 @@ export function useMediaViewModel() {
     fetchMediaList()
   }
 
-  // 选择媒体
+  // Выбор медиа
   const toggleSelectMedia = (id: string) => {
     const index = selectedMediaIds.value.indexOf(id)
     if (index === -1) {
@@ -257,7 +257,7 @@ export function useMediaViewModel() {
     }
   }
 
-  // 复选框变化
+  // Изменение чекбокса
   const handleCheckboxChange = (checked: boolean, id: string) => {
     if (checked) {
       if (!selectedMediaIds.value.includes(id)) {
@@ -271,58 +271,58 @@ export function useMediaViewModel() {
     }
   }
 
-  // 预览媒体
+  // Предпросмотр медиа
   const handlePreview = (item: MediaItem) => {
     previewItem.value = item
     showPreviewModal.value = true
   }
 
-  // 删除单个媒体
+  // Удаление одного файла
   const handleDeleteMedia = async (item: MediaItem | null) => {
     if (!item) return
 
     dialog.warning({
-      title: '确认删除',
-      content: `确定要删除文件 "${item.metadata.filename}" 吗？`,
-      positiveText: '确定',
-      negativeText: '取消',
+      title: 'ПодтвердитьУдалить',
+      content: `Удалить файл "${item.metadata.filename}" ?？`,
+      positiveText: 'Подтвердить',
+      negativeText: 'Отмена',
       onPositiveClick: async () => {
         try {
           await http.delete(`/media/delete/${item.id}`)
-          message.success('删除成功')
+          message.success('УдалитьУспешно')
           showPreviewModal.value = false
           fetchMediaList()
-          // 如果在选中列表中，也要移除
+          // если в 选...Список...，也要Удалить
           const index = selectedMediaIds.value.indexOf(item.id)
           if (index !== -1) {
             selectedMediaIds.value.splice(index, 1)
           }
         } catch (error) {
-          handleError(error, '删除失败')
+          handleError(error, 'УдалитьОшибка')
         }
       }
     })
   }
 
-  // 批量删除
+  // МассовоУдалить
   const handleBatchDelete = async () => {
     if (selectedMediaIds.value.length === 0) return
 
     dialog.warning({
-      title: '确认批量删除',
-      content: `确定要删除选中的 ${selectedMediaIds.value.length} 个文件吗？`,
-      positiveText: '确定',
-      negativeText: '取消',
+      title: 'Подтвердите массовое удаление',
+      content: `Удалить выбранные...  ${selectedMediaIds.value.length}  файлов?？`,
+      positiveText: 'Подтвердить',
+      negativeText: 'Отмена',
       onPositiveClick: async () => {
         try {
           await http.post('/media/batch-delete', {
             ids: selectedMediaIds.value
           })
-          message.success(`成功删除 ${selectedMediaIds.value.length} 个文件`)
+          message.success(`Удалено  ${selectedMediaIds.value.length}  файлов`)
           selectedMediaIds.value = []
           fetchMediaList()
         } catch (error) {
-          handleError(error, '批量删除失败')
+          handleError(error, 'МассовоУдалитьОшибка')
         }
       }
     })
@@ -336,7 +336,7 @@ export function useMediaViewModel() {
     return http.url(`/media/file/${id}?auth_token=${http.getAuthToken()}`)
   }
 
-  // 下载媒体
+  // Скачать медиа
   const downloadMedia = (item: MediaItem | null) => {
     if (!item) return
 
@@ -349,7 +349,7 @@ export function useMediaViewModel() {
     document.body.removeChild(link)
   }
 
-  // 内容类型选项
+  // СодержимоеТипОпция
   const contentTypeOptions = [
     { label: '图片', value: 'image/' },
     { label: '视频', value: 'video/' },
@@ -357,7 +357,7 @@ export function useMediaViewModel() {
     { label: '文档', value: 'application/' }
   ]
 
-  // 格式化函数
+  // Форматированиефункция
   const formatFileSize = (size: number) => {
     if (size < 1024) {
       return size + ' B'
@@ -377,20 +377,20 @@ export function useMediaViewModel() {
 
   const formatDateTime = (dateInput: string | number | Date | undefined | null) => {
     if (!dateInput) {
-      return 'N/A' // 处理空值或无效值
+      return 'N/A' // Обработка空值или无效值
     }
-    // 如果输入是数字（时间戳），先转换为毫秒
+    // если ВходДачисло字（Время戳），先转换为毫с
     const timestamp = typeof dateInput === 'number' ? dateInput * 1000 : dateInput
     try {
       const date = new Date(timestamp)
-      // 检查日期是否有效
+      // 检查ДатаДаНет有效
       if (isNaN(date.getTime())) {
-        return '无效日期'
+        return '无效Дата'
       }
       return date.toLocaleString()
     } catch (e) {
       console.error('Error formatting date:', dateInput, e)
-      return '格式化错误'
+      return 'ФорматированиеОшибка'
     }
   }
 
@@ -398,28 +398,28 @@ export function useMediaViewModel() {
     selectedMediaIds.value = mediaList.value.map((item) => item.id)
   }
 
-  // 选择无引用资源
+  // Выбрать无СсылкаРесурс
   const cleanupUnreferenced = async () => {
     dialog.warning({
-      title: '确认操作',
-      content: `这个操作将会清理所有未被引用的资源，确认继续吗？`,
-      positiveText: '确定',
-      negativeText: '取消',
+      title: 'ПодтвердитьДействие',
+      content: `这个Действие会清理所有Не 被Ссылка Ресурс，Подтвердить继续?？`,
+      positiveText: 'Подтвердить',
+      negativeText: 'Отмена',
       onPositiveClick: async () => {
         try {
           await http.post('/media/system/cleanup-unreferenced')
-          message.success('清理成功')
+          message.success('清理Успешно')
           await fetchMediaList()
           await fetchSystemInfo()
         } catch (error) {
-          handleError(error, '清理失败')
+          handleError(error, '清理Ошибка')
         }
       }
     })
   }
 
   return {
-    // 状态
+    // Статус
     mediaList,
     loading,
     total,
@@ -435,7 +435,7 @@ export function useMediaViewModel() {
     configCleanupDuration,
     configAutoRemoveUnreferenced,
 
-    // 方法
+    // Метод
     fetchMediaList,
     handleSearch,
     resetSearch,
@@ -449,17 +449,17 @@ export function useMediaViewModel() {
     downloadMedia,
     selectAll,
     cleanupUnreferenced,
-    // 新增方法
+    // ДобавитьМетод
     fetchSystemInfo,
     saveConfig,
     openConfigModal,
 
-    // 引用相关
+    // Ссылкасвязанный с 
     viewReference,
     deleteReference,
     registerReferenceHandler,
 
-    // 工具函数
+    // Инструментфункция
     formatFileSize,
     formatDate,
     formatDateTime

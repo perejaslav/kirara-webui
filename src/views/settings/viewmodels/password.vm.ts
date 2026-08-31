@@ -23,27 +23,27 @@ export function usePasswordViewModel() {
   const rules: FormRules = {
     old_password: {
       required: true,
-      message: '请输入当前密码',
+      message: 'Введите Текущий пароль',
       trigger: 'blur'
     },
     new_password: {
       required: true,
-      message: '请输入新密码',
+      message: 'Введите Новый пароль',
       trigger: 'blur'
     },
     confirm_password: {
       required: true,
-      message: '请确认新密码',
+      message: '请Подтвердите новый пароль',
       trigger: 'blur',
       validator: (rule: any, value: string) => {
-        return value === formData.value.new_password || new Error('两次输入的密码不一致')
+        return value === formData.value.new_password || new Error('两разВход Пароль不一致')
       }
     }
   }
 
   const handleSubmit = async () => {
     if (formData.value.new_password !== formData.value.confirm_password) {
-      message.error('两次输入的密码不一致')
+      message.error('两разВход Пароль不一致')
       return
     }
     loading.value = true
@@ -57,22 +57,22 @@ export function usePasswordViewModel() {
       })
       console.log(response)
       if (response.error) {
-        message.error(response.message || '密码修改失败')
+        message.error(response.message || 'ПарольИзменитьОшибка')
         return
       }
-      message.success('密码修改成功')
+      message.success('ПарольИзменитьУспешно')
       formData.value = {
         old_password: '',
         new_password: '',
         confirm_password: ''
       }
-      // 刷新下
+      // Обновить下
       router.push('/login')
     } catch (error: any) {
       if (error.response?.data?.message) {
         message.error(error.response.data.message)
       } else {
-        message.error('密码修改失败')
+        message.error('ПарольИзменитьОшибка')
       }
     } finally {
       loading.value = false

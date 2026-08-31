@@ -27,7 +27,7 @@ class Http {
         headers: headers
       })
     } catch (error) {
-      const message = error instanceof Error ? error.message : '请求失败'
+      const message = error instanceof Error ? error.message : 'ЗапросОшибка'
       //   this.message.error(message)
       throw error
     }
@@ -58,12 +58,12 @@ class Http {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error || '请求失败')
+        throw new Error(data.error || 'ЗапросОшибка')
       }
 
       return data as T
     } catch (error) {
-      const message = error instanceof Error ? error.message : '请求失败'
+      const message = error instanceof Error ? error.message : 'ЗапросОшибка'
       //   this.message.error(message)
       throw error
     }

@@ -12,7 +12,7 @@ import TracingCard from './components/TracingCard.vue'
 
 <template>
   <div class="settings-page">
-    <n-card title="系统设置" class="settings-card">
+    <n-card title="Настройки" class="settings-card">
       <n-tabs
         type="line"
         animated
@@ -20,7 +20,7 @@ import TracingCard from './components/TracingCard.vue'
         pane-wrapper-style="margin: 0 -4px"
         pane-style="padding-left: 4px; padding-right: 4px; box-sizing: border-box;"
       >
-        <n-tab-pane name="webservice" tab="Web服务">
+        <n-tab-pane name="webservice" tab="Веб-сервис">
           <n-space vertical :gap="32">
             <WebServiceCard />
             <PasswordCard />
@@ -28,14 +28,14 @@ import TracingCard from './components/TracingCard.vue'
           </n-space>
         </n-tab-pane>
 
-        <n-tab-pane name="system" tab="系统设置">
+        <n-tab-pane name="system" tab="Настройки">
           <n-space vertical :gap="32">
             <TimezoneCard />
             <TracingCard />
           </n-space>
         </n-tab-pane>
 
-        <n-tab-pane name="update" tab="下载源">
+        <n-tab-pane name="update" tab="Источники">
           <n-space vertical :gap="32">
             <UpdateRegistryCard />
             <PluginMarketCard />

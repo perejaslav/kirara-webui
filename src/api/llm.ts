@@ -30,56 +30,56 @@ export interface ConfigSchema {
 
 export const llmApi = {
   /**
-   * 获取适配器类型列表
+   * ЗагрузкаТип адаптераСписок
    */
   getAdapterTypes() {
     return http.get<{ types: string[] }>('/llm/types')
   },
 
   /**
-   * 获取后端列表
+   * ЗагрузкаБэкендСписок
    */
   getBackends() {
     return http.get<{ data: { backends: LLMBackend[] } }>('/llm/backends')
   },
 
   /**
-   * 创建后端
+   * СоздатьБэкенд
    */
   createBackend(backend: LLMBackend) {
     return http.post<{ data: LLMBackend }>('/llm/backends', backend)
   },
 
   /**
-   * 更新后端
+   * ОбновитьБэкенд
    */
   updateBackend(name: string, backend: LLMBackend) {
     return http.put<{ data: LLMBackend }>(`/llm/backends/${name}`, backend)
   },
 
   /**
-   * 删除后端
+   * УдалитьБэкенд
    */
   deleteBackend(name: string) {
     return http.delete<void>(`/llm/backends/${name}`)
   },
 
   /**
-   * 启用/禁用后端
+   * Включить/ОтключитьБэкенд
    */
   toggleBackend(name: string, enable: boolean) {
     return http.post<void>(`/llm/backends/${name}/${enable ? 'enable' : 'disable'}`)
   },
 
   /**
-   * 获取适配器配置模式
+   * ЗагрузкаАдаптерНастроитьРежим
    */
   getAdapterConfigSchema(adapterType: string) {
     return http.get<{ configSchema: ConfigSchema }>(`/llm/types/${adapterType}/config-schema`)
   },
 
   /**
-   * 获取适配器支持自动检测模型
+   * ЗагрузкаАдаптер支持自动检测Модель
    */
   getAdapterSupportsAutoDetectModels(adapterType: string) {
     return http.get<{ supportsAutoDetectModels: boolean }>(
@@ -88,7 +88,7 @@ export const llmApi = {
   },
 
   /**
-   * 获取后端支持的模型列表
+   * ЗагрузкаБэкенд支持 МодельСписок
    */
   getBackendModels(backendName: string) {
     return http.get<{ models: ModelInfo[] }>(`/llm/backends/${backendName}/auto-detect-models`)

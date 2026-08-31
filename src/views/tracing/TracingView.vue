@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-// 追踪视图组件，作为追踪相关页面的容器
+// Журнал视图Компонент，作为Журналсвязанный с страница面 容器
 </script>
 
 <style scoped>

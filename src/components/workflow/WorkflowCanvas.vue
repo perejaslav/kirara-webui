@@ -26,7 +26,7 @@ import { getTypeCompatibility, type BlockOutput, type BlockType } from '@/api/bl
 import type { BlockInstance, Wire, WorkflowConfig } from '@/api/workflow'
 import { workflowEditorModel } from '@/store/workflow-editor'
 import { getTypeColor } from '@/utils/node-colors'
-// 导入 vue-flow 相关组件
+// Импорт vue-flow связанный с Компонент
 import { VueFlow, useVueFlow, Panel, connectionExists } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { Controls } from '@vue-flow/controls'
@@ -41,7 +41,7 @@ import '@vue-flow/minimap/dist/style.css'
 import type { Connection, Edge, EdgeUpdateEvent, Node } from '@vue-flow/core'
 import { MarkerType } from '@vue-flow/core'
 import { useLayout } from './useLayout'
-// ==================== 属性和事件定义 ====================
+// ==================== определение свойств и событий ====================
 const props = defineProps<{
   blocks: BlockInstance[]
   wires: Wire[]
@@ -59,17 +59,17 @@ const emit = defineEmits<{
   save: [name: string, description: string, workflowId: string]
 }>()
 
-// ==================== 状态管理 ====================
+// ==================== СтатусУправление ====================
 const typeCompatibility = ref<Record<string, Record<string, boolean>>>({})
 const intent = workflowEditorModel.getIntent()
 const viewState = workflowEditorModel.getViewState()
 
-// 工具栏按钮状态
+// Состояние кнопок панели инструментов
 const saving = ref(false)
 const importing = ref(false)
 const resetting = ref(false)
 
-// 设置对话框相关状态
+// Состояние диалога настроек
 const showSettingsModal = ref(false)
 const message = useMessage()
 const loadingBar = useLoadingBar()
@@ -84,23 +84,23 @@ const formValue = ref({
   }
 })
 
-// 初始化工作流ID
+// ИнициализацияID воркфлоу
 viewState.value.workflowId =
   'user:' + Array.from({ length: 5 }, () => Math.floor(Math.random() * 36).toString(36)).join('')
 viewState.value.name = formValue.value.name
 viewState.value.description = formValue.value.description
 
-// 表单验证规则
+// ФормаПроверкаПравило
 const formRules = {
   workflowId: {
     required: true,
     trigger: ['blur', 'input'],
     validator: (rule: any, value: string) => {
       if (!value) {
-        return new Error('工作流ID不能为空')
+        return new Error('ID воркфлоуне может быть пустым')
       }
       if (!/^[^:]+:[^:]+$/.test(value)) {
-        return new Error('工作流ID必须是 group_id:workflow_id 的格式')
+        return new Error('ID воркфлоудолжен быть  group_id:workflow_id  формат')
       }
       return true
     }
@@ -108,11 +108,11 @@ const formRules = {
   name: {
     required: true,
     trigger: ['blur', 'input'],
-    message: '工作流名称不能为空'
+    message: 'ВоркфлоуНазваниене может быть пустым'
   }
 }
 
-// ==================== Vue Flow 相关设置 ====================
+// ==================== Настройки Vue Flow ====================
 const {
   nodes,
   edges,
@@ -132,14 +132,14 @@ const selectedNode = computed(() =>
   getSelectedNodes.value.length > 0 ? getSelectedNodes.value[0] : null
 )
 
-// 连接验证功能
+// Проверка подключения
 const isValidConnection = (connection: Connection) => {
-  // 获取源节点和目标节点
+  // Загрузка исходного и целевого узлов
   const sourceNode = nodes.value.find((node) => node.id === connection.source)
   const targetNode = nodes.value.find((node) => node.id === connection.target)
   if (!sourceNode || !targetNode) return false
 
-  // 获取源输出和目标输入的类型
+  // Загрузка выхода источника и входа цели Тип
   const sourceOutput = sourceNode.data.outputs.find(
     (output) => output.name === connection.sourceHandle
   )
@@ -152,10 +152,10 @@ const isValidConnection = (connection: Connection) => {
   )
   if (!sourceOutput || !targetInput || !sourceBlockType || !targetBlockType) return false
 
-  // 检查类型兼容性
+  // Проверка совместимости типов
   let sourceType = null
   let targetType = null
-  // 如果是代码节点，则使用配置中的类型
+  // если это кодовый узел，则Использовать настроенный... Тип
   if (sourceNode.data.blockType.type_name == 'internal:code') {
     sourceType = sourceNode.data.config.outputs.find(
       (output: any) => output.name === connection.sourceHandle
@@ -176,11 +176,11 @@ const isValidConnection = (connection: Connection) => {
     )?.type
   }
   if (!sourceType || !targetType) return false
-  // 使用类型兼容性映射检查
+  // Проверка по таблице совместимости типов
   return typeCompatibility.value[sourceType]?.[targetType] === true
 }
 
-// 修改 onConnect 函数
+// Изменённый onConnect функция
 const handleConnect = (params: Connection) => {
   // make sure the connection is not already exists
   if (connectionExists(params, edges.value)) {
@@ -194,7 +194,7 @@ const handleConnect = (params: Connection) => {
       updateBlocks()
     }
   } else {
-    message.error('类型不兼容，无法连接')
+    message.error('Типы несовместимы — подключение невозможно')
   }
 }
 
@@ -203,7 +203,7 @@ const handleEdgeUpdate = ({ edge, connection }: EdgeUpdateEvent) => {
     return
   }
   if (isValidConnection(connection)) {
-    // 删除旧的线，建立新的线
+    // Удалить старый 线，создать новый 线
     const newEdge = buildEdge(connection)
     if (newEdge) {
       removeEdges([edge])
@@ -213,12 +213,12 @@ const handleEdgeUpdate = ({ edge, connection }: EdgeUpdateEvent) => {
       updateWires()
     }
   } else {
-    message.error('类型不兼容，无法连接')
+    message.error('Типы несовместимы — подключение невозможно')
   }
 }
 
 const buildEdge = (params: Connection): Edge | null => {
-  // 获取源节点类型和输出类型
+  // ЗагрузкаИсточникУзелТипиВыходТип
   const sourceBlock = viewState.value.blocks.find((block) => block.name === params.source)
   if (!sourceBlock) return null
 
@@ -247,12 +247,12 @@ const buildEdge = (params: Connection): Edge | null => {
   }
 }
 
-// ==================== 数据转换函数 ====================
-// 将 BlockInstance 转换为 vue-flow 节点
+// ==================== Функции преобразования данных ====================
+//  BlockInstance → узел vue-flow
 const convertCustomNodeToVueFlowNode = (block: BlockInstance, blockType: BlockType): Node => {
   return {
     id: block.name,
-    type: 'custom', // 使用自定义节点类型
+    type: 'custom', // пользовательский тип узла
     position: { x: block.position.x, y: block.position.y },
     data: {
       label: blockType.label,
@@ -267,7 +267,7 @@ const convertCustomNodeToVueFlowNode = (block: BlockInstance, blockType: BlockTy
 const convertCodeNodeToVueFlowNode = (block: BlockInstance, blockType: BlockType): Node => {
   return {
     id: block.name,
-    type: 'code', // 使用自定义节点类型
+    type: 'code', // пользовательский тип узла
     position: { x: block.position.x, y: block.position.y },
     data: {
       label: blockType.label,
@@ -292,14 +292,14 @@ const convertBlocksToNodes = (blocks: BlockInstance[]): Node[] => {
     .filter((it) => it !== null)
 }
 
-// 将 Wire 转换为 vue-flow Edge
+//  Wire → ребро vue-flow
 const convertWiresToEdges = (wires: Wire[]): Edge[] => {
   return wires
     .map((wire) => {
       const block = viewState.value.blocks.find((block) => block.name === wire.source_block)
       if (!block) return null
 
-      // 构造一个Connection对象，然后使用buildEdge函数
+      // Создание объекта Connection，然后через функцию buildEdge
       const connection: Connection = {
         source: wire.source_block,
         sourceHandle: wire.source_output,
@@ -312,7 +312,7 @@ const convertWiresToEdges = (wires: Wire[]): Edge[] => {
     .filter((it) => it !== null)
 }
 
-// 将 vue-flow 节点转换回 BlockInstance
+//  Узел vue-flow → BlockInstance
 const convertNodesToBlocks = (): BlockInstance[] => {
   return nodes.value.map((node) => {
     return {
@@ -327,7 +327,7 @@ const convertNodesToBlocks = (): BlockInstance[] => {
   })
 }
 
-// 将 vue-flow 边转换回 Wire
+//  Ребро vue-flow → Wire
 const convertEdgesToWires = (): Wire[] => {
   return edges.value.map((edge) => ({
     source_block: edge.source,
@@ -337,7 +337,7 @@ const convertEdgesToWires = (): Wire[] => {
   }))
 }
 
-// ==================== 数据更新函数 ====================
+// ==================== Функции обновления данных ====================
 
 const debounce = (func: () => void, delay: number) => {
   let timer: number | null = null
@@ -355,7 +355,7 @@ const debounce = (func: () => void, delay: number) => {
     })
   }
 }
-// 更新区块数据
+// Обновление данных блока
 const updateBlocks = debounce(() => {
   const blocks = convertNodesToBlocks()
   intent.updateBlocks(blocks)
@@ -363,7 +363,7 @@ const updateBlocks = debounce(() => {
   emit('update:blocks', blocks)
 }, 500)
 
-// 更新连线数据
+// Обновление данных связи
 const updateWires = debounce(() => {
   const wires = convertEdgesToWires()
   intent.updateWires(wires)
@@ -371,14 +371,14 @@ const updateWires = debounce(() => {
   emit('update:wires', wires)
 }, 500)
 
-// 恢复图形
+// Восстановление графа
 const restoreGraph = () => {
   const vueFlowNodes = convertBlocksToNodes(viewState.value.blocks)
   const vueFlowEdges = convertWiresToEdges(viewState.value.wires)
 
   setNodes(vueFlowNodes)
   setEdges(vueFlowEdges)
-  // 如果存在 position 未设置的情况，则使用自动布局
+  // если есть   position не заданы  случай，则использовать автолayout
   if (vueFlowNodes.every((block) => block.position.x == 0 && block.position.y == 0)) {
     console.log('layout', vueFlowNodes.length, vueFlowEdges.length)
     setNodes(layout(vueFlowNodes, vueFlowEdges, 'LR'))
@@ -388,14 +388,14 @@ const restoreGraph = () => {
   })
 }
 
-// ==================== 事件处理函数 ====================
-// 保存处理函数
+// ==================== Обработчики событий ====================
+// Обработчик сохранения
 const handleSave = async () => {
   try {
     await updateBlocks()
     const errors = await formRef.value?.validate()
     if (errors?.length > 0 || !formValue.value.name || !formValue.value.workflowId) {
-      message.error('工作流信息需要修改')
+      message.error('Данные воркфлоу требуют изменений')
       showSettingsModal.value = true
       return
     }
@@ -405,22 +405,22 @@ const handleSave = async () => {
     await updateWires()
     emit('save', formValue.value.name, formValue.value.description, formValue.value.workflowId)
   } catch (error: any) {
-    message.error(error?.message || '保存失败')
+    message.error(error?.message || 'Не удалось сохранить')
   } finally {
     saving.value = false
     loadingBar.finish()
   }
 }
 
-// 重置处理函数
+// Обработчик сброса
 const handleReset = () => {
   resetting.value = true
   loadingBar.start()
-  // 刷新页面
+  // Обновить страницу
   window.location.reload()
 }
 
-// 撤销处理函数
+// Обработчик отмены
 const handleUndo = () => {
   if (!viewState.value.canUndo) return
   intent.undo()
@@ -429,7 +429,7 @@ const handleUndo = () => {
   })
 }
 
-// 重做处理函数
+// Обработчик повтора
 const handleRedo = () => {
   if (!viewState.value.canRedo) return
   intent.redo()
@@ -438,7 +438,7 @@ const handleRedo = () => {
   })
 }
 
-// 导入处理函数
+// Обработчик импорта
 const handleImport = async () => {
   try {
     importing.value = true
@@ -464,10 +464,10 @@ const handleImport = async () => {
               })
               updateBlocks()
               updateWires()
-              message.success('导入成功')
+              message.success('ИмпортУспешно')
             }
           } catch (error) {
-            message.error('导入失败：文件格式错误')
+            message.error('Ошибка импорта：неверный формат файла')
           }
         }
         reader.readAsText(file)
@@ -480,14 +480,14 @@ const handleImport = async () => {
   }
 }
 
-// 返回处理函数
+// Обработчик возврата
 const handleBack = () => {
-  if (window.confirm('确定要离开此页面吗？您未保存的更改可能会丢失！')) {
+  if (window.confirm('Покинуть страницу?？Несохранённые  изменения могут быть потеряны！')) {
     window.history.back()
   }
 }
 
-// 编辑信息处理函数
+// Обработчик редактирования информации
 const handleEditInfo = () => {
   formValue.value = {
     workflowId: viewState.value.workflowId || '',
@@ -498,19 +498,19 @@ const handleEditInfo = () => {
   showSettingsModal.value = true
 }
 
-// ==================== 初始化函数 ====================
-// 初始化图形数据
+// ==================== Функции инициализации ====================
+// Инициализация данных графа
 let _graphDataInitialized = false
 const initGraphData = async () => {
-  // 加载区块类型和类型兼容性映射
+  // Загрузка типов блоков и таблицы совместимости
   const compatibility = await getTypeCompatibility()
   typeCompatibility.value = compatibility
 
-  // 恢复数据
+  // Восстановление данных
   if ((props.blocks.length > 0 || props.wires.length > 0) && props.initialConfig) {
     if (_graphDataInitialized) return
     _graphDataInitialized = true
-    // 更新 viewState
+    // Обновить viewState
     intent.initialize({
       blocks: props.blocks,
       wires: props.wires,
@@ -527,7 +527,7 @@ const initGraphData = async () => {
   }
 }
 
-// 初始化属性数据
+// Инициализация свойств
 const initPropertiesData = () => {
   viewState.value.name = props.initialName || ''
   viewState.value.description = props.initialDescription || ''
@@ -545,9 +545,9 @@ const initPropertiesData = () => {
   }
 }
 
-// ==================== 生命周期钩子和监听器 ====================
+// ==================== Хуки жизненного цикла и слушатели 器 ====================
 
-// 监听 props 变化
+// Слушать  props изменение
 watch([() => props.blocks, () => props.wires, () => props.blockTypes], initGraphData, {
   deep: true
 })
@@ -557,23 +557,23 @@ watch(
   { deep: true }
 )
 
-// 页面离开确认处理函数
+// Подтверждение ухода со страницы
 const beforeunloadHandler = (event: BeforeUnloadEvent) => {
   event.preventDefault()
-  event.returnValue = '您确定要离开此页面吗？未保存的更改可能会丢失。'
+  event.returnValue = 'Покинуть страницу?？Несохранённые  изменения могут быть потеряны。'
   return event.returnValue
 }
 
-// 组件挂载
+// Монтирование компонента
 onMounted(() => {
-  // 注册自定义节点类型
+  // Регистрация пользовательских типов узлов
   // const { addNodeTypes } = useVueFlow()
   // addNodeTypes({ custom: CustomNode })
 
   initGraphData()
   initPropertiesData()
 
-  // 添加键盘快捷键
+  // Горячие клавиши
   document.addEventListener('keydown', (e: KeyboardEvent) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
       e.preventDefault()
@@ -588,21 +588,21 @@ onMounted(() => {
     }
   })
 
-  // 添加离开页面时的确认提示
+  // Подтверждение при уходе со страницы
   window.addEventListener('beforeunload', beforeunloadHandler)
 })
 
-// 组件卸载
+// КомпонентУдалить
 onBeforeUnmount(() => {
   window.removeEventListener('beforeunload', beforeunloadHandler)
 })
 
-// 关闭节点配置面板
+// Закрытие панели настройки узла
 const closeNodeConfig = () => {
   removeSelectedNodes(getSelectedNodes.value)
 }
 
-// 添加拖放处理函数
+// Обработчик drag & drop
 const onDrop = (event: DragEvent) => {
   if (!event.dataTransfer) return
 
@@ -612,10 +612,10 @@ const onDrop = (event: DragEvent) => {
   try {
     const blockType = JSON.parse(data) as BlockType
 
-    // 获取画布上的位置
+    // Загрузка позиции на холсте 位置
     const { x, y } = project({ x: event.clientX, y: event.clientY })
 
-    // 生成唯一ID
+    // Генерация уникального ID
     const baseName = blockType.type_name.split('.').pop() || 'node'
     let newId = baseName
     let counter = 1
@@ -629,7 +629,7 @@ const onDrop = (event: DragEvent) => {
       type = 'code'
     }
 
-    // 创建新节点
+    // Создание нового узла
     const newNode = {
       id: newId,
       type: type,
@@ -646,7 +646,7 @@ const onDrop = (event: DragEvent) => {
     addNodes([newNode])
     updateBlocks()
   } catch (error) {
-    console.error('添加节点失败:', error)
+    console.error('ДобавитьУзелОшибка:', error)
   }
 }
 </script>
@@ -695,7 +695,7 @@ const onDrop = (event: DragEvent) => {
                 </template>
               </NButton>
             </template>
-            <span>保存工作流</span>
+            <span>Сохранить воркфлоу</span>
           </NTooltip>
           <NTooltip placement="bottom" trigger="hover">
             <template #trigger>
@@ -713,7 +713,7 @@ const onDrop = (event: DragEvent) => {
                 </template>
               </NButton>
             </template>
-            <span>重置工作流</span>
+            <span>СброситьВоркфлоу</span>
           </NTooltip>
           <NTooltip placement="bottom" trigger="hover">
             <template #trigger>
@@ -731,7 +731,7 @@ const onDrop = (event: DragEvent) => {
                 </template>
               </NButton>
             </template>
-            <span>导入工作流</span>
+            <span>ИмпортВоркфлоу</span>
           </NTooltip>
           <NTooltip placement="bottom" trigger="hover">
             <template #trigger>
@@ -743,7 +743,7 @@ const onDrop = (event: DragEvent) => {
                 </template>
               </NButton>
             </template>
-            <span>编辑工作流信息</span>
+            <span>РедактироватьВоркфлоуИнформация</span>
           </NTooltip>
         </NSpace>
       </Panel>
@@ -761,11 +761,11 @@ const onDrop = (event: DragEvent) => {
       </Panel>
     </VueFlow>
 
-    <!-- 设置对话框 -->
+    <!-- НастройкаДиалог -->
     <NModal
       v-model:show="showSettingsModal"
       preset="card"
-      title="工作流设置"
+      title="ВоркфлоуНастройка"
       class="settings-modal"
       :style="{ width: '600px' }"
     >
@@ -779,36 +779,36 @@ const onDrop = (event: DragEvent) => {
         size="medium"
         class="settings-form"
       >
-        <NFormItem label="工作流ID" path="workflowId">
-          <NInput v-model:value="formValue.workflowId" placeholder="请输入 group_id:workflow_id" />
+        <NFormItem label="ID воркфлоу" path="workflowId">
+          <NInput v-model:value="formValue.workflowId" placeholder="Введите  group_id:workflow_id" />
         </NFormItem>
-        <NFormItem label="名称" path="name">
-          <NInput v-model:value="formValue.name" placeholder="请输入工作流名称" />
+        <NFormItem label="Название" path="name">
+          <NInput v-model:value="formValue.name" placeholder="Введите ВоркфлоуНазвание" />
         </NFormItem>
-        <NFormItem label="描述" path="description">
+        <NFormItem label="Описание" path="description">
           <NInput
             v-model:value="formValue.description"
             type="textarea"
-            placeholder="请输入工作流描述"
+            placeholder="Введите ВоркфлоуОписание"
           />
         </NFormItem>
-        <NFormItem label="最大执行时间(秒)" path="config.max_execution_time">
+        <NFormItem label="МаксимумВыполнитьВремя(с)" path="config.max_execution_time">
           <NInputNumber
             v-model:value="formValue.config.max_execution_time"
-            placeholder="执行超过此时间后将强制停止"
+            placeholder="Выполнить超过此Время后强制Остановить"
             :min="0"
           />
         </NFormItem>
       </NForm>
       <template #footer>
         <NSpace justify="end">
-          <NButton @click="showSettingsModal = false"> 取消 </NButton>
-          <NButton type="primary" :loading="saving" @click="handleSave"> 保存 </NButton>
+          <NButton @click="showSettingsModal = false"> Отмена </NButton>
+          <NButton type="primary" :loading="saving" @click="handleSave"> Сохранить </NButton>
         </NSpace>
       </template>
     </NModal>
 
-    <!-- 加载遮罩 -->
+    <!-- Загрузка遮罩 -->
     <div v-if="props.loading" class="loading-overlay">
       <NSpin size="large" />
     </div>
@@ -909,7 +909,7 @@ const onDrop = (event: DragEvent) => {
   box-shadow: 0 0 0 1px #007bff;
 }
 
-/* 添加边缘选中样式 */
+/* Добавить边缘选...样式 */
 .workflow-edge {
   transition: all 0.2s ease;
 }

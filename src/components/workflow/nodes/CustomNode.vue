@@ -48,9 +48,9 @@ const isValidConnection = (connection: Connection) => {
         <span class="node-id" :title="id">#{{ shortId }}</span>
       </div>
     </div>
-    <!-- 端口双列布局 -->
+    <!-- Двухколоночная раскладка портов -->
     <div class="ports-container">
-      <!-- 左侧输入端口 -->
+      <!-- Входные порты слева -->
       <div class="port-column input-ports">
         <div v-for="input in data.inputs" :key="input.name" class="port-container">
           <Handle
@@ -68,7 +68,7 @@ const isValidConnection = (connection: Connection) => {
         </div>
       </div>
 
-      <!-- 右侧输出端口 -->
+      <!-- Выходные порты справа -->
       <div class="port-column output-ports">
         <div v-for="output in data.outputs" :key="output.name" class="port-container output-port">
           <div class="port-label">{{ output.label || output.name }}</div>
@@ -94,31 +94,31 @@ const isValidConnection = (connection: Connection) => {
         >
           <div class="config-name">{{ config.label || config.name }}</div>
           <div class="config-value">
-            <!-- 布尔类型配置预览 -->
+            <!-- Предпросмотр булевой настройки -->
             <template v-if="config.type === 'bool'">
               <span
                 class="config-badge"
                 :class="data.config?.[config.name] ? 'config-badge-true' : 'config-badge-false'"
               >
-                {{ data.config?.[config.name] ? '是' : '否' }}
+                {{ data.config?.[config.name] ? 'Да' : 'Нет' }}
               </span>
             </template>
 
-            <!-- 字符串类型配置预览 -->
+            <!-- 字符串ТипНастроитьПредпросмотр -->
             <template v-else-if="config.type === 'str'">
-              <span class="config-value-text" :title="data.config?.[config.name] || '未设置'">
-                {{ data.config?.[config.name] || '未设置' }}
+              <span class="config-value-text" :title="data.config?.[config.name] || 'не заданы '">
+                {{ data.config?.[config.name] || 'не заданы ' }}
               </span>
             </template>
 
-            <!-- 数组类型配置预览 -->
+            <!-- число组ТипНастроитьПредпросмотр -->
             <template v-else-if="config.type.startsWith('List[') && config.type.endsWith(']')">
-              <span class="config-value-text" :title="data.config?.[config.name] || '未设置'">
-                {{ data.config?.[config.name]?.join(',') || '未设置' }}
+              <span class="config-value-text" :title="data.config?.[config.name] || 'не заданы '">
+                {{ data.config?.[config.name]?.join(',') || 'не заданы ' }}
               </span>
             </template>
 
-            <!-- 数字类型配置预览 -->
+            <!-- число字ТипНастроитьПредпросмотр -->
             <template v-else-if="config.type === 'int' || config.type === 'float'">
               <span class="config-value-number">
                 {{ data.config?.[config.name] ?? config.default ?? 0 }}

@@ -12,29 +12,29 @@ export function useLoginViewModel() {
     confirmPassword: ''
   })
 
-  // 表单验证规则
+  // ФормаПроверкаПравило
   const rules: FormRules = {
     password: [
-      { required: true, message: '请输入密码' },
-      { min: 6, message: '密码长度不能小于6位' }
+      { required: true, message: 'Введите пароль' },
+      { min: 6, message: 'ПарольДлинане может Меньше6位' }
     ],
     confirmPassword: [
       {
         required: true,
-        message: '请确认密码',
+        message: 'Подтвердите пароль',
         trigger: ['input', 'blur']
       },
       {
         validator: (rule, value) => {
           return value === formModel.value.password
         },
-        message: '两次输入的密码不一致',
+        message: '两разВход Пароль不一致',
         trigger: ['input', 'blur']
       }
     ]
   }
 
-  // 检查是否首次访问
+  // 检查ДаНет首раз访问
   const checkFirstTime = async () => {
     try {
       const { is_first_time } = await authApi.checkFirstTime()
@@ -46,7 +46,7 @@ export function useLoginViewModel() {
     }
   }
 
-  // 处理登录/设置密码
+  // ОбработкаВойти/Задать пароль
   const handleSubmit = async () => {
     if (isFirstTime.value && formModel.value.password !== formModel.value.confirmPassword) {
       return

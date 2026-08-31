@@ -30,24 +30,24 @@ const getRandomLetter = (str: string) => {
   return letters.charAt(randomIndex).toUpperCase()
 }
 
-// 模型类型中文映射
+// Тип модели...文映射
 const modelTypeMap: Record<string, string> = {
-  llm: '语言模型',
-  embedding: '嵌入模型',
+  llm: '语言Модель',
+  embedding: '嵌入Модель',
   image_generation: '图像生成',
   audio: '音频生成'
 }
 
-// 按模型类型分组
+// 按Тип моделиГруппа
 const groupedModels = computed(() => {
   const groups: Record<string, ModelInfo[]> = {}
 
-  // 初始化所有已知类型的空数组
+  // Инициализация所有Уже 知Тип 空число组
   Object.keys(modelTypeMap).forEach((type) => {
     groups[type] = []
   })
 
-  // 分组模型
+  // ГруппаМодель
   props.value.forEach((model) => {
     const type = model.type || 'unknown'
     if (!groups[type]) {
@@ -56,11 +56,11 @@ const groupedModels = computed(() => {
     groups[type].push(model)
   })
 
-  // 过滤掉空数组
+  // Фильтрация пустых массивов
   return Object.entries(groups)
     .filter(([_, models]) => models.length > 0)
     .sort(([typeA], [typeB]) => {
-      // 自定义排序顺序
+      // Пользовательский порядок сортировки
       const order = ['llm', 'embedding', 'imageGeneration', 'audioGeneration']
       return order.indexOf(typeA) - order.indexOf(typeB)
     })
@@ -73,15 +73,15 @@ const renderModelCard = (model: ModelInfo, index: number) => {
     updateValue(newValue)
   }
 
-  // 获取模型类型对应的能力列表
+  // ЗагрузкаТип модели对应 能力Список
   const modelTypeAbilities = props.modelAbilities[model.type] || []
 
-  // 获取模型已启用的能力
+  // ЗагрузкаМодельУже Включить 能力
   const enabledAbilities = modelTypeAbilities
     .filter((ability) => (model.ability & ability.value) !== 0)
     .map((ability) => ability.label)
 
-  // 获取模型类型的中文名称
+  // ЗагрузкаТип модели ...文Название
 
   return h(
     NCard,
@@ -111,7 +111,7 @@ const renderModelCard = (model: ModelInfo, index: number) => {
                 { default: () => getRandomLetter(model.id) || 'M' }
               ),
               h('div', { class: 'model-card-title' }, [
-                h('div', { class: 'model-name' }, model.id || '未命名模型')
+                h('div', { class: 'model-name' }, model.id || 'Не 命名Модель')
               ]),
               h('div', { class: 'model-card-actions' }, [
                 h(
@@ -149,7 +149,7 @@ const renderModelCard = (model: ModelInfo, index: number) => {
                     { class: 'model-abilities' },
                     enabledAbilities.map((ability) => h('div', { class: 'ability-tag' }, ability))
                   )
-                : h('div', { class: 'no-abilities' }, '无能力设置')
+                : h('div', { class: 'no-abilities' }, '无能力Настройка')
             ])
           ]
         )
@@ -157,7 +157,7 @@ const renderModelCard = (model: ModelInfo, index: number) => {
   )
 }
 
-// 根据字符串生成一致的颜色
+// 根据字符串生成一致 Цвет
 const getRandomColor = (str: string) => {
   if (!str) return '#5c6ac4'
 
@@ -183,7 +183,7 @@ const getRandomColor = (str: string) => {
   return colors[index]
 }
 
-// 获取模型在原数组中的索引
+// ЗагрузкаМодельв 原число组... 索引
 const getModelIndex = (model: ModelInfo) => {
   return props.value.findIndex((m) => m.id === model.id)
 }
@@ -207,7 +207,7 @@ const getModelIndex = (model: ModelInfo) => {
       </div>
     </div>
     <div v-else class="empty-list">
-      <n-empty description="请在这里添加要使用的模型" />
+      <n-empty description="Добавьте здесь нужные модели" />
     </div>
   </div>
 </template>
@@ -296,7 +296,7 @@ const getModelIndex = (model: ModelInfo) => {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-right: 70px; /* 为操作按钮预留空间 */
+  padding-right: 70px; /* 为Действие按钮预留空间 */
 }
 
 .model-name {

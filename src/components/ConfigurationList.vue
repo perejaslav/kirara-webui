@@ -46,7 +46,7 @@
                     >{{ keyName }}</span
                   >
                   <n-button style="margin-left: 12px" @click="removeObjectKey(j, keyName)">
-                    删除
+                    Удалить
                   </n-button>
                   <n-button attr-type="button" @click="addObjectArrayItem(j, keyName)">
                     增加
@@ -67,14 +67,14 @@
                     style="margin-left: 12px"
                     @click="removeObjectArrayItem(j, keyName, childIndex)"
                   >
-                    删除
+                    Удалить
                   </n-button>
                 </n-form-item>
               </template>
 
               <n-form-item>
                 <n-space>
-                  <n-button attr-type="button" @click="addObjectKey(j, '请输入 AI 名')">
+                  <n-button attr-type="button" @click="addObjectKey(j, 'Введите  AI 名')">
                     增加
                   </n-button>
                 </n-space>
@@ -86,7 +86,7 @@
               <n-form-item
                 v-for="(item, index) in props.configurationValue[j]"
                 :key="index"
-                :label="`第${index + 1}项`"
+                :label="`第${index + 1}пункт`"
               >
                 <n-input
                   v-model:value="props.configurationValue[j][index]"
@@ -94,7 +94,7 @@
                   style="min-width: 25%"
                 />
                 <n-button style="margin-left: 12px" @click="removeArrayItem(j, index)">
-                  删除
+                  Удалить
                 </n-button>
               </n-form-item>
 
@@ -112,7 +112,7 @@
             >
               <n-input-number
                 v-model:value="props.configurationValue[j]"
-                :placeholder="'' + (config.default || '请输入……')"
+                :placeholder="'' + (config.default || 'Введите ……')"
                 style="min-width: 25%"
               />
             </n-form-item>
@@ -124,7 +124,7 @@
               <n-input
                 v-model:value="props.configurationValue[j]"
                 type="password"
-                :placeholder="'' + (config.default || '请输入……')"
+                :placeholder="'' + (config.default || 'Введите ……')"
                 style="min-width: 25%"
               />
             </n-form-item>
@@ -132,7 +132,7 @@
               <n-input
                 v-model:value="props.configurationValue[j]"
                 type="text"
-                :placeholder="'' + (config.default || '请输入……')"
+                :placeholder="'' + (config.default || 'Введите ……')"
                 style="min-width: 25%"
               />
             </n-form-item>

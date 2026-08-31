@@ -1,27 +1,27 @@
 <template>
   <div class="login-view">
-    <!-- 背景图层 -->
+    <!-- Фон -->
     <div class="login-bg-layer"></div>
 
     <div class="login-container">
-      <!-- 左侧图片区域 -->
+      <!-- Левая секция -->
       <div class="login-image-section">
         <div class="login-image-content">
           <h1 class="brand-title">Kirara AI</h1>
-          <p class="brand-slogan">探索人工智能的无限可能</p>
+          <p class="brand-slogan">Откройте безграничные возможности ИИ</p>
         </div>
       </div>
 
-      <!-- 右侧登录表单区域 -->
+      <!-- Форма входа -->
       <div class="login-form-section">
         <div class="login-form-wrapper">
           <div class="login-header">
             <div class="login-logo">
               <div class="i-carbon-bot text-36px animate-float" />
             </div>
-            <h2 class="login-title">欢迎使用 Kirara AI</h2>
+            <h2 class="login-title">Добро пожаловать в Kirara RU</h2>
             <p class="login-subtitle">
-              {{ isFirstTime ? '首次使用，请设置管理员密码' : '请输入管理员密码继续' }}
+              {{ isFirstTime ? 'Первый запуск — задайте пароль администратора' : 'Введите пароль администратора' }}
             </p>
           </div>
 
@@ -39,7 +39,7 @@
               <n-input
                 v-model:value="formModel.password"
                 type="password"
-                placeholder="请输入密码"
+                placeholder="Введите пароль"
                 show-password-on="click"
                 :status="passwordFeedback"
                 class="password-input"
@@ -54,7 +54,7 @@
               <n-input
                 v-model:value="formModel.confirmPassword"
                 type="password"
-                placeholder="请确认密码"
+                placeholder="Подтвердите пароль"
                 :maxlength="32"
                 show-password-on="click"
                 class="password-input"
@@ -74,16 +74,16 @@
                 @click="handleLogin"
                 class="login-button"
               >
-                {{ isFirstTime ? '设置密码' : '登录' }}
+                {{ isFirstTime ? 'Задать пароль' : 'Войти' }}
                 <div class="button-effect"></div>
               </n-button>
 
               <div class="forgot-password" v-if="!isFirstTime">
                 <n-tooltip trigger="hover" placement="bottom">
                   <template #trigger>
-                    <span class="forgot-password-text"> 忘记密码？ </span>
+                    <span class="forgot-password-text"> Забыли пароль? </span>
                   </template>
-                  <span>删除项目下的 data\web\password.hash 文件即可重置密码</span>
+                  <span>Удалите файл data/web/password.hash, чтобы сбросить пароль</span>
                 </n-tooltip>
               </div>
             </div>
@@ -94,7 +94,7 @@
 
     <div class="login-footer">
       <a href="https://github.com/lss233/kirara-ai" target="_blank" class="footer-link">
-        <span>Powered by Kirara AI</span>
+        <span>На базе Kirara RU</span>
       </a>
     </div>
   </div>
@@ -116,7 +116,7 @@ const handleLogin = async () => {
     await handleSubmit()
   } catch (error: any) {
     passwordFeedback.value = 'error'
-    message.error('登录失败，请重试')
+    message.error('Ошибка входа, попробуйте снова')
   }
 }
 
@@ -137,7 +137,7 @@ onMounted(() => {
   font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
-/* 背景图层 */
+/* Фон */
 .login-bg-layer {
   position: absolute;
   top: 0;
@@ -175,7 +175,7 @@ onMounted(() => {
   animation: container-appear 0.8s ease forwards;
 }
 
-/* 左侧图片区域 */
+/* Левая секция */
 .login-image-section {
   flex: 1;
   position: relative;
@@ -257,7 +257,7 @@ onMounted(() => {
   font-size: 1.8rem;
 }
 
-/* 右侧表单区域 */
+/* 右侧Форма区域 */
 .login-form-section {
   flex: 1;
   display: flex;
@@ -439,7 +439,7 @@ onMounted(() => {
   }
 }
 
-/* 响应式布局 */
+/* Ответ式布局 */
 @media (max-width: 992px) {
   .login-container {
     flex-direction: column;

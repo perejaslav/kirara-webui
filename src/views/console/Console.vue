@@ -41,29 +41,29 @@ const {
 // 自动滚动到底部
 const consoleContainer = ref<HTMLElement | null>(null)
 const autoScroll = ref(true)
-const showScrollToBottom = ref(false) // 控制是否显示浮动按钮
+const showScrollToBottom = ref(false) // 控制ДаНетПоказать浮动按钮
 
-// 监听日志变化，自动滚动到底部
+// Слушать Логизменение，自动滚动到底部
 const scrollToBottom = async () => {
   await nextTick()
   if (consoleContainer.value) {
     consoleContainer.value.scrollTo({
       top: consoleContainer.value.scrollHeight,
-      behavior: 'auto' // 添加平滑滚动效果
+      behavior: 'auto' // Добавить平滑滚动效果
     })
   }
 }
 
-// 监听滚动事件
+// Слушать 滚动Событие
 const handleScroll = () => {
   if (consoleContainer.value) {
     const { scrollTop, scrollHeight, clientHeight } = consoleContainer.value
-    // 当距离底部超过一定距离时显示浮动按钮
+    // 当距离底部超过一定距离时Показать浮动按钮
     showScrollToBottom.value = scrollHeight - scrollTop > clientHeight + 20
   }
 }
 
-// 根据日志内容确定样式类
+// 根据ЛогСодержимоеПодтвердить样式类
 function getLogClass(log: LogEntry): string {
   if (log.level === 'ERROR') {
     return 'log-error'
@@ -86,7 +86,7 @@ function parseTimestamp(timestamp: string): string {
   })
 }
 
-// 切换自动滚动
+// Переключить自动滚动
 const toggleAutoScroll = () => {
   autoScroll.value = !autoScroll.value
   if (autoScroll.value) {
@@ -94,13 +94,13 @@ const toggleAutoScroll = () => {
   }
 }
 
-// 清空日志
+// 清空Лог
 const clearLogs = () => {
   logs.value = [
     {
       type: 'log',
       level: 'INFO',
-      content: '日志已清空',
+      content: 'ЛогУже 清空',
       timestamp: new Date().toISOString(),
       tag: 'WebUI'
     }
@@ -108,7 +108,7 @@ const clearLogs = () => {
   scrollToBottom()
 }
 
-// 监听日志变化
+// Слушать Логизменение
 watch(
   () => logs.value.length,
   () => {
@@ -128,7 +128,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <n-card title="服务器控制台" class="console-card">
+  <n-card title="СерверКонсоль" class="console-card">
     <template #header-extra>
       <n-space justify="space-between" align="center">
         <n-button type="primary" tertiary @click="scrollToBottom" :disabled="!showScrollToBottom">
@@ -141,7 +141,7 @@ onUnmounted(() => {
         </n-button>
         <n-input
           v-model:value="filterText"
-          placeholder="输入关键词过滤日志"
+          placeholder="ВходКлючевое слово过滤Лог"
           clearable
           @update:value="updateFilterText"
           style="width: 300px"
@@ -157,7 +157,7 @@ onUnmounted(() => {
                 <TrashOutline />
               </n-icon>
             </template>
-            清空日志
+            清空Лог
           </n-button>
           <n-button :type="autoScroll ? 'primary' : 'default'" @click="toggleAutoScroll">
             <template #icon>
@@ -170,7 +170,7 @@ onUnmounted(() => {
                 </template>
               </n-icon>
             </template>
-            {{ autoScroll ? '自动滚动：开启' : '自动滚动：关闭' }}
+            {{ autoScroll ? '自动滚动：开启' : '自动滚动：Закрыть' }}
           </n-button>
           <n-button
             type="error"
@@ -181,7 +181,7 @@ onUnmounted(() => {
             <template #icon>
               <n-icon><refresh-outline /></n-icon>
             </template>
-            重启服务器
+            ПерезапускСервер
           </n-button>
         </n-space>
       </n-space>
@@ -204,7 +204,7 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
-      <n-empty v-else description="暂无日志" />
+      <n-empty v-else description="Нет Лог" />
     </div>
   </n-card>
 </template>
@@ -314,7 +314,7 @@ onUnmounted(() => {
   color: #67c23a;
 }
 
-/* 滚动条样式 */
+/* 滚动шт.样式 */
 .console-container::-webkit-scrollbar {
   width: 8px;
 }

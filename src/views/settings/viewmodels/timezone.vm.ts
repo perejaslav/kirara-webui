@@ -18,7 +18,7 @@ export function useTimezoneViewModel() {
   const message = useMessage()
   const dialog = useDialog()
 
-  // 常用时区列表
+  // 常用时区Список
   const timezoneOptions = ref([
     { label: '亚洲/上海 (UTC+8)', value: 'Asia/Shanghai' },
     { label: '亚洲/香港 (UTC+8)', value: 'Asia/Hong_Kong' },
@@ -38,7 +38,7 @@ export function useTimezoneViewModel() {
   const rules: FormRules = {
     timezone: {
       required: true,
-      message: '请选择时区',
+      message: 'Выберите 时区',
       trigger: 'blur'
     }
   }
@@ -54,7 +54,7 @@ export function useTimezoneViewModel() {
       if (error.response?.data?.message) {
         message.error(error.response.data.message)
       } else {
-        message.error('获取配置失败')
+        message.error('ЗагрузкаНастроитьОшибка')
       }
     } finally {
       loading.value = false
@@ -65,21 +65,21 @@ export function useTimezoneViewModel() {
     loading.value = true
     try {
       dialog.warning({
-        title: '修改确认',
-        content: '修改时区设置将影响系统的时间显示，确定要修改吗？',
-        positiveText: '确定',
-        negativeText: '取消',
+        title: 'ИзменитьПодтвердить',
+        content: 'ИзменитьЧасовой пояс影响Система ВремяПоказать，Подтвердить要Изменить?？',
+        positiveText: 'Подтвердить',
+        negativeText: 'Отмена',
         onPositiveClick: async () => {
           try {
             await http.post('/system/config/system', {
               timezone: formData.value.timezone
             })
-            message.success('时区设置已保存')
+            message.success('Часовой поясУже Сохранить')
           } catch (error: any) {
             if (error.response?.data?.message) {
               message.error(error.response.data.message)
             } else {
-              message.error('保存配置失败')
+              message.error('СохранитьНастроитьОшибка')
             }
           }
         }

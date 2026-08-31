@@ -6,14 +6,14 @@ export interface LoginResponse {
 
 export const authApi = {
   /**
-   * 检查是否首次访问
+   * 检查ДаНет首раз访问
    */
   checkFirstTime() {
     return http.get<{ is_first_time: boolean }>('/auth/check-first-time')
   },
 
   /**
-   * 登录或设置密码
+   * ВойтиилиЗадать пароль
    */
   login(password: string) {
     return http.post<LoginResponse>('/auth/login', { password })

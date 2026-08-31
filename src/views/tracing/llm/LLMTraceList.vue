@@ -1,8 +1,8 @@
-<!-- LLM 追踪列表组件 -->
+<!-- LLM ЖурналСписокКомпонент -->
 <template>
   <div class="trace-list">
-    <n-card title="LLM 请求追踪" class="trace-card">
-      <!-- 顶部操作栏 -->
+    <n-card title="Трассировка LLM-запросов" class="trace-card">
+      <!-- Панель действий -->
       <template #header-extra>
         <n-space align="center" :size="12">
           <n-badge
@@ -10,18 +10,18 @@
             :color="isConnected ? 'success' : 'error'"
             class="connection-status"
           >
-            <n-text>{{ isConnected ? '实时连接' : '未连接' }}</n-text>
+            <n-text>{{ isConnected ? 'В реальном времени' : 'Не подключено' }}</n-text>
           </n-badge>
           <n-button type="primary" @click="refreshData" :loading="isLoading" class="refresh-button">
             <template #icon>
               <n-icon><refresh-outline /></n-icon>
             </template>
-            刷新
+            Обновить
           </n-button>
         </n-space>
       </template>
 
-      <!-- 统计信息卡片 -->
+      <!-- СтатистикаИнформацияКарточка -->
       <div class="statistics-section">
         <n-grid :cols="5" :x-gap="16" :y-gap="16">
           <n-grid-item v-for="stat in formattedStatistics" :key="stat.label">
@@ -35,14 +35,14 @@
         </n-grid>
       </div>
 
-      <!-- 过滤和搜索 -->
+      <!-- 过滤иПоиск -->
       <div class="filter-section">
         <n-card class="filter-card">
           <n-grid :cols="4" :x-gap="16">
             <n-grid-item>
               <n-select
                 v-model:value="filterParams.modelId"
-                placeholder="选择模型"
+                placeholder="ВыбратьМодель"
                 clearable
                 :options="filterOptions.modelId"
                 class="filter-select"
@@ -51,7 +51,7 @@
             <n-grid-item>
               <n-select
                 v-model:value="filterParams.backendName"
-                placeholder="选择后端"
+                placeholder="ВыбратьБэкенд"
                 clearable
                 :options="filterOptions.backendName"
                 class="filter-select"
@@ -60,7 +60,7 @@
             <n-grid-item>
               <n-select
                 v-model:value="filterParams.status"
-                placeholder="请求状态"
+                placeholder="ЗапросСтатус"
                 clearable
                 :options="statusOptions"
                 class="filter-select"
@@ -69,7 +69,7 @@
             <n-grid-item>
               <n-input
                 v-model:value="filterParams.query"
-                placeholder="搜索关键词"
+                placeholder="ПоискКлючевое слово"
                 clearable
                 class="filter-input"
               >
@@ -82,20 +82,20 @@
 
           <div class="filter-actions">
             <n-space>
-              <n-button @click="resetFilter" class="filter-button">重置</n-button>
+              <n-button @click="resetFilter" class="filter-button">Сбросить</n-button>
               <n-button @click="applyFilter" type="primary" class="filter-button">应用</n-button>
             </n-space>
           </div>
         </n-card>
       </div>
 
-      <!-- 追踪列表 -->
+      <!-- ЖурналСписок -->
       <div class="trace-list-section">
         <n-card class="trace-list-card">
           <template #header>
             <div class="list-header">
-              <div class="list-title">追踪记录</div>
-              <n-text class="list-count">共 {{ totalTraces }} 条记录</n-text>
+              <div class="list-title">Журнал记录</div>
+              <n-text class="list-count">共 {{ totalTraces }} шт.记录</n-text>
             </div>
           </template>
 
@@ -112,7 +112,7 @@
               pageSizes: [10, 20, 50, 100],
               onUpdatePage: handlePageChange,
               onUpdatePageSize: handlePageSizeChange,
-              prefix: ({ itemCount }) => `共 ${itemCount} 条记录`
+              prefix: ({ itemCount }) => `共 ${itemCount} шт.记录`
             }"
             :bordered="false"
             class="trace-table"
@@ -175,7 +175,7 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* 继承基础追踪列表的样式 */
+/* 继承基础ЖурналСписок 样式 */
 .trace-list {
   padding: 1.5rem;
   animation: fade-in 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -188,14 +188,14 @@ onUnmounted(() => {
   box-shadow: var(--box-shadow);
 }
 
-/* 连接状态样式 */
+/* ПодключитьСтатус样式 */
 .connection-status {
   padding: 6px 12px;
   border-radius: 12px;
   background-color: var(--bg-color);
 }
 
-/* 刷新按钮样式 */
+/* Обновить按钮样式 */
 .refresh-button {
   height: 40px;
   border-radius: 12px;
@@ -210,7 +210,7 @@ onUnmounted(() => {
   box-shadow: var(--box-shadow-hover);
 }
 
-/* 统计卡片样式 */
+/* СтатистикаКарточка样式 */
 .statistics-section {
   margin-bottom: 24px;
 }
@@ -362,7 +362,7 @@ onUnmounted(() => {
   font-weight: 600;
 }
 
-/* 列表区域样式 */
+/* Список区域样式 */
 .trace-list-section {
   margin-bottom: 24px;
 }
@@ -394,7 +394,7 @@ onUnmounted(() => {
   overflow: hidden;
 }
 
-/* 响应式调整 */
+/* Ответкоррекция */
 @media (max-width: 992px) {
   .trace-list {
     padding: 1rem;

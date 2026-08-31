@@ -8,7 +8,7 @@ import { NIcon } from 'naive-ui'
 const props = defineProps(['id', 'data', 'isValidConnection'])
 const { getHandleConnections } = useVueFlow()
 
-// 获取短ID
+// Загрузка短ID
 const shortId = computed(() => {
   if (!props.id) return ''
   if (props.id.length > 8) {
@@ -17,19 +17,19 @@ const shortId = computed(() => {
   return props.id
 })
 
-// 获取输入端口颜色
+// ЗагрузкаВходПортЦвет
 const getInputColor = (type: string, required: boolean) => {
   return getTypeColor(type, required).color_on
 }
 
-// 获取输出端口颜色
+// ЗагрузкаВыходПортЦвет
 const getOutputColor = (type: string) => {
   return getTypeColor(type).color_on
 }
 
-// 连接验证
+// ПодключитьПроверка
 const isValidConnection = (connection: Connection) => {
-  // 一个输入只能有一个连接
+  // один Вход只能有один Подключить
   const incomers = getHandleConnections({
     id: connection.targetHandle,
     nodeId: connection.target,
@@ -45,10 +45,10 @@ const isValidConnection = (connection: Connection) => {
   return true
 }
 
-// 获取代码预览
+// ЗагрузкаКодПредпросмотр
 const codePreview = computed(() => {
   const code = props.data.config?.code || ''
-  if (!code) return '# 请在配置面板编写代码'
+  if (!code) return '# 请в Настроить面板编写Код'
   const lines = code.split('\n')
   return lines.length > 5 ? lines.slice(0, 5).join('\n') + '\n# ...' : code
 })
@@ -63,9 +63,9 @@ const codePreview = computed(() => {
       </div>
     </div>
 
-    <!-- 端口双列布局 -->
+    <!-- Двухколоночная раскладка портов -->
     <div class="ports-container">
-      <!-- 左侧输入端口 -->
+      <!-- Входные порты слева -->
       <div class="port-column input-ports">
         <div v-for="input in data.inputs" :key="input.name" class="port-container">
           <Handle
@@ -83,7 +83,7 @@ const codePreview = computed(() => {
         </div>
       </div>
 
-      <!-- 右侧输出端口 -->
+      <!-- Выходные порты справа -->
       <div class="port-column output-ports">
         <div v-for="output in data.outputs" :key="output.name" class="port-container output-port">
           <div class="port-label">{{ output.label || output.name }}</div>
@@ -98,13 +98,13 @@ const codePreview = computed(() => {
       </div>
     </div>
 
-    <!-- 代码预览区 -->
+    <!-- Предпросмотр кода -->
     <div class="code-node-body">
       <div class="code-preview-header">
         <NIcon size="16" class="code-icon">
           <CodeOutline />
         </NIcon>
-        <span class="code-label">代码</span>
+        <span class="code-label">Код</span>
       </div>
       <div class="code-preview">
         <pre class="code-preview-content">{{ codePreview }}</pre>

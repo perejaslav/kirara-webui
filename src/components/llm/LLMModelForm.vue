@@ -28,7 +28,7 @@ const emit = defineEmits<{
 const selectedAbilities = ref<number[]>([])
 const currentModel = ref<ModelInfo>({ ...props.modelInfo })
 
-// 监听父组件传入的 modelInfo 变更
+// Слушать 父Компонент传入  modelInfo 变更
 watch(
   () => props.modelInfo,
   (newValue) => {
@@ -39,7 +39,7 @@ watch(
   { deep: true }
 )
 
-// 监听模型类型变化，重置能力选择
+// Слушать Тип моделиизменение，Сбросить能力Выбрать
 watch(
   () => currentModel.value.type,
   () => {
@@ -48,7 +48,7 @@ watch(
   }
 )
 
-// 从能力值解析出选中的能力
+// из 能力值解析出选... 能力
 const parseAbilitiesFromValue = (abilityValue: number) => {
   if (!currentModel.value.type || !props.modelAbilities[currentModel.value.type]) {
     return []
@@ -61,7 +61,7 @@ const parseAbilitiesFromValue = (abilityValue: number) => {
     .map((ability) => ability.value)
 }
 
-// 更新模型能力值
+// ОбновитьМодель能力值
 const updateModelAbility = () => {
   if (selectedAbilities.value.length === 0) {
     currentModel.value.ability = 0
@@ -91,11 +91,11 @@ onMounted(() => {
 <template>
   <div class="model-form-container">
     <n-form :model="currentModel" label-placement="left" label-width="120">
-      <n-form-item label="模型ID" path="id" required>
-        <n-input v-model:value="currentModel.id" placeholder="请输入模型ID" />
+      <n-form-item label="МодельID" path="id" required>
+        <n-input v-model:value="currentModel.id" placeholder="Введите МодельID" />
       </n-form-item>
 
-      <n-form-item label="模型类型" path="type" required>
+      <n-form-item label="Тип модели" path="type" required>
         <n-space>
           <n-tooltip trigger="hover" placement="top">
             <template #trigger>
@@ -103,10 +103,10 @@ onMounted(() => {
                 :type="currentModel.type === 'llm' ? 'primary' : 'default'"
                 @click="currentModel.type = 'llm'"
               >
-                语言模型(LLM)
+                Языковая модель (LLM)
               </n-button>
             </template>
-            语言模型用于生成文本和对话
+            语言Модель用于生成文本и对话
           </n-tooltip>
           <n-tooltip trigger="hover" placement="top">
             <template #trigger>
@@ -114,10 +114,10 @@ onMounted(() => {
                 :type="currentModel.type === 'embedding' ? 'primary' : 'default'"
                 @click="currentModel.type = 'embedding'"
               >
-                嵌入模型(Embedding)
+                嵌入Модель(Embedding)
               </n-button>
             </template>
-            嵌入模型用于文本向量化，通常用于向量数据库的构建和召回
+            嵌入Модель用于文本向量化，通常用于向量Данные库 构建и召回
           </n-tooltip>
           <n-tooltip trigger="hover" placement="top">
             <template #trigger>
@@ -126,15 +126,15 @@ onMounted(() => {
                 @click="currentModel.type = 'imagegeneration'"
                 disabled
               >
-                画图模型
+                画图Модель
               </n-button>
             </template>
-            用于生成和编辑图像的模型，暂不支持
+            用于生成иРедактировать图像 Модель，暂不支持
           </n-tooltip>
         </n-space>
       </n-form-item>
 
-      <n-form-item label="模型能力" path="ability">
+      <n-form-item label="Модель能力" path="ability">
         <n-space vertical>
           <n-checkbox-group v-model:value="selectedAbilities" @update:value="updateModelAbility">
             <n-grid
@@ -155,15 +155,15 @@ onMounted(() => {
               </n-grid-item>
             </n-grid>
           </n-checkbox-group>
-          <p>能力标记仅用于参考，不影响实际使用</p>
+          <p>能力标记仅用于参考，不影响实际Использование</p>
         </n-space>
       </n-form-item>
     </n-form>
 
     <div class="form-footer">
       <n-space justify="end">
-        <n-button @click="handleCancel" class="cancel-button">取消</n-button>
-        <n-button type="primary" @click="handleSave" class="confirm-button">保存</n-button>
+        <n-button @click="handleCancel" class="cancel-button">Отмена</n-button>
+        <n-button type="primary" @click="handleSave" class="confirm-button">Сохранить</n-button>
       </n-space>
     </div>
   </div>

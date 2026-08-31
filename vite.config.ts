@@ -6,14 +6,14 @@ import vue from '@vitejs/plugin-vue'
 import path from 'path'
 import { execSync } from 'child_process'
 
-// 获取 Git 信息
+// Получить информацию о Git
 function getGitVersion(): string {
   try {
     let tag = '';
     try {
       tag = execSync('git describe --tags --exact-match').toString().trim();
     } catch (e) {
-      // 如果没有找到 tag，则忽略错误
+      // если тег не найден — игнорировать
     }
 
     if (tag) {

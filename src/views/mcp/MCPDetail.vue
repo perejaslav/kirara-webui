@@ -1,14 +1,14 @@
 <template>
   <div class="mcp-detail-container">
     <n-card class="main-card" :bordered="false">
-      <!-- 顶部导航和标题 -->
+      <!-- Навигация -->
       <div class="top-actions">
         <div class="back-button">
           <n-button quaternary @click="goBack">
             <template #icon>
               <n-icon><arrow-back-outline /></n-icon>
             </template>
-            返回服务器列表
+            Назад к списку серверов
           </n-button>
         </div>
         <div class="server-title">
@@ -39,19 +39,19 @@
                   />
                 </n-icon>
               </template>
-              {{ serverInfo?.connection_state === 'connected' ? '断开连接' : '连接服务器' }}
+              {{ serverInfo?.connection_state === 'connected' ? 'ОтключитьПодключить' : 'Подключиться к серверу' }}
             </n-button>
             <n-button @click="refreshDetails" :loading="isLoading">
               <template #icon>
                 <n-icon><refresh-outline /></n-icon>
               </template>
-              刷新
+              Обновить
             </n-button>
           </n-space>
         </div>
       </div>
 
-      <!-- 服务器信息卡片 -->
+      <!-- Карточка сервера -->
       <n-grid
         cols="24"
         :x-gap="16"
@@ -60,19 +60,19 @@
         item-responsive
         responsive="screen"
       >
-        <!-- 基本信息卡片 -->
+        <!-- Основная информация -->
         <n-grid-item span="24 m:12">
-          <n-card title="基本信息" class="detail-card" :bordered="false">
+          <n-card title="Основная информация" class="detail-card" :bordered="false">
             <n-descriptions bordered :column="1" label-placement="left">
-              <n-descriptions-item label="服务器ID">
+              <n-descriptions-item label="ID сервера">
                 {{ serverInfo?.id }}
               </n-descriptions-item>
-              <n-descriptions-item label="连接类型">
+              <n-descriptions-item label="Тип подключения">
                 <n-tag :type="serverInfo?.connection_type === 'stdio' ? 'success' : 'info'">
                   {{ serverInfo?.connection_type }}
                 </n-tag>
               </n-descriptions-item>
-              <n-descriptions-item v-if="serverInfo?.connection_type === 'stdio'" label="命令">
+              <n-descriptions-item v-if="serverInfo?.connection_type === 'stdio'" label="Команда">
                 <div class="code-container">
                   <code>{{ serverInfo?.command }} {{ serverInfo?.args }}</code>
                   <n-button text size="tiny" @click="copyCommand" class="copy-button">
@@ -92,24 +92,24 @@
                   </n-button>
                 </div>
               </n-descriptions-item>
-              <n-descriptions-item v-if="serverInfo?.description" label="描述">
+              <n-descriptions-item v-if="serverInfo?.description" label="Описание">
                 {{ serverInfo?.description }}
               </n-descriptions-item>
             </n-descriptions>
           </n-card>
         </n-grid-item>
 
-        <!-- 环境变量或Headers卡片 -->
+        <!-- Переменные окруженияилиHeadersКарточка -->
         <n-grid-item span="24 m:12">
           <n-card
-            :title="serverInfo?.connection_type === 'stdio' ? '环境变量' : 'Headers'"
+            :title="serverInfo?.connection_type === 'stdio' ? 'Переменные окружения' : 'Headers'"
             class="detail-card"
             :bordered="false"
           >
             <div v-if="!hasEnvOrHeaders" class="empty-box">
               <n-empty
-                :description="`未设置${
-                  serverInfo?.connection_type === 'stdio' ? '环境变量' : 'Headers'
+                :description="`не заданы ${
+                  serverInfo?.connection_type === 'stdio' ? 'Переменные окружения' : 'Headers'
                 }`"
                 size="small"
               />
@@ -123,11 +123,11 @@
         </n-grid-item>
       </n-grid>
 
-      <!-- 工具和资源标签页 -->
+      <!-- Вкладки инструментов и ресурсов -->
       <n-card class="tabs-card" :bordered="false">
         <n-tabs type="line" animated>
-          <!-- 工具标签页 -->
-          <n-tab-pane name="tools" tab="工具">
+          <!-- Вкладка инструментов -->
+          <n-tab-pane name="tools" tab="Инструмент">
             <div class="section-header">
               <n-button
                 size="small"
@@ -138,20 +138,20 @@
                 <template #icon>
                   <n-icon><refresh-outline /></n-icon>
                 </template>
-                刷新工具
+                Обновить инструменты
               </n-button>
             </div>
 
             <n-alert v-if="!isConnected" type="warning" :show-icon="true" class="section-alert">
-              请先连接到 MCP 服务器以查看可用的工具
+              Подключитесь к MCP-серверу, чтобы увидеть инструменты
             </n-alert>
 
             <div v-else-if="loadingTools" class="loading-container">
               <n-spin size="medium" />
-              <p>加载工具中...</p>
+              <p>Загрузка инструментов......</p>
             </div>
 
-            <n-empty v-else-if="tools.length === 0" description="没有可用的工具" />
+            <n-empty v-else-if="tools.length === 0" description="Нет доступных инструментов" />
 
             <div v-else class="tools-list">
               <n-card v-for="tool in tools" :key="tool.name" class="tool-card" :bordered="false">
@@ -164,18 +164,18 @@
                     <template #icon>
                       <n-icon><play-outline /></n-icon>
                     </template>
-                    执行工具
+                    Выполнить инструмент
                   </n-button>
                 </div>
                 <div class="tool-description">
-                  {{ tool.description || '没有描述' }}
+                  {{ tool.description || 'Без описания' }}
                 </div>
               </n-card>
             </div>
           </n-tab-pane>
 
-          <!-- 资源标签页 -->
-          <n-tab-pane name="resources" tab="资源">
+          <!-- Вкладка ресурсов -->
+          <n-tab-pane name="resources" tab="Ресурс">
             <div class="section-header">
               <n-button
                 size="small"
@@ -186,20 +186,20 @@
                 <template #icon>
                   <n-icon><refresh-outline /></n-icon>
                 </template>
-                刷新资源
+                Обновить ресурсы
               </n-button>
             </div>
 
             <n-alert v-if="!isConnected" type="warning" :show-icon="true" class="section-alert">
-              请先连接到 MCP 服务器以查看可用的资源
+              Подключитесь к MCP-серверу, чтобы увидеть ресурсы
             </n-alert>
 
             <div v-else-if="loadingResources" class="loading-container">
               <n-spin size="medium" />
-              <p>加载资源中...</p>
+              <p>Загрузка ресурсов......</p>
             </div>
 
-            <n-empty v-else-if="resources.length === 0" description="没有可用的资源" />
+            <n-empty v-else-if="resources.length === 0" description="Нет доступных ресурсов" />
 
             <div v-else class="resources-list">
               <n-card
@@ -217,18 +217,18 @@
                     <template #icon>
                       <n-icon><eye-outline /></n-icon>
                     </template>
-                    查看资源
+                    Просмотр
                   </n-button>
                 </div>
                 <div class="resource-description">
-                  {{ resource.description || '没有描述' }}
+                  {{ resource.description || 'Без описания' }}
                 </div>
               </n-card>
             </div>
           </n-tab-pane>
 
-          <!-- 提示标签页 -->
-          <n-tab-pane name="prompts" tab="提示">
+          <!-- Вкладка промптов -->
+          <n-tab-pane name="prompts" tab="Промпт">
             <div class="section-header">
               <n-button
                 size="small"
@@ -239,20 +239,20 @@
                 <template #icon>
                   <n-icon><refresh-outline /></n-icon>
                 </template>
-                刷新提示
+                Обновить промпты
               </n-button>
             </div>
 
             <n-alert v-if="!isConnected" type="warning" :show-icon="true" class="section-alert">
-              请先连接到 MCP 服务器以查看可用的提示
+              Подключитесь к MCP-серверу, чтобы увидеть промпты
             </n-alert>
 
             <div v-else-if="loadingPrompts" class="loading-container">
               <n-spin size="medium" />
-              <p>加载提示中...</p>
+              <p>Загрузка промптов......</p>
             </div>
 
-            <n-empty v-else-if="prompts.length === 0" description="没有可用的提示" />
+            <n-empty v-else-if="prompts.length === 0" description="Нет доступных промптов" />
 
             <div v-else class="prompts-list">
               <n-card
@@ -270,11 +270,11 @@
                     <template #icon>
                       <n-icon><play-outline /></n-icon>
                     </template>
-                    采样提示
+                    Промпт
                   </n-button>
                 </div>
                 <div class="prompt-description">
-                  {{ prompt.description || '没有描述' }}
+                  {{ prompt.description || 'Без описания' }}
                 </div>
               </n-card>
             </div>
@@ -283,17 +283,17 @@
       </n-card>
     </n-card>
 
-    <!-- 工具调用模态框 -->
+    <!-- Модальное окно вызова инструмента -->
     <n-modal
       v-model:show="showToolModal"
       class="tool-modal"
       preset="card"
-      title="执行工具"
+      title="Выполнить инструмент"
       :style="{ width: '650px' }"
     >
       <div v-if="selectedTool">
         <div class="modal-description">
-          {{ selectedTool.description || '没有描述' }}
+          {{ selectedTool.description || 'Без описания' }}
         </div>
 
         <n-form
@@ -313,24 +313,24 @@
         </n-form>
 
         <div class="tool-response" v-if="toolResponse">
-          <n-divider>工具响应</n-divider>
+          <n-divider>Ответ инструмента</n-divider>
           <pre>{{ JSON.stringify(toolResponse, null, 2) }}</pre>
         </div>
       </div>
       <template #footer>
         <n-space justify="end">
-          <n-button @click="showToolModal = false">关闭</n-button>
-          <n-button type="primary" :loading="callingTool" @click="executeToolCall"> 执行 </n-button>
+          <n-button @click="showToolModal = false">Закрыть</n-button>
+          <n-button type="primary" :loading="callingTool" @click="executeToolCall"> Выполнить </n-button>
         </n-space>
       </template>
     </n-modal>
 
-    <!-- 资源查看模态框 -->
+    <!-- Модальное окно ресурса -->
     <n-modal
       v-model:show="showResourceModal"
       class="resource-modal"
       preset="card"
-      title="资源内容"
+      title="Содержимое ресурса"
       :style="{ width: '800px' }"
     >
       <div v-if="resourceContent">
@@ -346,17 +346,17 @@
       </div>
       <template #footer>
         <n-space justify="end">
-          <n-button @click="showResourceModal = false">关闭</n-button>
+          <n-button @click="showResourceModal = false">Закрыть</n-button>
         </n-space>
       </template>
     </n-modal>
 
-    <!-- 采样提示模态框 -->
+    <!-- Модальное окно промпта -->
     <n-modal
       v-model:show="showPromptModal"
       class="prompt-modal"
       preset="card"
-      title="采样提示"
+      title="Промпт"
       :style="{ width: '800px' }"
     >
       <div v-if="selectedPrompt">
@@ -367,22 +367,22 @@
           label-width="100px"
           class="prompt-form"
         >
-          <n-form-item label="提示文本">
+          <n-form-item label="Текст промпта">
             <n-input
               v-model:value="promptForm.text"
               type="textarea"
               :rows="6"
-              placeholder="输入提示文本..."
+              placeholder="Введите текст промпта..."
             />
           </n-form-item>
-          <n-form-item label="温度">
+          <n-form-item label="Температура">
             <n-slider v-model:value="promptForm.temperature" :min="0" :max="1" :step="0.05" />
             <div class="slider-value">{{ promptForm.temperature }}</div>
           </n-form-item>
         </n-form>
 
         <div class="prompt-response" v-if="promptResponse">
-          <n-divider>响应</n-divider>
+          <n-divider>Ответ</n-divider>
           <n-card :bordered="false" class="response-card">
             {{ promptResponse }}
           </n-card>
@@ -390,9 +390,9 @@
       </div>
       <template #footer>
         <n-space justify="end">
-          <n-button @click="showPromptModal = false">关闭</n-button>
+          <n-button @click="showPromptModal = false">Закрыть</n-button>
           <n-button type="primary" :loading="samplingPrompt" @click="executeSampling">
-            开始采样
+            Запустить
           </n-button>
         </n-space>
       </template>
@@ -449,13 +449,13 @@ import { http } from '@/utils/http'
 import { useMCPViewModel } from './mcp.vm'
 import type { MCPServer, MCPTool } from './mcp.vm'
 
-// 路由和消息提示
+// 路由иСообщениеПромпт
 const route = useRoute()
 const router = useRouter()
 const message = useMessage()
 const dialog = useDialog()
 
-// 从 MCP ViewModel 获取服务器操作方法
+// из  MCP ViewModel ЗагрузкаСерверДействиеМетод
 const {
   getServerById,
   startServer: startMCPServer,
@@ -464,14 +464,14 @@ const {
   openEditModal: openMCPEditModal
 } = useMCPViewModel()
 
-// 服务器 ID 和基本信息
+// Сервер ID иОсновная информация
 const serverId = ref(route.params.id as string)
 const serverInfo = ref<MCPServer | null>(null)
 const isLoading = ref(false)
 const isConnecting = ref(false)
 const isDisconnecting = ref(false)
 
-// 连接日志
+// ПодключитьЛог
 interface ConnectionLog {
   state: string
   timestamp: number
@@ -479,7 +479,7 @@ interface ConnectionLog {
 }
 const connectionLogs = ref<ConnectionLog[]>([])
 
-// 工具相关
+// Инструменты
 const tools = ref<MCPTool[]>([])
 const loadingTools = ref(false)
 const showToolModal = ref(false)
@@ -488,7 +488,7 @@ const toolForm = reactive<Record<string, any>>({})
 const toolResponse = ref<any>(null)
 const callingTool = ref(false)
 
-// 资源相关
+// Ресурсы
 interface MCPResource {
   id: string
   description?: string
@@ -499,7 +499,7 @@ const showResourceModal = ref(false)
 const selectedResource = ref<MCPResource | null>(null)
 const resourceContent = ref<any>(null)
 
-// 提示相关
+// Промпты
 interface MCPPrompt {
   id: string
   description?: string
@@ -515,7 +515,7 @@ const promptForm = reactive({
 const promptResponse = ref<string>('')
 const samplingPrompt = ref(false)
 
-// 计算属性
+// Вычисляемые свойства
 const isConnected = computed(() => serverInfo.value?.connection_state === 'connected')
 
 const envOrHeaders = computed(() => {
@@ -529,11 +529,11 @@ const hasEnvOrHeaders = computed(() => {
   return Object.keys(envOrHeaders.value).length > 0
 })
 
-// 工具参数计算属性
+// Параметры инструмента
 const getToolParams = (tool: MCPTool) => {
   if (!tool.input_schema || typeof tool.input_schema !== 'object') return []
 
-  // 假设 input_schema 是 JSON Schema 格式，从中提取属性作为参数
+  // Из input_schema (JSON Schema) извлекаем свойства как параметры
   const schema = tool.input_schema
   const params = []
 
@@ -550,16 +550,16 @@ const getToolParams = (tool: MCPTool) => {
   return params
 }
 
-// 初始化加载
+// Инициализация
 onMounted(async () => {
   await loadServerDetails()
-  // 添加初始连接状态到日志
+  // Логирование начального состояния
   if (serverInfo.value) {
     addConnectionLog(serverInfo.value.connection_state)
   }
 })
 
-// 加载服务器详情
+// Загрузка данных сервера
 const loadServerDetails = async () => {
   isLoading.value = true
   try {
@@ -570,76 +570,76 @@ const loadServerDetails = async () => {
       await loadPrompts()
     }
   } catch (error) {
-    console.error('加载服务器详情失败:', error)
-    message.error('加载服务器详情失败')
+    console.error('Ошибка загрузки сервера:', error)
+    message.error('Ошибка загрузки сервера')
   } finally {
     isLoading.value = false
   }
 }
 
-// 刷新服务器详情
+// Обновление данных сервера
 const refreshDetails = async () => {
   await loadServerDetails()
 }
 
-// 返回服务器列表
+// Назад к списку серверов
 const goBack = () => {
   router.push({ name: 'mcp' })
 }
 
-// 启动服务器
+// Запуск сервера
 const startServer = async () => {
   if (!serverInfo.value) return
 
   isConnecting.value = true
   try {
     await startMCPServer(serverId.value)
-    // 刷新服务器状态
+    // Обновление состояния
     serverInfo.value = await getServerById(serverId.value)
-    message.success('服务器连接成功')
-    addConnectionLog('connected', '服务器连接成功')
+    message.success('Сервер успешно подключён')
+    addConnectionLog('connected', 'Сервер успешно подключён')
 
-    // 加载工具和资源
+    // Загрузка инструментов и ресурсов
     await loadTools()
     await loadResources()
     await loadPrompts()
   } catch (error: any) {
-    console.error('连接服务器失败:', error)
-    message.error('连接服务器失败: ' + (error.message || '未知错误'))
-    addConnectionLog('error', '连接服务器失败: ' + (error.message || '未知错误'))
+    console.error('Ошибка подключения к серверу:', error)
+    message.error('Ошибка подключения к серверу: ' + (error.message || 'Неизвестная ошибка'))
+    addConnectionLog('error', 'Ошибка подключения к серверу: ' + (error.message || 'Неизвестная ошибка'))
   } finally {
     isConnecting.value = false
   }
 }
 
-// 停止服务器
+// Остановка сервера
 const stopServer = async () => {
   if (!serverInfo.value) return
 
   isDisconnecting.value = true
   try {
     await stopMCPServer(serverId.value)
-    // 刷新服务器状态
+    // Обновление состояния
     serverInfo.value = await getServerById(serverId.value)
-    message.success('服务器已断开连接')
-    addConnectionLog('disconnected', '服务器已断开连接')
+    message.success('Сервер отключёнПодключить')
+    addConnectionLog('disconnected', 'Сервер отключёнПодключить')
   } catch (error: any) {
-    console.error('断开服务器失败:', error)
-    message.error('断开服务器失败: ' + (error.message || '未知错误'))
-    addConnectionLog('error', '断开服务器失败: ' + (error.message || '未知错误'))
+    console.error('Ошибка отключения сервера:', error)
+    message.error('Ошибка отключения сервера: ' + (error.message || 'Неизвестная ошибка'))
+    addConnectionLog('error', 'Ошибка отключения сервера: ' + (error.message || 'Неизвестная ошибка'))
   } finally {
     isDisconnecting.value = false
   }
 }
 
-// 打开编辑模态框
+// Открытие окна редактирования
 const openEditModal = () => {
   if (serverInfo.value) {
     openMCPEditModal(serverInfo.value)
   }
 }
 
-// 加载工具列表
+// Загрузка списка инструментов
 const loadTools = async () => {
   if (!isConnected.value) return
 
@@ -647,14 +647,14 @@ const loadTools = async () => {
   try {
     tools.value = await fetchMCPServerTools(serverId.value)
   } catch (error) {
-    console.error('加载工具列表失败:', error)
-    message.error('加载工具列表失败')
+    console.error('Ошибка загрузки списка инструментов:', error)
+    message.error('Ошибка загрузки списка инструментов')
   } finally {
     loadingTools.value = false
   }
 }
 
-// 加载资源列表
+// Загрузка списка ресурсов
 const loadResources = async () => {
   if (!isConnected.value) return
 
@@ -663,15 +663,15 @@ const loadResources = async () => {
     const response = await http.get<MCPResource[]>(`/mcp/servers/${serverId.value}/resources`)
     resources.value = response || []
   } catch (error) {
-    console.error('加载资源列表失败:', error)
-    message.error('加载资源列表失败')
+    console.error('Ошибка загрузки списка ресурсов:', error)
+    message.error('Ошибка загрузки списка ресурсов')
     resources.value = []
   } finally {
     loadingResources.value = false
   }
 }
 
-// 加载提示列表
+// Загрузка списка промптов
 const loadPrompts = async () => {
   if (!isConnected.value) return
 
@@ -680,20 +680,20 @@ const loadPrompts = async () => {
     const response = await http.get<MCPPrompt[]>(`/mcp/servers/${serverId.value}/prompts`)
     prompts.value = response || []
   } catch (error) {
-    console.error('加载提示列表失败:', error)
-    message.error('加载提示列表失败')
+    console.error('Ошибка загрузки списка промптов:', error)
+    message.error('Ошибка загрузки списка промптов')
     prompts.value = []
   } finally {
     loadingPrompts.value = false
   }
 }
 
-// 调用工具
+// Вызов инструмента
 const callTool = (tool: MCPTool) => {
   selectedTool.value = tool
-  // 重置表单和响应
+  // Сброс формы и ответа
   Object.keys(toolForm).forEach((key) => delete toolForm[key])
-  // 初始化表单字段
+  // Инициализация полей формы
   const params = getToolParams(tool)
   if (params.length > 0) {
     params.forEach((param) => {
@@ -704,7 +704,7 @@ const callTool = (tool: MCPTool) => {
   showToolModal.value = true
 }
 
-// 执行工具调用
+// Выполнить инструмент调用
 const executeToolCall = async () => {
   if (!selectedTool.value) return
 
@@ -715,17 +715,17 @@ const executeToolCall = async () => {
       params: toolForm
     })
     toolResponse.value = response
-    message.success('工具执行成功')
+    message.success('ИнструментВыполнитьУспешно')
   } catch (error: any) {
-    console.error('工具执行失败:', error)
-    message.error('工具执行失败: ' + (error.message || '未知错误'))
-    toolResponse.value = { error: error.message || '未知错误' }
+    console.error('ИнструментВыполнитьОшибка:', error)
+    message.error('ИнструментВыполнитьОшибка: ' + (error.message || 'Неизвестная ошибка'))
+    toolResponse.value = { error: error.message || 'Неизвестная ошибка' }
   } finally {
     callingTool.value = false
   }
 }
 
-// 查看资源
+// Просмотр
 const viewResource = async (resource: MCPResource) => {
   selectedResource.value = resource
   resourceContent.value = null
@@ -735,13 +735,13 @@ const viewResource = async (resource: MCPResource) => {
     const response = await http.get<any>(`/mcp/servers/${serverId.value}/resources/${resource.id}`)
     resourceContent.value = response
   } catch (error) {
-    console.error('加载资源内容失败:', error)
-    message.error('加载资源内容失败')
-    resourceContent.value = { error: '加载资源失败' }
+    console.error('ЗагрузкаСодержимое ресурсаОшибка:', error)
+    message.error('ЗагрузкаСодержимое ресурсаОшибка')
+    resourceContent.value = { error: 'ЗагрузкаРесурсОшибка' }
   }
 }
 
-// 采样提示
+// Промпт
 const samplePrompt = (prompt: MCPPrompt) => {
   selectedPrompt.value = prompt
   promptForm.text = ''
@@ -750,7 +750,7 @@ const samplePrompt = (prompt: MCPPrompt) => {
   showPromptModal.value = true
 }
 
-// 执行采样
+// Выполнить采样
 const executeSampling = async () => {
   if (!selectedPrompt.value) return
 
@@ -766,15 +766,15 @@ const executeSampling = async () => {
     )
     promptResponse.value = response.text || JSON.stringify(response)
   } catch (error: any) {
-    console.error('提示采样失败:', error)
-    message.error('提示采样失败: ' + (error.message || '未知错误'))
-    promptResponse.value = '错误: ' + (error.message || '未知错误')
+    console.error('Промпт采样Ошибка:', error)
+    message.error('Промпт采样Ошибка: ' + (error.message || 'Неизвестная ошибка'))
+    promptResponse.value = 'Ошибка: ' + (error.message || 'Неизвестная ошибка')
   } finally {
     samplingPrompt.value = false
   }
 }
 
-// 添加连接日志
+// ДобавитьПодключитьЛог
 const addConnectionLog = (state: string, message?: string) => {
   connectionLogs.value.unshift({
     state,
@@ -783,36 +783,36 @@ const addConnectionLog = (state: string, message?: string) => {
   })
 }
 
-// 复制命令到剪贴板
+// КопироватьКоманда到剪贴板
 const copyCommand = () => {
   if (!serverInfo.value) return
 
   const command = `${serverInfo.value.command || ''} ${serverInfo.value.args || ''}`
   navigator.clipboard.writeText(command)
-  message.success('命令已复制到剪贴板')
+  message.success('КомандаУже Копировать到剪贴板')
 }
 
-// 复制URL到剪贴板
+// КопироватьURL到剪贴板
 const copyUrl = () => {
   if (!serverInfo.value || !serverInfo.value.url) return
 
   navigator.clipboard.writeText(serverInfo.value.url)
-  message.success('URL已复制到剪贴板')
+  message.success('URLУже Копировать到剪贴板')
 }
 
-// 格式化连接状态
+// ФорматированиеПодключитьСтатус
 const formatConnectionState = (state: string) => {
   const stateMap: Record<string, string> = {
-    connected: '已连接',
-    connecting: '连接中',
-    disconnected: '已断开',
-    disconnecting: '断开中',
-    error: '错误'
+    connected: 'Подключено',
+    connecting: 'Подключить...',
+    disconnected: 'Уже Отключить',
+    disconnecting: 'Отключить...',
+    error: 'Ошибка'
   }
   return stateMap[state] || state
 }
 
-// 获取状态对应的类型
+// ЗагрузкаСтатус对应 Тип
 const getStateType = (
   state: string
 ): 'success' | 'warning' | 'error' | 'info' | 'default' | undefined => {
@@ -826,7 +826,7 @@ const getStateType = (
   return typeMap[state] || 'default'
 }
 
-// 获取状态对应的颜色
+// ЗагрузкаСтатус对应 Цвет
 const getStateColor = (state: string) => {
   const colorMap: Record<string, string> = {
     connected: '#18a058',
@@ -838,7 +838,7 @@ const getStateColor = (state: string) => {
   return colorMap[state] || '#d03050'
 }
 
-// 格式化时间
+// ФорматированиеВремя
 const formatTime = (timestamp: number) => {
   return new Date(timestamp).toLocaleString()
 }

@@ -12,7 +12,7 @@ const emit = defineEmits<{
   (e: 'hasContent', hasContent: boolean): void
 }>()
 
-// 根据当前路由获取二级菜单配置
+// 根据Текущий路由Загрузка二级МенюНастроить
 const menuOptions = computed<MenuOption[]>(() => {
   const currentPath = route.path.split('/')[1]
 
@@ -24,17 +24,17 @@ const menuOptions = computed<MenuOption[]>(() => {
     case 'workflow':
       return [
         {
-          label: () => '工作流列表',
+          label: () => 'Список воркфлоу',
           key: 'workflow-list',
           path: '/workflow'
         },
         {
-          label: () => '触发规则',
+          label: () => 'Правила вызова',
           key: 'workflow-dispatch-rules',
           path: '/workflow/dispatch-rules'
         },
         {
-          label: () => '模板管理',
+          label: () => 'Шаблоны',
           key: 'workflow-templates',
           path: '/workflow/templates'
         }
@@ -44,12 +44,12 @@ const menuOptions = computed<MenuOption[]>(() => {
     case 'memory':
       return [
         {
-          label: () => '记忆管理',
+          label: () => 'Управление памятью',
           key: 'memory-list',
           path: '/memory'
         },
         {
-          label: () => '记忆检索',
+          label: () => 'Поиск в памяти',
           key: 'memory-search',
           path: '/memory/search'
         }
@@ -57,7 +57,7 @@ const menuOptions = computed<MenuOption[]>(() => {
     case 'tracing':
       return [
         {
-          label: () => 'LLM 请求记录',
+          label: () => 'Журнал LLM-запросов',
           key: 'tracing-llm',
           path: '/tracing/llm'
         }
@@ -67,7 +67,7 @@ const menuOptions = computed<MenuOption[]>(() => {
   }
 })
 
-// 当前选中的菜单项
+// Текущий选... Менюпункт
 const activeKey = computed(() => {
   const pathParts = route.path.split('/')
   if (pathParts.length > 2) {
@@ -76,7 +76,7 @@ const activeKey = computed(() => {
   return `${pathParts[1]}-${getDefaultSubModule(pathParts[1])}`
 })
 
-// 获取模块的默认子模块
+// ЗагрузкаМодуль По умолчанию子Модуль
 const getDefaultSubModule = (module: string) => {
   switch (module) {
     case 'im':
@@ -99,18 +99,18 @@ const getDefaultSubModule = (module: string) => {
 const getMenuTitle = (key: string) => {
   switch (key) {
     case 'workflow':
-      return '工作流'
+      return 'Воркфлоу'
     case 'plugins':
-      return '插件'
+      return 'Плагины'
     case 'memory':
-      return '记忆'
+      return 'Память'
     case 'tracing':
-      return '系统记录'
+      return 'Журнал'
     default:
       return ''
   }
 }
-// 监听菜单变化，更新当前路由
+// Слушать Менюизменение，ОбновитьТекущий路由
 const handleUpdateValue = (key: string) => {
   const selectedMenu = menuOptions.value.find((option) => option.key === key)
   if (selectedMenu && selectedMenu.path) {

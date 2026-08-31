@@ -57,22 +57,22 @@ const handleSave = async (workflowName: string, workflowDesc: string, newWorkflo
       description.value = data.description
       blocks.value = data.blocks
       wires.value = data.wires
-      // 更新页面标题
-      document.title = `工作流 - ${data.name}`
-      message.success('保存成功')
+      // Обновить страницуЗаголовок
+      document.title = `Воркфлоу — ${data.name}`
+      message.success('Сохранено')
     } else {
       await createWorkflow(data.group_id, data.workflow_id, data)
       groupId.value = data.group_id
       workflowId.value = data.workflow_id
       description.value = data.description
       name.value = data.name
-      document.title = `工作流 - ${data.name}`
-      message.success('创建成功')
+      document.title = `Воркфлоу — ${data.name}`
+      message.success('СоздатьУспешно')
       router.push(`/workflow/editor/${data.group_id}:${data.workflow_id}`)
     }
   } catch (error: any) {
-    message.error('保存失败')
-    error.value = error.message || '保存失败'
+    message.error('Не удалось сохранить')
+    error.value = error.message || 'Не удалось сохранить'
   } finally {
     saving.value = false
   }
@@ -93,11 +93,11 @@ const fetchWorkflow = async () => {
     description.value = data.description
     blocks.value = data.blocks
     wires.value = data.wires
-    // 更新页面标题
-    document.title = `工作流 - ${data.name}`
+    // Обновить страницуЗаголовок
+    document.title = `Воркфлоу — ${data.name}`
   } catch (error: any) {
-    message.error('获取工作流失败')
-    error.value = error.message || '获取工作流失败'
+    message.error('ЗагрузкаВоркфлоуОшибка')
+    error.value = error.message || 'ЗагрузкаВоркфлоуОшибка'
   } finally {
     loading.value = false
   }
@@ -108,7 +108,7 @@ const fetchBlockTypes = async () => {
     const { types } = await listBlockTypes()
     blockTypes.value = types
   } catch (error) {
-    message.error('获取区块类型失败')
+    message.error('Загрузка区块ТипОшибка')
   }
 }
 
@@ -191,7 +191,7 @@ onMounted(() => {
   }
 }
 
-/* 工作流画布的动画效果 */
+/* Воркфлоу画布 动画效果 */
 :deep(.workflow-canvas) {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }

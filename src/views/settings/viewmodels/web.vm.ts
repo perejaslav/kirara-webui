@@ -25,18 +25,18 @@ export function useWebViewModel() {
   const rules: FormRules = {
     host: {
       required: true,
-      message: '请输入服务地址',
+      message: 'Введите СервисАдрес',
       trigger: 'blur'
     },
     port: [
       {
         required: true,
-        message: '请输入服务端口',
+        message: 'Введите СервисПорт',
         trigger: 'blur'
       },
       {
         validator: (rule: FormItemRule, value: number) => {
-          return (value > 0 && value < 65536) || new Error('端口号必须在1-65535之间')
+          return (value > 0 && value < 65536) || new Error('Портобязательно в 1-65535между')
         }
       }
     ]
@@ -51,7 +51,7 @@ export function useWebViewModel() {
       if (error.response?.data?.message) {
         message.error(error.response.data.message)
       } else {
-        message.error('获取配置失败')
+        message.error('ЗагрузкаНастроитьОшибка')
       }
     } finally {
       loading.value = false
@@ -62,11 +62,11 @@ export function useWebViewModel() {
     loading.value = true
     try {
       dialog.warning({
-        title: '修改确认',
+        title: 'ИзменитьПодтвердить',
         content:
-          '修改Web服务配置可能会导致服务暂时不可用，修改后需要重启服务才能生效。如果配置了错误的地址或端口，可能会导致无法访问Web界面，请确认配置正确。是否继续？',
-        positiveText: '确定',
-        negativeText: '取消',
+          'ИзменитьВеб-сервисНастроить可能会导致Сервис暂时Недоступен，Изменить后нужно ПерезапускСервис才能生效。если Настроить了Ошибка АдресилиПорт，可能会导致无法访问Web界面，请ПодтвердитьНастроить正确。ДаНет继续？',
+        positiveText: 'Подтвердить',
+        negativeText: 'Отмена',
         onPositiveClick: async () => {
           try {
             const response = await http.post<{ status: string; restart_required: boolean }>(
@@ -75,13 +75,13 @@ export function useWebViewModel() {
             )
             if (response.restart_required) {
               dialog.warning({
-                title: '重启确认',
-                content: `服务将在5秒后重启，新的监听地址将为：http://${formData.value.host}:${formData.value.port}，请自行访问。`,
+                title: 'ПерезапускПодтвердить',
+                content: `Сервисв 5с后Перезапуск，新 Слушать Адрес为：http://${formData.value.host}:${formData.value.port}，请自строка访问。`,
                 positiveText: '知道了',
                 closable: false,
                 maskClosable: false,
                 onPositiveClick: async () => {
-                  message.success('配置已保存，正在重启服务...')
+                  message.success('НастроитьУже Сохранить，正в ПерезапускСервис...')
                   dialog.destroyAll()
                   await http.post('/system/restart')
                 }
@@ -91,7 +91,7 @@ export function useWebViewModel() {
             if (error.response?.data?.message) {
               message.error(error.response.data.message)
             } else {
-              message.error('保存配置失败')
+              message.error('СохранитьНастроитьОшибка')
             }
           }
         }

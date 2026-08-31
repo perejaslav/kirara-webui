@@ -33,7 +33,7 @@ export interface TracingViewModel<S extends TraceStatistics> {
   formatDuration: (durationMs: number | null) => string
   formatTokens: (tokens: number | null) => string
 }
-// 基础接口定义
+// 基础Интерфейс定义
 export interface TraceBase {
   id: number
   trace_id: string
@@ -46,7 +46,7 @@ export interface TraceBase {
   response: any
 }
 
-// 分页响应接口
+// ПагинацияОтветИнтерфейс
 export interface PagedResponse<T> {
   items: T[]
   total: number
@@ -55,10 +55,10 @@ export interface PagedResponse<T> {
   total_pages: number
 }
 
-// 基础统计信息接口
+// 基础СтатистикаИнформацияИнтерфейс
 export interface TraceStatistics {}
 
-// 基础追踪器委托接口
+// 基础Журнал器委托Интерфейс
 export interface TracerDelegate<T extends TraceBase, S extends TraceStatistics> {
   getFilterOptions(): { [key: string]: { label: string; value: string }[] }
   updateFilterOptions?(stats: S): void
@@ -67,7 +67,7 @@ export interface TracerDelegate<T extends TraceBase, S extends TraceStatistics> 
   getDetailFields(): { label: string; key: string; formatter?: (value: any) => any }[]
 }
 
-// LLM追踪记录接口
+// LLMЖурнал记录Интерфейс
 export interface LLMTrace extends TraceBase {
   model_id: string
   backend_name: string
@@ -78,9 +78,9 @@ export interface LLMTrace extends TraceBase {
 }
 
 /**
- * 追踪视图模型
- * @param traceType 追踪类型
- * @param delegate 追踪器委托
+ * Журнал视图Модель
+ * @param traceType ЖурналТип
+ * @param delegate Журнал器委托
  */
 export function useTracingViewModel<S extends TraceStatistics>(
   traceType: string = 'llm',
@@ -91,7 +91,7 @@ export function useTracingViewModel<S extends TraceStatistics>(
   const message = useMessage()
   const dialog = useDialog()
 
-  // 状态
+  // Статус
   const traces = ref<TraceBase[]>([])
   const statistics = ref<S | null>(null)
   const traceDetail = ref<TraceBase | null>(null)
@@ -102,14 +102,14 @@ export function useTracingViewModel<S extends TraceStatistics>(
   const pageSize = ref(20)
   const totalPages = ref(1)
 
-  // WebSocket相关
+  // WebSocketсвязанный с 
   let socket: WebSocket | null = null
   let reconnectTimer: number | null = null
   let reconnectAttempts = 0
   const maxReconnectAttempts = 5
   const reconnectInterval = 3000
 
-  // 过滤和搜索
+  // 过滤иПоиск
   const filterParams = ref({
     modelId: null as string | null,
     backendName: null as string | null,
@@ -117,10 +117,10 @@ export function useTracingViewModel<S extends TraceStatistics>(
     query: ''
   })
 
-  // 过滤选项
+  // 过滤Опция
   const filterOptions = computed(() => delegate.getFilterOptions())
 
-  // 统计信息格式化
+  // СтатистикаИнформацияФорматирование
   const formattedStatistics = computed(() => {
     if (!statistics.value) return []
     return delegate.formatStatistics(statistics.value as S)
@@ -129,7 +129,7 @@ export function useTracingViewModel<S extends TraceStatistics>(
   // API路径构造
   const getApiPrefix = () => `/tracing/${traceType}`
 
-  // 获取追踪记录列表
+  // ЗагрузкаЖурнал记录Список
   const fetchTraces = async () => {
     try {
       isLoading.value = true
@@ -146,29 +146,29 @@ export function useTracingViewModel<S extends TraceStatistics>(
       totalTraces.value = response.total
       totalPages.value = response.total_pages
     } catch (error) {
-      message.error('获取追踪记录失败')
-      console.error('获取追踪记录失败:', error)
+      message.error('ЗагрузкаЖурнал记录Ошибка')
+      console.error('ЗагрузкаЖурнал记录Ошибка:', error)
     } finally {
       isLoading.value = false
     }
   }
 
-  // 获取统计信息
+  // ЗагрузкаСтатистикаИнформация
   const fetchStatistics = async () => {
     try {
       const response = await http.get<S>(`${getApiPrefix()}/statistics`)
       statistics.value = response
 
-      // 更新过滤选项
+      // Обновить过滤Опция
       if (delegate.updateFilterOptions) {
         delegate.updateFilterOptions(response as any)
       }
     } catch (error) {
-      console.error('获取统计信息失败:', error)
+      console.error('ЗагрузкаСтатистикаИнформацияОшибка:', error)
     }
   }
 
-  // 获取追踪详情
+  // ЗагрузкаЖурналПодробнее
   const getTraceDetail = async (traceId: string) => {
     try {
       isLoading.value = true
@@ -176,15 +176,15 @@ export function useTracingViewModel<S extends TraceStatistics>(
       traceDetail.value = response
       return response
     } catch (error) {
-      message.error('获取追踪详情失败')
-      console.error('获取追踪详情失败:', error)
+      message.error('ЗагрузкаЖурналПодробнееОшибка')
+      console.error('ЗагрузкаЖурналПодробнееОшибка:', error)
       return null
     } finally {
       isLoading.value = false
     }
   }
 
-  // WebSocket连接管理
+  // WebSocketПодключитьУправление
   const connectWebSocket = async () => {
     try {
       if (socket && socket.readyState !== WebSocket.CLOSED) {
@@ -220,20 +220,20 @@ export function useTracingViewModel<S extends TraceStatistics>(
           const data = JSON.parse(event.data)
           handleWebSocketMessage(data)
         } catch (error) {
-          console.error('处理WebSocket消息失败:', error)
+          console.error('ОбработкаWebSocketСообщениеОшибка:', error)
         }
       }
 
       socket.onclose = handleWebSocketClose
       socket.onerror = handleWebSocketError
     } catch (error) {
-      console.error('连接WebSocket失败:', error)
+      console.error('ПодключитьWebSocketОшибка:', error)
       isConnected.value = false
-      message.error('连接追踪系统失败')
+      message.error('ПодключитьЖурналСистемаОшибка')
     }
   }
 
-  // WebSocket消息处理
+  // WebSocketСообщениеОбработка
   const handleWebSocketMessage = (data: any) => {
     if (data.type === 'new' || data.type === 'update') {
       if (currentPage.value === 1 && !hasActiveFilters()) {
@@ -246,7 +246,7 @@ export function useTracingViewModel<S extends TraceStatistics>(
     }
   }
 
-  // 检查是否有活动的过滤条件
+  // 检查ДаНет有活动 过滤шт.件
   const hasActiveFilters = () => {
     return (
       filterParams.value.modelId ||
@@ -256,7 +256,7 @@ export function useTracingViewModel<S extends TraceStatistics>(
     )
   }
 
-  // 更新追踪列表
+  // ОбновитьЖурналСписок
   const updateTracesList = (data: any) => {
     const trace = data.data
     if (data.type === 'new') {
@@ -270,7 +270,7 @@ export function useTracingViewModel<S extends TraceStatistics>(
     }
   }
 
-  // WebSocket关闭处理
+  // WebSocketЗакрытьОбработка
   const handleWebSocketClose = (event: CloseEvent) => {
     isConnected.value = false
     if (!event.wasClean && reconnectAttempts < maxReconnectAttempts) {
@@ -279,18 +279,18 @@ export function useTracingViewModel<S extends TraceStatistics>(
         connectWebSocket()
       }, reconnectInterval)
     } else if (reconnectAttempts >= maxReconnectAttempts) {
-      message.error('重连次数已达上限，请手动刷新页面重试')
+      message.error('重连КоличествоУже 达上限，Вручную Обновить страницу重试')
     }
   }
 
-  // WebSocket错误处理
+  // WebSocketОшибкаОбработка
   const handleWebSocketError = (error: Event) => {
-    console.error('WebSocket错误:', error)
+    console.error('WebSocketОшибка:', error)
     isConnected.value = false
-    message.error('连接追踪系统失败')
+    message.error('ПодключитьЖурналСистемаОшибка')
   }
 
-  // 断开WebSocket连接
+  // ОтключитьWebSocketПодключить
   const disconnectWebSocket = () => {
     if (reconnectTimer !== null) {
       clearTimeout(reconnectTimer)
@@ -304,17 +304,17 @@ export function useTracingViewModel<S extends TraceStatistics>(
     }
   }
 
-  // 查看详情
+  // ПросмотрПодробнее
   const viewTraceDetail = (traceId: string) => {
     router.push(`/tracing/${traceType}/detail/${traceId}`)
   }
 
-  // 返回列表
+  // 返回Список
   const goBackToList = () => {
     router.push(`/tracing/${traceType}`)
   }
 
-  // 过滤器操作
+  // 过滤器Действие
   const resetFilter = () => {
     filterParams.value = {
       modelId: null,
@@ -331,7 +331,7 @@ export function useTracingViewModel<S extends TraceStatistics>(
     fetchTraces()
   }
 
-  // 分页操作
+  // ПагинацияДействие
   const handlePageChange = (page: number) => {
     currentPage.value = page
     fetchTraces()
@@ -343,7 +343,7 @@ export function useTracingViewModel<S extends TraceStatistics>(
     fetchTraces()
   }
 
-  // 刷新数据
+  // ОбновитьДанные
   const refreshData = () => {
     disconnectWebSocket()
     fetchTraces()
@@ -351,7 +351,7 @@ export function useTracingViewModel<S extends TraceStatistics>(
     connectWebSocket()
   }
 
-  // 格式化函数
+  // Форматированиефункция
   const formatDate = (date: string | Date | null | undefined) => {
     if (!date) return '---'
     try {
@@ -363,18 +363,18 @@ export function useTracingViewModel<S extends TraceStatistics>(
   }
 
   const formatDuration = (durationMs: number | null) => {
-    if (durationMs === null) return '未知'
+    if (durationMs === null) return 'Не 知'
     return durationMs < 1000
-      ? `${durationMs.toFixed(2)} 毫秒`
-      : `${(durationMs / 1000).toFixed(2)} 秒`
+      ? `${durationMs.toFixed(2)} 毫с`
+      : `${(durationMs / 1000).toFixed(2)} с`
   }
 
   const formatTokens = (tokens: number | null) => {
-    if (tokens === null || tokens === undefined) return '未知'
+    if (tokens === null || tokens === undefined) return 'Не 知'
     return tokens.toLocaleString()
   }
 
-  // 初始化
+  // Инициализация
   const initialize = async () => {
     const query = route.query
     if (query.model) {
@@ -390,7 +390,7 @@ export function useTracingViewModel<S extends TraceStatistics>(
   }
 
   return {
-    // 状态
+    // Статус
     traces,
     formattedStatistics,
     traceDetail,
@@ -403,7 +403,7 @@ export function useTracingViewModel<S extends TraceStatistics>(
     filterParams,
     filterOptions,
 
-    // 方法
+    // Метод
     fetchTraces,
     fetchStatistics,
     getTraceDetail,
@@ -418,7 +418,7 @@ export function useTracingViewModel<S extends TraceStatistics>(
     refreshData,
     initialize,
 
-    // 格式化函数
+    // Форматированиефункция
     formatDate,
     formatDuration,
     formatTokens

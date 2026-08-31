@@ -117,14 +117,14 @@ const router = createRouter({
           name: 'mcp-detail',
           component: () => import('@/views/mcp/MCPDetail.vue'),
           meta: {
-            title: 'MCP服务器详情'
+            title: 'MCPСерверПодробнее'
           }
         },
         {
           path: '/tracing',
           name: 'tracing',
           meta: {
-            title: '系统追踪',
+            title: 'СистемаЖурнал',
             requiresAuth: true
           },
           children: [
@@ -138,7 +138,7 @@ const router = createRouter({
               name: 'llm-tracing',
               component: () => import('@/views/tracing/llm/LLMTraceList.vue'),
               meta: {
-                title: 'LLM请求追踪',
+                title: 'LLMЗапросЖурнал',
                 requiresAuth: true
               }
             },
@@ -147,7 +147,7 @@ const router = createRouter({
               name: 'llm-trace-detail',
               component: () => import('@/views/tracing/llm/LLMTraceDetail.vue'),
               meta: {
-                title: 'LLM请求详情',
+                title: 'LLMЗапросПодробнее',
                 requiresAuth: true
               }
             }
