@@ -18,72 +18,70 @@ import {
 import IconMCP from '@/components/icons/IconMCP.vue'
 import { NIcon } from 'naive-ui'
 import { useAppStore } from '@/stores/app'
+import { t } from '@/locales'
 
 const route = useRoute()
 const appStore = useAppStore()
 const router = useRouter()
 
-function renderIcon(icon: any) {
-  return () => h(NIcon, null, { default: () => h(icon) })
+function renderIcon(icon: unknown) {
+  return () => h(NIcon, null, { default: () => h(icon as never) })
 }
 
 const menuOptions: MenuOption[] = [
   {
-    label: () => '快速开始',
+    label: () => t('nav.guide'),
     key: 'guide',
     icon: renderIcon(HomeOutline)
   },
   {
-    label: () => '控制台',
+    label: () => t('nav.console'),
     key: 'console',
     icon: renderIcon(TerminalOutline)
   },
   {
-    label: () => '系统记录',
+    label: () => t('nav.tracing'),
     key: 'tracing',
     icon: renderIcon(AnalyticsOutline)
   },
   {
-    label: () => '聊天平台管理',
+    label: () => t('nav.im'),
     key: 'im',
     icon: renderIcon(ChatboxOutline)
   },
   {
-    label: () => '模型管理',
+    label: () => t('nav.llm'),
     key: 'llm',
     icon: renderIcon(ServerOutline)
   },
   {
-    label: () => '工作流',
+    label: () => t('nav.workflow'),
     key: 'workflow',
     icon: renderIcon(GitNetworkOutline)
   },
   {
-    label: () => 'MCP',
+    label: () => t('nav.mcp'),
     key: 'mcp',
     icon: renderIcon(IconMCP)
   },
   {
-    label: () => '媒体管理',
+    label: () => t('nav.media'),
     key: 'media',
     icon: renderIcon(ImageOutline)
   },
   {
-    label: () => '插件管理',
+    label: () => t('nav.plugins'),
     key: 'plugins',
     icon: renderIcon(ExtensionPuzzleOutline)
   },
   {
-    label: () => '系统设置',
+    label: () => t('nav.settings'),
     key: 'settings',
     icon: renderIcon(SettingsOutline)
   }
 ]
 
-// 当前选中的菜单项
 const activeKey = computed(() => route.path.split('/')[1])
-
-// 监听路由变化，更新当前模块
 const handleUpdateValue = (key: string) => {
   router.push(`/${key}`)
   appStore.setCurrentModule(key)

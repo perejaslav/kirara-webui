@@ -184,7 +184,7 @@ const confirmAutoDetect = async () => {
     if (await handleSave()) {
       currentAdapter.value!!.models = (await llmApi.getBackendModels(currentAdapter.value!!.name))
         .models as ModelInfo[]
-      await handleSave() // 保存检测到的模型列表
+      await handleSave() // 保存检测到的Список моделей
     }
   } catch (error: any) {
     $message.error(`自动检测模型失败: ${error.message || error}`)
@@ -198,7 +198,7 @@ const cancelAutoDetect = () => {
   showConfirmModal.value = false
 }
 
-// 处理添加模型
+// 处理Добавить модель
 const handleAddModel = () => {
   modelEditMode.value = 'add'
   modelEditIndex.value = -1
@@ -357,7 +357,7 @@ onMounted(() => {
   <!-- 添加/编辑模型模态框 -->
   <n-modal v-model:show="showModelModal" preset="card" style="width: 800px" class="custom-modal">
     <template #header>
-      {{ modelEditMode === 'add' ? '添加模型' : '编辑模型' }}
+      {{ modelEditMode === 'add' ? 'Добавить модель' : '编辑模型' }}
     </template>
     <LLMModelForm
       :modelInfo="currentModel"

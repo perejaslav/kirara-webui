@@ -3,6 +3,11 @@
   "version": "0.1.1-beta.3",
   "author": "lss233",
   "license": "MIT",
+  "description": "Kirara RU WebUI — русскоязычный форк панели управления Kirara AI (форк DarkSkyTeam/kirara-webui)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/perejaslav/kirara-webui"
+  },
   "publishConfig": {
     "access": "public"
   },

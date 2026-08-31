@@ -1,0 +1,90 @@
+{
+  "nav": {
+    "guide": "Быстрый старт",
+    "console": "Консоль",
+    "tracing": "Журнал",
+    "im": "Мессенджеры",
+    "llm": "Модели",
+    "workflow": "Воркфлоу",
+    "mcp": "MCP",
+    "media": "Медиа",
+    "plugins": "Плагины",
+    "settings": "Настройки"
+  },
+  "guide": {
+    "title": "Быстрый старт Kirara RU",
+    "subtitle": "Настройте бота за несколько шагов",
+    "hideGuide": "Скрыть подсказку",
+    "steps": {
+      "plugins": { "title": "Плагины", "description": "Найдите и установите подходящие плагины" },
+      "im": { "title": "Мессенджер", "description": "Подключите Telegram или другую платформу" },
+      "llm": { "title": "Модель", "description": "Подключите AI-модель (OpenAI, локальная и т.д.)" },
+      "dispatch": { "title": "Правила вызова", "description": "Настройте, как вызывать бота" },
+      "workflow": { "title": "Воркфлоу", "description": "Соберите своего AI-ассистента" }
+    },
+    "stats": {
+      "title": "Состояние системы",
+      "adapters": "Активных мессенджеров",
+      "backends": "Активных моделей",
+      "workflows": "Воркфлоу",
+      "uptime": "Время работы"
+    }
+  },
+  "im": {
+    "title": "Мессенджеры",
+    "description": "Подключите Kirara RU к Telegram, Discord и другим платформам",
+    "addAdapter": "Добавить мессенджер",
+    "adapterTypes": "Типы адаптеров",
+    "adapters": "Подключённые мессенджеры",
+    "noAdapters": "Пока нет подключённых мессенджеров",
+    "recommended": "Рекомендуется: Telegram",
+    "telegramHint": "Самый простой способ начать — подключите Telegram-бота через @BotFather."
+  },
+  "llm": {
+    "title": "Модели",
+    "description": "Управление LLM-бэкендами и моделями",
+    "addBackend": "Добавить бэкенд",
+    "backends": "Бэкенды",
+    "models": "Модели",
+    "noBackends": "Пока нет настроенных бэкендов",
+    "presets": {
+      "openai": "OpenAI",
+      "deepseek": "DeepSeek",
+      "local": "Локальная модель (LM Studio / Ollama / llama.cpp / vLLM)",
+      "hint": "Любой OpenAI-совместимый API можно подключить, указав Base URL и ключ."
+    }
+  },
+  "workflow": {
+    "title": "Воркфлоу",
+    "description": "Настройте логику работы бота",
+    "create": "Создать воркфлоу",
+    "presets": "Шаблоны"
+  },
+  "plugins": {
+    "title": "Плагины",
+    "market": "Маркет",
+    "installed": "Установленные",
+    "search": "Поиск плагинов"
+  },
+  "settings": {
+    "title": "Настройки",
+    "general": "Основные",
+    "system": "Система",
+    "update": "Обновления"
+  },
+  "common": {
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "add": "Добавить",
+    "edit": "Редактировать",
+    "refresh": "Обновить",
+    "loading": "Загрузка...",
+    "error": "Ошибка",
+    "success": "Успешно",
+    "confirm": "Подтвердить",
+    "search": "Поиск",
+    "noData": "Нет данных",
+    "required": "Обязательное поле"
+  }
+}

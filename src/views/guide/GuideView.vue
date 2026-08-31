@@ -37,54 +37,54 @@ const router = useRouter()
 const appStore = useAppStore()
 const message = useMessage()
 
-// 控制引导卡片的显示
+// Показывать ли карточку-подсказку
 const showGuide = ref(localStorage.getItem('hideGuide') !== 'true')
 
-// 关闭引导卡片
+// Скрыть карточку-подсказку
 const hideGuide = () => {
   showGuide.value = false
   localStorage.setItem('hideGuide', 'true')
 }
 
-// 计算每个步骤的完成状态
+// Статус каждого шага
 const stepsStatus = computed(() => {
-  // 从 localStorage 获取已完成的步骤
+  // Загрузка выполненных шагов из localStorage
   const completedSteps = JSON.parse(localStorage.getItem('completedSteps') || '{}')
 
   const steps = [
     {
       key: 'plugins',
       completed: completedSteps.plugins,
-      title: '浏览插件市场',
-      description: '发现并安装适合您需求的插件',
+      title: 'Маркет плагинов',
+      description: 'Найдите и установите подходящие плагины',
       path: '/plugins/market'
     },
     {
       key: 'im',
       completed: completedSteps.im,
-      title: '添加 IM',
-      description: '连接您常用的聊天平台',
+      title: 'Подключить мессенджер',
+      description: 'Подключите Telegram или другую платформу',
       path: '/im'
     },
     {
       key: 'llm',
       completed: completedSteps.llm,
-      title: '添加 LLM',
-      description: '连接 AI 模型服务',
+      title: 'Подключить модель',
+      description: 'Подключите AI-модель (OpenAI, локальная и т.д.)',
       path: '/llm'
     },
     {
       key: 'dispatch',
       completed: completedSteps.dispatch,
-      title: '了解调度规则',
-      description: '学习如何召唤和使用 Bot',
+      title: 'Правила вызова',
+      description: 'Настройте, как вызывается бот',
       path: '/workflow/dispatch-rules'
     },
     {
       key: 'workflow',
       completed: completedSteps.workflow,
-      title: '自定义工作流',
-      description: '打造专属于您的 AI 助手',
+      title: 'Свой воркфлоу',
+      description: 'Соберите своего AI-ассистента',
       path: '/workflow'
     }
   ]
@@ -92,18 +92,18 @@ const stepsStatus = computed(() => {
   return steps
 })
 
-// 计算当前应该进行的步骤
+// Текущий шаг
 const currentStep = computed(() => {
   return stepsStatus.value.findIndex((step) => !step.completed)
 })
 
 const handleStepClick = (step: number, path: string) => {
-  // 标记当前步骤为已完成
+  // Отметить шаг как выполненный
   const completedSteps = JSON.parse(localStorage.getItem('completedSteps') || '{}')
   completedSteps[stepsStatus.value[step].key] = true
   localStorage.setItem('completedSteps', JSON.stringify(completedSteps))
 
-  // 跳转到目标页面
+  // Переход на страницу шага
   router.push(path)
 }
 
@@ -120,14 +120,14 @@ const getStatusColor = (status: string) => {
   }
 }
 
-// 计算完成进度
+// Прогресс выполнения
 const completionProgress = computed(() => {
   const total = stepsStatus.value.length
   const completed = stepsStatus.value.filter((step) => step.completed).length
   return Math.round((completed / total) * 100)
 })
 
-// 获取状态图标
+// Иконка статуса
 const getStatusIcon = (status: string) => {
   switch (status) {
     case 'normal':
@@ -139,7 +139,7 @@ const getStatusIcon = (status: string) => {
   }
 }
 
-// 添加缺失的工具函数
+// Вспомогательные функции
 const getCPUColor = (usage: number) => {
   if (usage >= 90) return 'var(--error-color)'
   if (usage >= 70) return 'var(--warning-color)'
@@ -156,29 +156,29 @@ const getRailColor = () => {
   return 'rgba(0, 0, 0, 0.04)'
 }
 
-// 计算是否所有步骤都已完成
+// Все ли шаги выполнены
 const isAllCompleted = computed(() => {
   return stepsStatus.value.every((step) => step.completed)
 })
 
-// 解析运行时间
+// Парсинг времени работы
 const startTime = ref(Date.now() - appStore.systemStatus.uptime * 1000)
 const currentTime = ref(Date.now())
 const parseUptime = computed(() => {
-  // 计算当前的运行时间（秒）
+  // Вычисление текущего времени работы（秒）
   const uptimeSeconds = Math.floor((currentTime.value - startTime.value) / 1000)
   const days = Math.floor(uptimeSeconds / 86400)
   const hours = Math.floor((uptimeSeconds % 86400) / 3600)
   const minutes = Math.floor((uptimeSeconds % 3600) / 60)
   const seconds = uptimeSeconds % 60
   if (days > 0) {
-    return `${days}天${hours}小时${minutes}分钟${seconds}秒`
+    return `${days} д ${hours} ч ${minutes} м ${seconds} с`
   } else if (hours > 0) {
-    return `${hours}小时${minutes}分钟${seconds}秒`
+    return `${hours} ч ${minutes} м ${seconds} с`
   } else if (minutes > 0) {
-    return `${minutes}分钟${seconds}秒`
+    return `${minutes} м ${seconds} с`
   }
-  return `${seconds}秒`
+  return `${seconds} с`
 })
 
 const timer = ref(0)

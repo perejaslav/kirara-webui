@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "guide": "Quick Start",
+    "console": "Console",
+    "tracing": "Tracing",
+    "im": "Messengers",
+    "llm": "Models",
+    "workflow": "Workflows",
+    "mcp": "MCP",
+    "media": "Media",
+    "plugins": "Plugins",
+    "settings": "Settings"
+  },
+  "guide": {
+    "title": "Kirara RU Quick Start",
+    "subtitle": "Set up your bot in a few steps",
+    "hideGuide": "Hide guide",
+    "steps": {
+      "plugins": { "title": "Plugins", "description": "Find and install plugins" },
+      "im": { "title": "Messenger", "description": "Connect Telegram or another platform" },
+      "llm": { "title": "Model", "description": "Connect an AI model (OpenAI, local, etc.)" },
+      "dispatch": { "title": "Dispatch Rules", "description": "Configure how to trigger the bot" },
+      "workflow": { "title": "Workflow", "description": "Build your AI assistant" }
+    },
+    "stats": {
+      "title": "System Status",
+      "adapters": "Active messengers",
+      "backends": "Active models",
+      "workflows": "Workflows",
+      "uptime": "Uptime"
+    }
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "add": "Add",
+    "edit": "Edit",
+    "refresh": "Refresh",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "confirm": "Confirm",
+    "search": "Search",
+    "noData": "No data",
+    "required": "Required"
+  }
+}

@@ -27,37 +27,37 @@ const loading = ref(false)
 const router = useRouter()
 const adapterInfos = ref<Record<string, IMAdapterInfo>>({})
 
-// 获取适配器类型
+// Загрузка типов адаптеров
 const fetchAdapterTypes = async () => {
   try {
     const { types, adapters } = await imApi.getAdapterTypes()
     adapterTypes.value = types
     adapterInfos.value = adapters ?? {}
   } catch (error) {
-    message.error('获取适配器类型失败: ' + error)
-    console.error('获取适配器类型失败:', error)
+    message.error('Не удалось получить типы адаптеров: ' + error)
+    console.error('Не удалось получить типы адаптеров:', error)
   }
 }
 
-// 获取所有适配器
+// Загрузка всех адаптеров
 const fetchAdapters = async () => {
   try {
     const response = await imApi.getAdapters()
     adapters.value = response.adapters || []
   } catch (error) {
-    message.error('获取适配器列表失败: ' + error)
-    console.error('获取适配器列表失败:', error)
+    message.error('Не удалось получить список адаптеров: ' + error)
+    console.error('Не удалось получить список адаптеров:', error)
   }
 }
 
-// 检查适配器是否已配置
+// Проверен ли адаптер
 const isAdapterConfigured = (adapterType: string) => {
   return adapters.value.some((a) => a.adapter === adapterType)
 }
 
-// 点击适配器卡片
+// Клик по карточке адаптера
 const handleAdapterClick = async (adapterType: string) => {
-  // 导航到适配器类型的配置页面
+  // Переход на страницу адаптера
   router.push(`/im/adapters/${adapterType}`)
 }
 
@@ -69,13 +69,13 @@ onMounted(() => {
 
 <template>
   <div class="im-view">
-    <n-card title="聊天平台管理" class="im-card">
+    <n-card title="Мессенджеры" class="im-card">
       <template #header-extra>
         <n-button type="primary" @click="fetchAdapterTypes" class="refresh-button"> 刷新 </n-button>
       </template>
 
       <div class="im-view-description">
-        在这里配置 Kirara AI 与聊天平台的连接方式，更多介绍请阅读<a
+        Подключите Kirara RU к Telegram, Discord и другим платформам，更多介绍请阅读<a
           href="https://kirara-docs.app.lss233.com/guide/configuration/im.html"
           target="_blank"
           >官方文档</a
